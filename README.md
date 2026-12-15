@@ -55,28 +55,75 @@ const haitam = {
 ## 🚀 TECH_ARSENAL
 
 <div align="center">
+  <!-- Tech Carousel Start -->
+  <style>
+    /* Carousel container */
+    .tech-carousel {
+      overflow: hidden;
+      width: 100%;
+      max-width: 100%;
+      white-space: nowrap;
+      margin: 20px 0;
+      font-family: 'Fira Code', Consolas, monospace;
+    }
 
-<img src="https://skillicons.dev/icons?i=ts,js,react,nodejs,python,php,laravel,tailwind,docker,mongodb,postgres,mysql,figma,git,gitlab&perline=15" alt="Tech stack" />
+    /* Scroll animation */
+    .tech-carousel-inner {
+      display: inline-block;
+      animation: scroll var(--duration, 25s) linear infinite;
+    }
 
-<br/><br/>
+    @keyframes scroll {
+      0%   { transform: translateX(0%); }
+      100% { transform: translateX(-100%); }
+    }
 
-<img src="https://img.shields.io/badge/TypeScript-0d1117?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript" />
-<img src="https://img.shields.io/badge/React-0d1117?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-<img src="https://img.shields.io/badge/Node.js-0d1117?style=for-the-badge&logo=nodedotjs&logoColor=339933" alt="Node.js" />
-<img src="https://img.shields.io/badge/Laravel-0d1117?style=for-the-badge&logo=laravel&logoColor=FF2D20" alt="Laravel" />
-<img src="https://img.shields.io/badge/Python-0d1117?style=for-the-badge&logo=python&logoColor=3776AB" alt="Python" />
-<img src="https://img.shields.io/badge/PostgreSQL-0d1117?style=for-the-badge&logo=postgresql&logoColor=4169E1" alt="PostgreSQL" />
-<img src="https://img.shields.io/badge/Docker-0d1117?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker" />
+    /* Hover pause */
+    .tech-carousel:hover .tech-carousel-inner {
+      animation-play-state: paused;
+    }
+
+    /* Tech badges */
+    .tech-badge {
+      display: inline-block;
+      margin: 0 4px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .tech-carousel-inner { animation: none; }
+    }
+  </style>
+
+  <div class="tech-carousel" onmouseover="this.querySelector('.tech-carousel-inner').style.animationPlayState='paused'" onmouseout="this.querySelector('.tech-carousel-inner').style.animationPlayState='running'">
+    <div class="tech-carousel-inner" style="--duration: 30s">
+      <img src="https://img.shields.io/badge/TypeScript-0d1117?style=for-the-badge&logo=typescript&logoColor=3178C6" class="tech-badge" alt="TypeScript" />
+      <img src="https://img.shields.io/badge/React-0d1117?style=for-the-badge&logo=react&logoColor=61DAFB" class="tech-badge" alt="React" />
+      <img src="https://img.shields.io/badge/Node.js-0d1117?style=for-the-badge&logo=nodedotjs&logoColor=339933" class="tech-badge" alt="Node.js" />
+      <img src="https://img.shields.io/badge/Laravel-0d1117?style=for-the-badge&logo=laravel&logoColor=FF2D20" class="tech-badge" alt="Laravel" />
+      <img src="https://img.shields.io/badge/Python-0d1117?style=for-the-badge&logo=python&logoColor=3776AB" class="tech-badge" alt="Python" />
+      <img src="https://img.shields.io/badge/PostgreSQL-0d1117?style=for-the-badge&logo=postgresql&logoColor=4169E1" class="tech-badge" alt="PostgreSQL" />
+      <img src="https://img.shields.io/badge/Docker-0d1117?style=for-the-badge&logo=docker&logoColor=2496ED" class="tech-badge" alt="Docker" />
+      <img src="https://img.shields.io/badge/n8n-0d1117?style=for-the-badge&logo=n8n&logoColor=EA4B71" class="tech-badge" alt="n8n" />
+      <img src="https://img.shields.io/badge/Make-0d1117?style=for-the-badge&logo=make&logoColor=6D00CC" class="tech-badge" alt="Make" />
+      <img src="https://img.shields.io/badge/Zapier-0d1117?style=for-the-badge&logo=zapier&logoColor=FF4A00" class="tech-badge" alt="Zapier" />
+      <img src="https://img.shields.io/badge/OpenAI-0d1117?style=for-the-badge&logo=openai&logoColor=412991" class="tech-badge" alt="OpenAI" />
+      <img src="https://img.shields.io/badge/LangChain-0d1117?style=for-the-badge&logo=langchain&logoColor=1C3C3C" class="tech-badge" alt="LangChain" />
+      <img src="https://img.shields.io/badge/HuggingFace-0d1117?style=for-the-badge&logo=huggingface&logoColor=FFD21E" class="tech-badge" alt="HuggingFace" />
+      <!-- Loop back to start -->
+      <img src="https://img.shields.io/badge/TypeScript-0d1117?style=for-the-badge&logo=typescript&logoColor=3178C6" class="tech-badge" alt="TypeScript" />
+    </div>
+  </div>
+  <!-- Tech Carousel End -->
+</div>
 
 <br/>
 
-<img src="https://img.shields.io/badge/n8n-0d1117?style=for-the-badge&logo=n8n&logoColor=EA4B71" alt="n8n" />
-<img src="https://img.shields.io/badge/Make-0d1117?style=for-the-badge&logo=make&logoColor=6D00CC" alt="Make" />
-<img src="https://img.shields.io/badge/Zapier-0d1117?style=for-the-badge&logo=zapier&logoColor=FF4A00" alt="Zapier" />
-<img src="https://img.shields.io/badge/OpenAI-0d1117?style=for-the-badge&logo=openai&logoColor=412991" alt="OpenAI" />
-<img src="https://img.shields.io/badge/LangChain-0d1117?style=for-the-badge&logo=langchain&logoColor=1C3C3C" alt="LangChain" />
-<img src="https://img.shields.io/badge/HuggingFace-0d1117?style=for-the-badge&logo=huggingface&logoColor=FFD21E" alt="HuggingFace" />
-
+<div align="center">
+  <img src="https://skillicons.dev/icons?i=ts,js,react,nodejs,python,php,laravel,tailwind,docker,mongodb,postgres,mysql,figma,git,gitlab&perline=15" alt="Tech stack overview" />
 </div>
 
 ---
