@@ -1,26 +1,26 @@
 <div align="center">
-  <img src="./assets/banner.svg" alt="Haitam Najim — Full-Stack Developer & AI Automation Builder" width="100%" />
+  <img src="./assets/banner.svg?v=2" alt="Haitam Najim — Full-Stack Developer & AI Automation Builder" width="100%" />
 </div>
 
 <div align="center">
   <a href="https://haitam-najim.me">
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2800&pause=900&color=22D3EE&center=true&vCenter=true&width=760&lines=Full-Stack+Developer+%7C+AI+Automation+Builder;React+%2B+Node+%2B+Laravel+%2B+Python;I+automate+the+boring+stuff+%E2%9A%A1;Let%27s+build+something+insane+%F0%9F%9A%80" alt="Typing SVG" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=21&duration=2800&pause=900&color=39D353&center=true&vCenter=true&width=760&lines=%3E+booting+profile.sys...;Full-Stack+Developer+%7C+AI+Automation+Builder;React+%2B+Node+%2B+Laravel+%2B+Python;I+automate+the+boring+stuff+%E2%9A%A1;Let%27s+build+something+insane+%F0%9F%9A%80" alt="Typing SVG" />
   </a>
 </div>
 
 <div align="center">
-  <img src="https://komarev.com/ghpvc/?username=haytamnajim&label=PROFILE+VIEWS&color=7c3aed&style=for-the-badge" alt="Profile views" />
-  <img src="https://img.shields.io/github/followers/haytamnajim?label=FOLLOWERS&style=for-the-badge&color=22d3ee&labelColor=0d1117&logo=github" alt="Followers" />
-  <img src="https://img.shields.io/badge/OPEN%20TO-FREELANCE-e879f9?style=for-the-badge&labelColor=0d1117" alt="Open to freelance" />
+  <img src="https://komarev.com/ghpvc/?username=haytamnajim&label=PROFILE+VIEWS&color=39d353&style=for-the-badge" alt="Profile views" />
+  <img src="https://img.shields.io/github/followers/haytamnajim?label=FOLLOWERS&style=for-the-badge&color=39d353&labelColor=0d1117&logo=github" alt="Followers" />
+  <img src="https://img.shields.io/badge/CONNECTION-ENCRYPTED-39d353?style=for-the-badge&labelColor=0d1117" alt="Connection encrypted" />
 </div>
 
 <div align="center">
-  <img src="./assets/marquee.svg" alt="Tech stack marquee" width="100%" />
+  <img src="./assets/marquee.svg?v=2" alt="Tech stack marquee" width="100%" />
 </div>
 
 ---
 
-## ⚡ About Me
+## ⚡ ABOUT_ME
 
 ```ts
 const haitam = {
@@ -42,7 +42,17 @@ const haitam = {
 
 ---
 
-## 🚀 Tech Arsenal
+## 🧬 CONTRIBUTION_PORTRAIT
+
+<div align="center">
+  <img src="./assets/contribution-portrait.svg?v=1" alt="Haitam's face rendered as a GitHub contribution grid" width="560" />
+  <br/>
+  <sub><code>2,916 cells · 54 × 54 · built from the same squares as my contribution graph</code></sub>
+</div>
+
+---
+
+## 🚀 TECH_ARSENAL
 
 <div align="center">
 
@@ -71,22 +81,22 @@ const haitam = {
 
 ---
 
-## 📊 GitHub Universe
+## 📊 GITHUB_UNIVERSE
 
 <div align="center">
 
 <table border="0">
   <tr>
     <td>
-      <img height="180" src="https://github-readme-stats.vercel.app/api?username=haytamnajim&show_icons=true&include_all_commits=true&count_private=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=22D3EE&icon_color=E879F9&text_color=C9D1D9&rank_icon=github" alt="GitHub stats" />
+      <img height="180" src="https://github-readme-stats.vercel.app/api?username=haytamnajim&show_icons=true&theme=chartreuse-dark&hide_border=true&bg_color=0D1117&rank_icon=github" alt="GitHub stats" />
     </td>
     <td>
-      <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=haytamnajim&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=22D3EE&text_color=C9D1D9" alt="Top languages" />
+      <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=haytamnajim&layout=compact&langs_count=8&theme=chartreuse-dark&hide_border=true&bg_color=0D1117" alt="Top languages" />
     </td>
   </tr>
 </table>
 
-<img src="https://streak-stats.demolab.com?user=haytamnajim&theme=tokyonight&hide_border=true&background=0D1117&ring=22D3EE&fire=E879F9&currStreakLabel=22D3EE&sideLabels=818CF8&dates=8B9BB4" alt="GitHub streak" />
+<img src="https://streak-stats.demolab.com?user=haytamnajim&theme=dark&hide_border=true&background=0D1117&ring=39D353&fire=39D353&currStreakLabel=39D353&sideLabels=7EE787&dates=3F6B4F&currStreakNum=B7FFCF&sideNums=B7FFCF" alt="GitHub streak" />
 
 <br/>
 
@@ -109,7 +119,7 @@ const haitam = {
 
 ---
 
-## 🐍 Watch the Snake Eat My Contributions
+## 🐍 SNAKE_PROTOCOL
 
 <div align="center">
   <img src="https://raw.githubusercontent.com/haytamnajim/haytamnajim/output/github-contribution-grid-snake.svg" alt="Contribution snake animation" />
@@ -117,7 +127,7 @@ const haitam = {
 
 ---
 
-## 🔠 My Name in Contributions
+## 🔠 IDENTITY_IN_SQUARES
 
 <div align="center">
   <img src="./haitam.svg" alt="HAITAM in GitHub contribution squares" width="900" />
@@ -125,23 +135,23 @@ const haitam = {
 
 ---
 
-## 📈 Contribution Activity
+## 📈 CONTRIBUTION_HEATMAP
 
 <div align="center">
-  <img src="https://ghchart.rshah.org/22d3ee/haytamnajim" alt="Contribution heatmap" width="100%" />
+  <img src="https://ghchart.rshah.org/39d353/haytamnajim" alt="Contribution heatmap" width="100%" />
 </div>
 
 ---
 
-## 💬 Dev Quote of the Day
+## 💬 DAILY_QUOTE
 
 <div align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Random dev quote" />
+  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=merko" alt="Random dev quote" />
 </div>
 
 ---
 
-## 🤝 Let's Connect
+## 🤝 LET'S_CONNECT
 
 <div align="center">
 
@@ -160,6 +170,6 @@ const haitam = {
 
 <br/><br/>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:22D3EE,50:818CF8,100:E879F9&height=110&section=footer&text=Thanks%20for%20stopping%20by!&fontSize=26&fontColor=ffffff&animation=twinkling" alt="Footer" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0E4429,50:26A641,100:39D353&height=110&section=footer&text=END%20OF%20TRANSMISSION&fontSize=26&fontColor=ffffff&animation=twinkling" alt="Footer" width="100%" />
 
 </div>

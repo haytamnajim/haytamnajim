@@ -13,32 +13,32 @@
 
   <g mask="url(#fade)">
     <g>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="-1400 0" dur="26s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="-1400 0" dur="30s" repeatCount="indefinite"/>
 
       <g font-family="'Fira Code', Consolas, monospace" font-size="17" font-weight="600" text-anchor="middle">
-        <text x="70"   y="39" fill="#38bdf8">TypeScript</text>
-        <text x="210"  y="39" fill="#22d3ee">React</text>
-        <text x="350"  y="39" fill="#4ade80">Node.js</text>
-        <text x="490"  y="39" fill="#fbbf24">Python</text>
-        <text x="630"  y="39" fill="#fb7185">Laravel</text>
-        <text x="770"  y="39" fill="#a78bfa">Tailwind</text>
-        <text x="910"  y="39" fill="#60a5fa">Docker</text>
-        <text x="1050" y="39" fill="#f472b6">PostgreSQL</text>
-        <text x="1190" y="39" fill="#34d399">MongoDB</text>
-        <text x="1330" y="39" fill="#c084fc">n8n</text>
+        <text x="70"   y="39" fill="#b7ffcf">TypeScript</text>
+        <text x="210"  y="39" fill="#39d353">React</text>
+        <text x="350"  y="39" fill="#7ee787">Node.js</text>
+        <text x="490"  y="39" fill="#b7ffcf">Python</text>
+        <text x="630"  y="39" fill="#39d353">Laravel</text>
+        <text x="770"  y="39" fill="#7ee787">Tailwind</text>
+        <text x="910"  y="39" fill="#b7ffcf">Docker</text>
+        <text x="1050" y="39" fill="#39d353">PostgreSQL</text>
+        <text x="1190" y="39" fill="#7ee787">MongoDB</text>
+        <text x="1330" y="39" fill="#b7ffcf">n8n</text>
       </g>
 
       <g font-family="'Fira Code', Consolas, monospace" font-size="17" font-weight="600" text-anchor="middle">
-        <text x="1470" y="39" fill="#38bdf8">TypeScript</text>
-        <text x="1610" y="39" fill="#22d3ee">React</text>
-        <text x="1750" y="39" fill="#4ade80">Node.js</text>
-        <text x="1890" y="39" fill="#fbbf24">Python</text>
-        <text x="2030" y="39" fill="#fb7185">Laravel</text>
-        <text x="2170" y="39" fill="#a78bfa">Tailwind</text>
-        <text x="2310" y="39" fill="#60a5fa">Docker</text>
-        <text x="2450" y="39" fill="#f472b6">PostgreSQL</text>
-        <text x="2590" y="39" fill="#34d399">MongoDB</text>
-        <text x="2730" y="39" fill="#c084fc">n8n</text>
+        <text x="1470" y="39" fill="#b7ffcf">TypeScript</text>
+        <text x="1610" y="39" fill="#39d353">React</text>
+        <text x="1750" y="39" fill="#7ee787">Node.js</text>
+        <text x="1890" y="39" fill="#b7ffcf">Python</text>
+        <text x="2030" y="39" fill="#39d353">Laravel</text>
+        <text x="2170" y="39" fill="#7ee787">Tailwind</text>
+        <text x="2310" y="39" fill="#b7ffcf">Docker</text>
+        <text x="2450" y="39" fill="#39d353">PostgreSQL</text>
+        <text x="2590" y="39" fill="#7ee787">MongoDB</text>
+        <text x="2730" y="39" fill="#b7ffcf">n8n</text>
       </g>
     </g>
   </g>
