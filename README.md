@@ -88,9 +88,22 @@ const haitam = {
 
 <img src="https://streak-stats.demolab.com?user=haytamnajim&theme=tokyonight&hide_border=true&background=0D1117&ring=22D3EE&fire=E879F9&currStreakLabel=22D3EE&sideLabels=818CF8&dates=8B9BB4" alt="GitHub streak" />
 
-<br/><br/>
+<br/>
 
-<img src="https://github-profile-trophy.vercel.app/?username=haytamnajim&theme=tokyonight&no-frame=true&no-bg=true&column=7&margin-w=6&margin-h=6" alt="GitHub trophies" />
+<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=haytamnajim&theme=github_dark&hide_border=true" alt="Profile details" width="100%" />
+
+<br/>
+
+<table border="0">
+  <tr>
+    <td>
+      <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=haytamnajim&theme=github_dark&hide_border=true" alt="Repos per language" />
+    </td>
+    <td>
+      <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=haytamnajim&theme=github_dark&hide_border=true&utcOffset=1" alt="Productive time" />
+    </td>
+  </tr>
+</table>
 
 </div>
 
@@ -115,7 +128,7 @@ const haitam = {
 ## 📈 Contribution Activity
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=haytamnajim&bg_color=0D1117&color=22D3EE&line=E879F9&point=FFFFFF&area=true&hide_border=true&custom_title=Contribution%20Graph" alt="Contribution activity graph" width="100%" />
+  <img src="https://ghchart.rshah.org/22d3ee/haytamnajim" alt="Contribution heatmap" width="100%" />
 </div>
 
 ---
