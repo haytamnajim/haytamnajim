@@ -1,170 +1,152 @@
- <h1 align="center">
-  <img src="https://cdn-icons-png.flaticon.com/512/14036/14036432.png" width="60"/>
-  I'm <span style="color:#6A5ACD;">Haitam Najim</span> — Full-Stack Developer & AI Workflow Automation Builder
-</h1>
+<div align="center">
+  <img src="./assets/banner.svg" alt="Haitam Najim — Full-Stack Developer & AI Automation Builder" width="100%" />
+</div>
 
-<p align="center">
-  Passionate about building modern apps, automating workflows with AI, and creating scalable digital solutions.
-</p>
+<div align="center">
+  <a href="https://haitam-najim.me">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2800&pause=900&color=22D3EE&center=true&vCenter=true&width=760&lines=Full-Stack+Developer+%7C+AI+Automation+Builder;React+%2B+Node+%2B+Laravel+%2B+Python;I+automate+the+boring+stuff+%E2%9A%A1;Let%27s+build+something+insane+%F0%9F%9A%80" alt="Typing SVG" />
+  </a>
+</div>
+
+<div align="center">
+  <img src="https://komarev.com/ghpvc/?username=haytamnajim&label=PROFILE+VIEWS&color=7c3aed&style=for-the-badge" alt="Profile views" />
+  <img src="https://img.shields.io/github/followers/haytamnajim?label=FOLLOWERS&style=for-the-badge&color=22d3ee&labelColor=0d1117&logo=github" alt="Followers" />
+  <img src="https://img.shields.io/badge/OPEN%20TO-FREELANCE-e879f9?style=for-the-badge&labelColor=0d1117" alt="Open to freelance" />
+</div>
+
+<div align="center">
+  <img src="./assets/marquee.svg" alt="Tech stack marquee" width="100%" />
+</div>
 
 ---
 
-## <img src="https://cdn-icons-png.flaticon.com/512/7865/7865888.png" width="35"/> About Me
+## ⚡ About Me
 
-- <img src="https://cdn-icons-png.flaticon.com/512/13298/13298257.png" width="20"/> Currently learning: **AI workflow automation**, **LLM integrations**, **Cloud automation tools**
-- <img src="https://cdn-icons-png.flaticon.com/512/3077/3077054.png" width="20"/> Goals: Build scalable apps, automate complex workflows, deliver powerful AI-driven solutions
-- <img src="https://cdn-icons-png.flaticon.com/512/11714/11714277.png" width="20"/> Creating bugs since 2023 (and fixing them with AI)
-- <img src="https://cdn-icons-png.flaticon.com/512/5650/5650669.png" width="20"/> Fun fact: I automate tasks before they even become a problem
+```ts
+const haitam = {
+  name:     "Haitam Najim",
+  role:     "Full-Stack Developer & AI Workflow Automation Builder",
+  location: "Casablanca, Morocco 🇲🇦",
+  stack:    ["TypeScript", "React", "Node.js", "Laravel", "Python"],
+  focus:    ["AI workflows", "LLM integrations", "Cloud automation"],
+  funFact:  "I automate tasks before they even become a problem",
+  motto:    "Ship fast. Automate faster. ⚡",
+} as const;
+```
+
+- 🔭 Currently building **AI-powered automation** and **scalable web apps**
+- 🌱 Learning **LLM orchestration**, **cloud automation** and **system design**
+- 💬 Ask me about **React, TypeScript, Laravel, n8n, OpenAI APIs**
+- 📫 Reach me at **haytamnajim07@gmail.com**
+- 🧠 Creating bugs since 2023 — and fixing them with AI
 
 ---
 
-## <img src="https://cdn-icons-png.flaticon.com/512/6283/6283117.png" width="35"/> Tech Stack
+## 🚀 Tech Arsenal
 
 <div align="center">
 
-<table>
-<tr>
-<td align="center" width="200">
+<img src="https://skillicons.dev/icons?i=ts,js,react,nodejs,python,php,laravel,tailwind,docker,mongodb,postgres,mysql,figma,git,gitlab&perline=15" alt="Tech stack" />
 
-### 💬 Languages
+<br/><br/>
 
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-
-</td>
-
-<td align="center" width="200">
-
-### 🧩 Frameworks
-
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Storybook](https://img.shields.io/badge/Storybook-FF4785?style=flat-square&logo=storybook&logoColor=white)
-
-</td>
-</tr>
-
-<tr>
-<td align="center" width="200">
-
-### 🛠️ Tools
-
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
-![GitLab](https://img.shields.io/badge/GitLab-FC6D26?style=flat-square&logo=gitlab&logoColor=white)
-![Figma](https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white)
-![Slack](https://img.shields.io/badge/Slack-4A154B?style=flat-square&logo=slack&logoColor=white)
-
-</td>
-
-<td align="center" width="200">
-
-### 🤖 Automation
-
-![n8n](https://img.shields.io/badge/n8n-FF6B6B?style=flat-square&logo=n8n&logoColor=white)
-![Make](https://img.shields.io/badge/Make-9B59B6?style=flat-square&logo=integromat&logoColor=white)
-![Zapier](https://img.shields.io/badge/Zapier-FF4A00?style=flat-square&logo=zapier&logoColor=white)
-![Airtable](https://img.shields.io/badge/Airtable-18BFFF?style=flat-square&logo=airtable&logoColor=white)
-![Notion](https://img.shields.io/badge/Notion-000000?style=flat-square&logo=notion&logoColor=white)
-
-</td>
-</tr>
-
-<tr>
-<td align="center" width="200">
-
-### 🗄️ Databases
-
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
-
-</td>
-
-<td align="center" width="200">
-
-### 🧠 AI & ML
-
-![OpenAI](https://img.shields.io/badge/OpenAI-412991?style=flat-square&logo=openai&logoColor=white)
-![LangChain](https://img.shields.io/badge/LangChain-1E293B?style=flat-square&logo=langchain&logoColor=white)
-![HuggingFace](https://img.shields.io/badge/HuggingFace-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
-
-</td>
-</tr>
-</table>
+<img src="https://img.shields.io/badge/TypeScript-0d1117?style=for-the-badge&logo=typescript&logoColor=3178C6" alt="TypeScript" />
+<img src="https://img.shields.io/badge/React-0d1117?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
+<img src="https://img.shields.io/badge/Node.js-0d1117?style=for-the-badge&logo=nodedotjs&logoColor=339933" alt="Node.js" />
+<img src="https://img.shields.io/badge/Laravel-0d1117?style=for-the-badge&logo=laravel&logoColor=FF2D20" alt="Laravel" />
+<img src="https://img.shields.io/badge/Python-0d1117?style=for-the-badge&logo=python&logoColor=3776AB" alt="Python" />
+<img src="https://img.shields.io/badge/PostgreSQL-0d1117?style=for-the-badge&logo=postgresql&logoColor=4169E1" alt="PostgreSQL" />
+<img src="https://img.shields.io/badge/Docker-0d1117?style=for-the-badge&logo=docker&logoColor=2496ED" alt="Docker" />
 
 <br/>
 
-<img src="https://skillicons.dev/icons?i=js,ts,react,nodejs,python,php,laravel,tailwind,docker,mongodb,postgres,mysql,figma,git,gitlab&perline=15" />
+<img src="https://img.shields.io/badge/n8n-0d1117?style=for-the-badge&logo=n8n&logoColor=EA4B71" alt="n8n" />
+<img src="https://img.shields.io/badge/Make-0d1117?style=for-the-badge&logo=make&logoColor=6D00CC" alt="Make" />
+<img src="https://img.shields.io/badge/Zapier-0d1117?style=for-the-badge&logo=zapier&logoColor=FF4A00" alt="Zapier" />
+<img src="https://img.shields.io/badge/OpenAI-0d1117?style=for-the-badge&logo=openai&logoColor=412991" alt="OpenAI" />
+<img src="https://img.shields.io/badge/LangChain-0d1117?style=for-the-badge&logo=langchain&logoColor=1C3C3C" alt="LangChain" />
+<img src="https://img.shields.io/badge/HuggingFace-0d1117?style=for-the-badge&logo=huggingface&logoColor=FFD21E" alt="HuggingFace" />
 
 </div>
 
 ---
 
-## <img src="https://cdn-icons-png.flaticon.com/512/8160/8160941.png" width="35"/> My Real Contribution Snake
-
-<div align="center">
-  <img src="https://raw.githubusercontent.com/haytamnajim/haytamnajim/output/github-contribution-grid-snake.svg" alt="Snake Animation" />
-</div>
-
----
-
-## 🟩 My Name in Contributions
+## 📊 GitHub Universe
 
 <div align="center">
 
-<img src="./haitam.svg" alt="HAITAM" width="900"/>
+<table border="0">
+  <tr>
+    <td>
+      <img height="180" src="https://github-readme-stats.vercel.app/api?username=haytamnajim&show_icons=true&include_all_commits=true&count_private=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=22D3EE&icon_color=E879F9&text_color=C9D1D9&rank_icon=github" alt="GitHub stats" />
+    </td>
+    <td>
+      <img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=haytamnajim&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=22D3EE&text_color=C9D1D9" alt="Top languages" />
+    </td>
+  </tr>
+</table>
 
-</div>
+<img src="https://streak-stats.demolab.com?user=haytamnajim&theme=tokyonight&hide_border=true&background=0D1117&ring=22D3EE&fire=E879F9&currStreakLabel=22D3EE&sideLabels=818CF8&dates=8B9BB4" alt="GitHub streak" />
 
----
+<br/><br/>
 
-## <img src="https://cdn-icons-png.flaticon.com/512/11354/11354980.png" width="35"/> Activity Overview
-
-<div align="center">
-  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=haytamnajim&theme=dark" alt="Activity Overview" />
-</div>
-
----
-
-## <img src="https://cdn-icons-png.flaticon.com/512/1011/1011579.png" width="35"/> GitHub Stats
-
-<div align="center">
-  <img src="https://ghstats.dev/api/card?username=haytamnajim&theme=dark&show_icons=true" height="165" alt="GitHub Stats" />
-  <img src="https://ghstats.dev/api/card?username=haytamnajim&theme=dark&show_icons=true&layout=compact" height="165" alt="Top Langs" />
-</div>
-
----
-
-## <img src="https://cdn-icons-png.flaticon.com/512/4207/4207232.png" width="35"/> Let's Connect
-
-<div align="center">
-
-<p>
-  <a href="https://www.linkedin.com/in/haitam-najim-653b8630a/" target="_blank">
-    <img src="https://skillicons.dev/icons?i=linkedin" width="45" height="45" alt="LinkedIn"/>
-  </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="mailto:haytamnajim07@gmail.com">
-    <img src="https://skillicons.dev/icons?i=gmail" width="45" height="45" alt="Gmail"/>
-  </a>
-</p>
+<img src="https://github-profile-trophy.vercel.app/?username=haytamnajim&theme=tokyonight&no-frame=true&no-bg=true&column=7&margin-w=6&margin-h=6" alt="GitHub trophies" />
 
 </div>
 
 ---
 
+## 🐍 Watch the Snake Eat My Contributions
+
+<div align="center">
+  <img src="https://raw.githubusercontent.com/haytamnajim/haytamnajim/output/github-contribution-grid-snake.svg" alt="Contribution snake animation" />
+</div>
+
+---
+
+## 🔠 My Name in Contributions
+
+<div align="center">
+  <img src="./haitam.svg" alt="HAITAM in GitHub contribution squares" width="900" />
+</div>
+
+---
+
+## 📈 Contribution Activity
+
+<div align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=haytamnajim&bg_color=0D1117&color=22D3EE&line=E879F9&point=FFFFFF&area=true&hide_border=true&custom_title=Contribution%20Graph" alt="Contribution activity graph" width="100%" />
+</div>
+
+---
+
+## 💬 Dev Quote of the Day
+
+<div align="center">
+  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=tokyonight" alt="Random dev quote" />
+</div>
+
+---
+
+## 🤝 Let's Connect
+
 <div align="center">
 
-![Visitors](https://visitor-badge.laobi.icu/badge?page_id=haytamnajim.haytamnajim&left_color=6A5ACD&right_color=blueviolet&left_text=Visitors)
+<a href="https://www.linkedin.com/in/haitam-najim-653b8630a/" target="_blank">
+  <img src="https://img.shields.io/badge/LinkedIn-0d1117?style=for-the-badge&logo=linkedin&logoColor=0A66C2" alt="LinkedIn" />
+</a>
+<a href="mailto:haytamnajim07@gmail.com">
+  <img src="https://img.shields.io/badge/Gmail-0d1117?style=for-the-badge&logo=gmail&logoColor=EA4335" alt="Gmail" />
+</a>
+<a href="https://haitam-najim.me" target="_blank">
+  <img src="https://img.shields.io/badge/Portfolio-0d1117?style=for-the-badge&logo=vercel&logoColor=FFFFFF" alt="Portfolio" />
+</a>
+<a href="https://github.com/haytamnajim" target="_blank">
+  <img src="https://img.shields.io/badge/GitHub-0d1117?style=for-the-badge&logo=github&logoColor=FFFFFF" alt="GitHub" />
+</a>
 
-&nbsp;&nbsp;
+<br/><br/>
 
-![Flaticon](https://img.shields.io/badge/Icons%20by-Flaticon-6A5ACD?style=flat-square&logoColor=white)
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:22D3EE,50:818CF8,100:E879F9&height=110&section=footer&text=Thanks%20for%20stopping%20by!&fontSize=26&fontColor=ffffff&animation=twinkling" alt="Footer" width="100%" />
 
 </div>
