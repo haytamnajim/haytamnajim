@@ -1,0 +1,69 @@
+{
+  "username": "haytamnajim",
+  "shortName": "Haitam",
+  "role": "Full-Stack Developer who builds cinematic portfolio sites",
+  "location": "Casablanca, Morocco",
+  "about": [
+    "building AI-powered automation and scalable web apps",
+    "learning LLM orchestration, cloud automation and system design",
+    "shipped an AI workflow automation tool last month",
+    "creating bugs since 2023 and fixing them with AI"
+  ],
+  "stack": [
+    "TypeScript", "React", "Node.js", "Laravel", "Python",
+    "PostgreSQL", "Docker", "MongoDB", "n8n", "Make",
+    "Zapier", "OpenAI", "LangChain", "HuggingFace", "Figma"
+  ],
+  "projects": [
+    {
+      "name": "Email-Tacker",
+      "link": "https://github.com/haytamnajim/Email_tracker",
+      "description": "Track email opens and engagement with analytics",
+      "language": "TypeScript",
+      "tags": ["Node.js", "Email", "Analytics"]
+    },
+    {
+      "name": "GitHub Profile Builder",
+      "link": "https://github.com/haytamnajim/haytamnajim",
+      "description": "Animated contribution-square profile generator",
+      "language": "JavaScript",
+      "tags": ["SVG", "Animation", "GitHub"]
+    },
+    {
+      "name": "Email Tracker Pro",
+      "link": "https://github.com/haytamnajim/Email_tracker",
+      "description": "Advanced email tracking with open/snooze/batch features",
+      "language": "TypeScript",
+      "tags": ["React", "Node.js", "Analytics"]
+    },
+    {
+      "name": "AI Automation Studio",
+      "link": "https://github.com/haytamnajim/AI_Radar_tools-",
+      "description": "Tools for AI workflow automation and LLM integration",
+      "language": "JavaScript",
+      "tags": ["Python", "OpenAI", "Automation"]
+    }
+  ],
+  "links": {
+    "instagram": "https://instagram.com/haytamnajim",
+    "github": "https://github.com/haytamnajim",
+    "linkedin": "https://linkedin.com/in/haitam-najim-653b8630a",
+    "email": "mailto:haytamnajim07@gmail.com"
+  },
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
