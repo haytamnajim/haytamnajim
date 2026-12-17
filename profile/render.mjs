@@ -29,8 +29,8 @@ const THEMES = {
   light: {
     name: "light",
     ...config.colors.light,
-    surface: "#F6EAE4",
-    surfaceBorder: "#E8D1C9",
+    surface: "#F1F5FC",
+    surfaceBorder: "#D9E2F1",
     accent: config.colors.light.squares[3],
     bright: config.colors.light.squares[4],
     soft: config.colors.light.squares[2],
@@ -38,8 +38,8 @@ const THEMES = {
   dark: {
     name: "dark",
     ...config.colors.dark,
-    surface: "#1B0E0F",
-    surfaceBorder: "#301B1D",
+    surface: "#111A2E",
+    surfaceBorder: "#22304D",
     accent: config.colors.dark.squares[3],
     bright: config.colors.dark.squares[4],
     soft: config.colors.dark.squares[2],
