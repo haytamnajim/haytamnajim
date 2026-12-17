@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-17T11:54:00.672Z",
+  "fetchedAt": "2026-12-17T12:31:44.578Z",
   "profile": {
     "name": "Haitam Najim ",
     "bio": "Full-Stack Developer & AI Workflow Automation Builder",
@@ -9,13 +9,13 @@
     "followers": 3,
     "following": 1
   },
-  "totalCommits": 365,
+  "totalCommits": 366,
   "totalPullRequests": 40,
   "totalIssues": 2,
   "totalStars": 8,
   "totalRepos": 18,
   "contributionCalendar": {
-    "totalContributions": 43663,
+    "totalContributions": 43827,
     "weeks": [
       {
         "firstDay": "2025-12-18",
@@ -1738,7 +1738,7 @@
           },
           {
             "date": "2026-12-17",
-            "contributionCount": 3
+            "contributionCount": 167
           }
         ]
       }
@@ -1827,7 +1827,14 @@
         "name": "JavaScript",
         "color": "#f1e05a"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "size": 59889,
+          "color": "#f1e05a"
+        }
+      ]
     },
     {
       "name": "Email_tracker",
@@ -1837,7 +1844,34 @@
         "name": "HTML",
         "color": "#e34c26"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "HTML",
+          "size": 563666,
+          "color": "#e34c26"
+        },
+        {
+          "name": "TypeScript",
+          "size": 504370,
+          "color": "#3178c6"
+        },
+        {
+          "name": "JavaScript",
+          "size": 29166,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "size": 13499,
+          "color": "#663399"
+        },
+        {
+          "name": "Standard ML",
+          "size": 536,
+          "color": "#dc566d"
+        }
+      ]
     },
     {
       "name": "pipecat-voice-bot",
@@ -1847,7 +1881,44 @@
         "name": "Python",
         "color": "#3572A5"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "Python",
+          "size": 14770723,
+          "color": "#3572A5"
+        },
+        {
+          "name": "TypeScript",
+          "size": 324208,
+          "color": "#3178c6"
+        },
+        {
+          "name": "Jinja",
+          "size": 128941,
+          "color": "#a52a22"
+        },
+        {
+          "name": "JavaScript",
+          "size": 21275,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "size": 18867,
+          "color": "#663399"
+        },
+        {
+          "name": "HTML",
+          "size": 3485,
+          "color": "#e34c26"
+        },
+        {
+          "name": "Shell",
+          "size": 3441,
+          "color": "#89e051"
+        }
+      ]
     },
     {
       "name": "OumniRoute",
@@ -1857,7 +1928,64 @@
         "name": "TypeScript",
         "color": "#3178c6"
       },
-      "stargazerCount": 2
+      "stargazerCount": 2,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "size": 69479314,
+          "color": "#3178c6"
+        },
+        {
+          "name": "JavaScript",
+          "size": 3517960,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "Shell",
+          "size": 117095,
+          "color": "#89e051"
+        },
+        {
+          "name": "Python",
+          "size": 59659,
+          "color": "#3572A5"
+        },
+        {
+          "name": "Dockerfile",
+          "size": 25423,
+          "color": "#384d54"
+        },
+        {
+          "name": "CSS",
+          "size": 22527,
+          "color": "#663399"
+        },
+        {
+          "name": "C",
+          "size": 5587,
+          "color": "#555555"
+        },
+        {
+          "name": "PowerShell",
+          "size": 3110,
+          "color": "#012456"
+        },
+        {
+          "name": "HTML",
+          "size": 2084,
+          "color": "#e34c26"
+        },
+        {
+          "name": "Makefile",
+          "size": 1873,
+          "color": "#427819"
+        },
+        {
+          "name": "Nix",
+          "size": 889,
+          "color": "#7e7eff"
+        }
+      ]
     },
     {
       "name": "OpenWA",
@@ -1867,7 +1995,64 @@
         "name": "TypeScript",
         "color": "#3178c6"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "size": 12828715,
+          "color": "#3178c6"
+        },
+        {
+          "name": "JavaScript",
+          "size": 416345,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "Java",
+          "size": 398004,
+          "color": "#b07219"
+        },
+        {
+          "name": "Go",
+          "size": 290857,
+          "color": "#00ADD8"
+        },
+        {
+          "name": "CSS",
+          "size": 230618,
+          "color": "#663399"
+        },
+        {
+          "name": "Shell",
+          "size": 203337,
+          "color": "#89e051"
+        },
+        {
+          "name": "Python",
+          "size": 201505,
+          "color": "#3572A5"
+        },
+        {
+          "name": "PHP",
+          "size": 184159,
+          "color": "#4F5D95"
+        },
+        {
+          "name": "Dockerfile",
+          "size": 20886,
+          "color": "#384d54"
+        },
+        {
+          "name": "Go Template",
+          "size": 1782,
+          "color": "#00ADD8"
+        },
+        {
+          "name": "HTML",
+          "size": 532,
+          "color": "#e34c26"
+        }
+      ]
     },
     {
       "name": "haytam-najim-portfolio",
@@ -1877,7 +2062,24 @@
         "name": "JavaScript",
         "color": "#f1e05a"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "size": 272109,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "size": 105675,
+          "color": "#663399"
+        },
+        {
+          "name": "HTML",
+          "size": 2202,
+          "color": "#e34c26"
+        }
+      ]
     },
     {
       "name": "FlowMarket",
@@ -1887,7 +2089,29 @@
         "name": "TypeScript",
         "color": "#3178c6"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "size": 536792,
+          "color": "#3178c6"
+        },
+        {
+          "name": "JavaScript",
+          "size": 20929,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "PLpgSQL",
+          "size": 12250,
+          "color": "#336790"
+        },
+        {
+          "name": "CSS",
+          "size": 4412,
+          "color": "#663399"
+        }
+      ]
     },
     {
       "name": "Rubik-s-Cube-Solver",
@@ -1897,7 +2121,34 @@
         "name": "JavaScript",
         "color": "#f1e05a"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "size": 105879,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "HTML",
+          "size": 60045,
+          "color": "#e34c26"
+        },
+        {
+          "name": "CSS",
+          "size": 15094,
+          "color": "#663399"
+        },
+        {
+          "name": "Python",
+          "size": 4689,
+          "color": "#3572A5"
+        },
+        {
+          "name": "Dockerfile",
+          "size": 418,
+          "color": "#384d54"
+        }
+      ]
     },
     {
       "name": "weather-app",
@@ -1907,7 +2158,24 @@
         "name": "JavaScript",
         "color": "#f1e05a"
       },
-      "stargazerCount": 1
+      "stargazerCount": 1,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "size": 95955,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "size": 86694,
+          "color": "#663399"
+        },
+        {
+          "name": "HTML",
+          "size": 1000,
+          "color": "#e34c26"
+        }
+      ]
     },
     {
       "name": "matlou7ch-app",
@@ -1917,7 +2185,24 @@
         "name": "JavaScript",
         "color": "#f1e05a"
       },
-      "stargazerCount": 5
+      "stargazerCount": 5,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "size": 323457,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "size": 205644,
+          "color": "#663399"
+        },
+        {
+          "name": "HTML",
+          "size": 1890,
+          "color": "#e34c26"
+        }
+      ]
     },
     {
       "name": "Ai_Radar_tools-",
@@ -1927,7 +2212,24 @@
         "name": "JavaScript",
         "color": "#f1e05a"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "size": 35099,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "size": 26339,
+          "color": "#663399"
+        },
+        {
+          "name": "HTML",
+          "size": 358,
+          "color": "#e34c26"
+        }
+      ]
     },
     {
       "name": "location-voiture-",
@@ -1937,7 +2239,24 @@
         "name": "CSS",
         "color": "#663399"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "CSS",
+          "size": 125025,
+          "color": "#663399"
+        },
+        {
+          "name": "JavaScript",
+          "size": 111613,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "HTML",
+          "size": 38997,
+          "color": "#e34c26"
+        }
+      ]
     },
     {
       "name": "Agent-Gmail",
@@ -1947,7 +2266,19 @@
         "name": "HTML",
         "color": "#e34c26"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "HTML",
+          "size": 98114,
+          "color": "#e34c26"
+        },
+        {
+          "name": "Java",
+          "size": 30143,
+          "color": "#b07219"
+        }
+      ]
     },
     {
       "name": "angular",
@@ -1957,7 +2288,24 @@
         "name": "TypeScript",
         "color": "#3178c6"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "size": 10052,
+          "color": "#3178c6"
+        },
+        {
+          "name": "HTML",
+          "size": 1752,
+          "color": "#e34c26"
+        },
+        {
+          "name": "CSS",
+          "size": 636,
+          "color": "#663399"
+        }
+      ]
     },
     {
       "name": "python-mini-projects",
@@ -1967,14 +2315,22 @@
         "name": "Python",
         "color": "#3572A5"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "Python",
+          "size": 55970,
+          "color": "#3572A5"
+        }
+      ]
     },
     {
       "name": "haytamnajim.github.io",
       "description": "",
       "url": "https://github.com/haytamnajim/haytamnajim.github.io",
       "primaryLanguage": null,
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": []
     },
     {
       "name": "generate-cv",
@@ -1984,7 +2340,24 @@
         "name": "JavaScript",
         "color": "#f1e05a"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "size": 75243,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "size": 10185,
+          "color": "#663399"
+        },
+        {
+          "name": "HTML",
+          "size": 357,
+          "color": "#e34c26"
+        }
+      ]
     },
     {
       "name": "module2-solution",
@@ -1994,7 +2367,19 @@
         "name": "CSS",
         "color": "#663399"
       },
-      "stargazerCount": 0
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "CSS",
+          "size": 1257,
+          "color": "#663399"
+        },
+        {
+          "name": "HTML",
+          "size": 830,
+          "color": "#e34c26"
+        }
+      ]
     }
   ]
 }
