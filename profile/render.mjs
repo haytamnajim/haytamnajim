@@ -709,6 +709,10 @@ function serviceIcon(kind, x, y, size, fill) {
       `<circle cx="18.5" cy="12" r="2.2" fill="${fill}"/>` +
       `<circle cx="5.5" cy="18" r="2.2" fill="${fill}"/>` +
       `<path d="M7.5 6.8l8.7 4.2M7.5 17.2l8.7-4.2" ${stroke}/>`;
+  } else if (kind === "cloud") {
+    inner =
+      `<path d="M7 18.5h10a4 4 0 0 0 .7-7.94 6 6 0 0 0-11.4-1.8A5 5 0 0 0 7 18.5z" ${stroke}/>` +
+      `<path d="M9 14.5h6" ${stroke}/>`;
   } else {
     inner = `<path d="M8.5 6L3 12l5.5 6M15.5 6L21 12l-5.5 6M13.6 4.5l-3.2 15" ${stroke}/>`;
   }
@@ -726,7 +730,7 @@ function buildServices(theme) {
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "What I build", "AI automation services / 4 pillars");
+      out += head(ctx, "What I build", "AI automation, data + cloud / 4 pillars");
 
       services.forEach((service, index) => {
         const x = 36 + index * 306;
@@ -867,6 +871,14 @@ const STACK_ICONS = {
   HuggingFace: si.siHuggingface,
   Figma: si.siFigma,
   FastAPI: si.siFastapi,
+  "Apache Spark": si.siApachespark,
+  "Apache Kafka": si.siApachekafka,
+  "Apache Airflow": si.siApacheairflow,
+  Snowflake: si.siSnowflake,
+  "Google Cloud": si.siGooglecloud,
+  Kubernetes: si.siKubernetes,
+  Terraform: si.siTerraform,
+  Databricks: si.siDatabricks,
 };
 
 function stackIcon(ctx, tech, x, y, size, fill) {
@@ -884,13 +896,14 @@ function stackIcon(ctx, tech, x, y, size, fill) {
 const STACK_GROUPS = [
   { label: "FRONTEND / BACKEND", subtitle: "WEB & APIs" },
   { label: "DATA / AI / AUTOMATION", subtitle: "PIPELINES & AGENTS" },
+  { label: "BIG DATA / CLOUD", subtitle: "STREAMING & INFRA" },
 ];
 
 function buildStack(theme) {
   card(
     "3-stack",
     1280,
-    448,
+    584,
     theme,
     `Tech stack: ${config.stack.join(", ")}`,
     (ctx) => {
@@ -898,13 +911,14 @@ function buildStack(theme) {
       let out = cardBase(ctx);
       out += head(ctx, "Stack", "grouped tiles / flip wave on a 12s loop");
 
-      const tiles = config.stack.slice(0, 16);
-      const rows = [tiles.slice(0, 8), tiles.slice(8, 16)];
-      const size = 124;
-      const gap = 18;
+      const tiles = config.stack.slice(0, 24);
+      const rows = [tiles.slice(0, 8), tiles.slice(8, 16), tiles.slice(16, 24)];
+      const size = 114;
+      const gap = 16;
       const rowConfig = [
         { labelY: 98, tileY: 110, label: STACK_GROUPS[0] },
-        { labelY: 276, tileY: 288, label: STACK_GROUPS[1] },
+        { labelY: 262, tileY: 274, label: STACK_GROUPS[1] },
+        { labelY: 426, tileY: 438, label: STACK_GROUPS[2] },
       ];
 
       rows.forEach((row, rowIndex) => {
@@ -942,14 +956,14 @@ function buildStack(theme) {
 
           out += `<g class="front" style="animation-delay:${delay}ms">`;
           out += rect(x, y, size, size, t.surface, { rx: 11, stroke: t.surfaceBorder });
-          out += txt(ctx, x + 14, y + 22, String(index + 1).padStart(2, "0"), {
+          out += txt(ctx, x + 14, y + 20, String(index + 1).padStart(2, "0"), {
             size: 8,
             fill: t.secondary,
             ls: 1,
           });
-          out += stackIcon(ctx, tech, x + (size - 46) / 2, y + 28, 46, t.text);
-          out += txt(ctx, x + size / 2, y + 102, tech, {
-            size: 11,
+          out += stackIcon(ctx, tech, x + (size - 42) / 2, y + 26, 42, t.text);
+          out += txt(ctx, x + size / 2, y + 98, tech, {
+            size: 10.5,
             weight: 700,
             anchor: "middle",
           });
@@ -957,9 +971,9 @@ function buildStack(theme) {
 
           out += `<g class="back" opacity="0" style="animation-delay:${delay}ms">`;
           out += rect(x, y, size, size, backFill, { rx: 11 });
-          out += stackIcon(ctx, tech, x + (size - 46) / 2, y + 28, 46, backFg);
-          out += txt(ctx, x + size / 2, y + 102, tech, {
-            size: 11,
+          out += stackIcon(ctx, tech, x + (size - 42) / 2, y + 26, 42, backFg);
+          out += txt(ctx, x + size / 2, y + 98, tech, {
+            size: 10.5,
             weight: 700,
             fill: backFg,
             anchor: "middle",
@@ -2378,6 +2392,148 @@ function buildBlueprints(theme) {
 }
 
 /* ------------------------------------------------------------------ */
+/* 08g - Big Data & Cloud                                              */
+/* ------------------------------------------------------------------ */
+
+function datacloudIcon(kind, x, y, size, fill) {
+  const scale = size / 24;
+  const stroke = `fill="none" stroke="${fill}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+  let inner = "";
+  if (kind === "ingest") {
+    inner = `<path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M4 20h16" ${stroke}/>`;
+  } else if (kind === "store") {
+    inner =
+      `<ellipse cx="12" cy="6" rx="7.5" ry="3" ${stroke}/>` +
+      `<path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" ${stroke}/>`;
+  } else if (kind === "process") {
+    inner =
+      `<rect x="8" y="8" width="8" height="8" rx="1.5" ${stroke}/>` +
+      `<path d="M10 4v4M14 4v4M10 16v4M14 16v4M4 10h4M4 14h4M16 10h4M16 14h4" ${stroke}/>`;
+  } else {
+    inner =
+      `<path d="M4 20V4M4 20h16" ${stroke}/>` +
+      `<path d="M8 16v-5M12 16V8M16 16v-8" ${stroke}/>` +
+      `<path d="M8 9l4-3 4 1" ${stroke}/>`;
+  }
+  return `<g transform="translate(${x} ${y}) scale(${scale})">${inner}</g>`;
+}
+
+function buildDatacloud(theme) {
+  const pipeline = (config.datacloud?.pipeline ?? []).slice(0, 4);
+  const tools = (config.datacloud?.tools ?? []).slice(0, 8);
+  card(
+    "18-datacloud",
+    1280,
+    282,
+    theme,
+    `Big Data and Cloud pipeline: ${pipeline
+      .map((step) => step.label)
+      .join(" -> ")} with animated data packets and cloud stack chips`,
+    (ctx) => {
+      const t = ctx.theme;
+      let out = cardBase(ctx);
+      out += head(ctx, "Big Data & Cloud", "data pipelines / cloud-native infrastructure / 12s loop");
+
+      const nodeW = 256;
+      const nodeH = 92;
+      const gap = 54;
+      const count = Math.max(1, pipeline.length);
+      const total = count * nodeW + (count - 1) * gap;
+      const startX = (1280 - total) / 2;
+      const nodeY = 84;
+      const iconKinds = ["ingest", "store", "process", "serve"];
+      const delays = pipeline.map((_, index) => (1 + index * 1.5) % 12);
+
+      pipeline.forEach((step, index) => {
+        const x = startX + index * (nodeW + gap);
+        out += rect(x, nodeY, nodeW, nodeH, t.surface, { rx: 10, stroke: t.surfaceBorder });
+        out += rect(x, nodeY, nodeW, nodeH, "none", {
+          rx: 10,
+          stroke: t.accent,
+          sw: 1.5,
+          cls: "dcPulse",
+          extra: `opacity="0" style="animation-delay:-${(12 - delays[index]).toFixed(1)}s"`,
+        });
+        out += txt(ctx, x + 14, nodeY + 21, String(index + 1).padStart(2, "0"), {
+          size: 8,
+          fill: t.secondary,
+          ls: 1,
+        });
+        out += `<g opacity=".9">${datacloudIcon(
+          iconKinds[index] ?? "process",
+          x + nodeW - 30,
+          nodeY + 12,
+          17,
+          t.accent
+        )}</g>`;
+        out += txt(ctx, x + 14, nodeY + 50, clipText(String(step.label ?? "").toUpperCase(), 22), {
+          size: 12.5,
+          weight: 700,
+          ls: 0.3,
+        });
+        out += txt(ctx, x + 14, nodeY + 70, clipText(step.note ?? "", 44), {
+          size: 8.2,
+          fill: t.secondary,
+        });
+
+        if (index < pipeline.length - 1) {
+          const cx = x + nodeW;
+          out += line(cx + 5, nodeY + 46, cx + gap - 6, nodeY + 46, t.accent, {
+            sw: 1.2,
+            opacity: 0.45,
+          });
+          out += `<path d="M${cx + gap - 7} ${nodeY + 42}l5 4-5 4z" fill="${t.accent}" opacity=".7"/>`;
+          out += `<circle class="dcPacket" cx="${cx + 7}" cy="${nodeY + 46}" r="3.2" fill="${t.bright}" opacity="0" style="animation-delay:-${(12 - delays[index]).toFixed(1)}s"/>`;
+        }
+      });
+
+      if (tools.length) {
+        out += txt(ctx, 51, 212, "DATA + CLOUD STACK", {
+          size: 8,
+          weight: 700,
+          fill: t.accent,
+          ls: 1.5,
+        });
+        out += txt(ctx, 1229, 212, "streaming / warehouse / orchestration / IaC", {
+          size: 7.5,
+          fill: t.secondary,
+          anchor: "end",
+          ls: 0.6,
+        });
+
+        const chipH = 30;
+        const chipY = 224;
+        const widths = tools.map((tool) => Math.round(String(tool).length * 4.9 + 54));
+        const totalW = widths.reduce((sum, width) => sum + width, 0) + (tools.length - 1) * 10;
+        let cx = (1280 - totalW) / 2;
+        tools.forEach((tool, index) => {
+          const width = widths[index];
+          out += `<g class="fade" style="animation-delay:${400 + index * 70}ms">`;
+          out += rect(cx, chipY, width, chipH, t.card, { rx: 15, stroke: t.surfaceBorder });
+          out += `<g opacity=".95">${stackIcon(ctx, tool, cx + 12, chipY + 8, 14, t.accent)}</g>`;
+          out += txt(ctx, cx + 33, chipY + 19.5, clipText(tool, 15), {
+            size: 8,
+            weight: 700,
+          });
+          out += `<circle class="statusDot" cx="${cx + width - 12}" cy="${chipY + 15}" r="2.4" fill="${t.accent}" style="animation-delay:-${(index * 0.23).toFixed(2)}s"/>`;
+          out += `</g>`;
+          cx += width + 10;
+        });
+      }
+
+      return out;
+    },
+    "",
+    `
+.dcPulse{animation:dcPulse 12s ease-in-out infinite both}
+@keyframes dcPulse{0%,7%{opacity:0}9%,18%{opacity:1}23%,100%{opacity:0}}
+.dcPacket{animation:dcPacket 12s linear infinite both}
+@keyframes dcPacket{0%,1%{transform:translateX(0);opacity:0}2%{opacity:1}6%{transform:translateX(36px);opacity:1}7%,100%{transform:translateX(36px);opacity:0}}
+`
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* 08c - Ticker separator                                              */
 /* ------------------------------------------------------------------ */
 
@@ -2504,6 +2660,7 @@ for (const themeName of ["light", "dark"]) {
   buildAutomation(theme);
   buildAgent(theme);
   buildBlueprints(theme);
+  buildDatacloud(theme);
   buildSeparator(theme);
   buildStats(theme);
   buildLanguages(theme);
@@ -2628,6 +2785,16 @@ blocks.push(
     `Workflow blueprints: ${(config.blueprints ?? [])
       .map((item) => item.title)
       .join(", ")} with animated step flows`,
+    "100%"
+  )
+);
+
+blocks.push(
+  pictureBlock(
+    "18-datacloud",
+    `Big Data and Cloud pipeline: ${(config.datacloud?.pipeline ?? [])
+      .map((step) => step.label)
+      .join(" -> ")} with animated data packets and cloud stack chips`,
     "100%"
   )
 );

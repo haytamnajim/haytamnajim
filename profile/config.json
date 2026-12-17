@@ -1,31 +1,34 @@
 {
   "username": "haytamnajim",
   "shortName": "Haitam",
-  "role": "AI Automation Engineer / Full-Stack Developer",
+  "role": "AI Automation Engineer / Big Data, Cloud & Full-Stack",
   "location": "Casablanca, Morocco",
   "about": [
-    "designing AI automation systems and agentic workflows",
-    "building LLM pipelines with RAG and tool calling",
+    "designing AI automation, Big Data and cloud systems",
+    "building LLM workflows, data pipelines and cloud platforms",
     "shipped an AI workflow automation tool last month",
     "creating bugs since 2023 and fixing them with AI"
   ],
   "stack": [
     "TypeScript", "React", "Figma", "Node.js", "Laravel", "Python",
     "PostgreSQL", "Docker", "MongoDB", "n8n", "Make", "Zapier",
-    "OpenAI", "LangChain", "HuggingFace", "FastAPI"
+    "OpenAI", "LangChain", "HuggingFace", "FastAPI",
+    "Apache Spark", "Apache Kafka", "Apache Airflow", "Snowflake",
+    "Google Cloud", "Kubernetes", "Terraform", "Databricks"
   ],
   "ticker": [
     "AI AUTOMATION ENGINEER",
+    "BIG DATA + CLOUD",
+    "CLOUD DATA PIPELINES",
     "AGENTIC WORKFLOWS",
-    "LLM + TOOL CALLING",
     "REACT + NODE.JS",
     "CASABLANCA, MOROCCO",
     "OPEN TO WORK"
   ],
   "now": [
-    { "label": "building", "value": "agentic AI automation and cinematic web apps" },
-    { "label": "learning", "value": "LLM orchestration, RAG and multi-agent systems" },
-    { "label": "open to", "value": "AI Automation / Full-Stack roles, Casablanca or remote" }
+    { "label": "building", "value": "agentic AI automation, data pipelines and cloud systems" },
+    { "label": "learning", "value": "LLM orchestration, RAG, streaming data and cloud architecture" },
+    { "label": "open to", "value": "AI Automation / Big Data & Cloud / Full-Stack roles, Casablanca or remote" }
   ],
   "automation": {
     "pipeline": [
@@ -61,11 +64,23 @@
       "icon": "flow"
     },
     {
-      "title": "FULL-STACK APPS",
-      "note": "React / Node.js / TypeScript / PostgreSQL",
-      "icon": "app"
+      "title": "BIG DATA & CLOUD",
+      "note": "Spark / Kafka / warehouses / Kubernetes",
+      "icon": "cloud"
     }
   ],
+  "datacloud": {
+    "pipeline": [
+      { "label": "INGEST", "note": "Kafka / events / CDC / batch" },
+      { "label": "STORE", "note": "lakehouse / warehouse / object storage" },
+      { "label": "PROCESS", "note": "Spark / SQL / orchestration" },
+      { "label": "SERVE", "note": "BI dashboards / APIs / ML" }
+    ],
+    "tools": [
+      "Apache Spark", "Apache Kafka", "Apache Airflow", "Snowflake",
+      "Google Cloud", "Kubernetes", "Terraform", "Databricks"
+    ]
+  },
   "blueprints": [
     {
       "title": "INBOX TRIAGE",
