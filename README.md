@@ -2,82 +2,82 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/1-header-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/1-header-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/1-header-light.svg?v=0ba9746f1e" alt="Haitam - Full-Stack Developer who builds cinematic portfolio sites, Casablanca, Morocco" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/1-header-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/1-header-light.svg?v=d6beff1cce">
+  <img src="profile/cards/1-header-light.svg?v=d6beff1cce" alt="Haitam - Full-Stack Developer who builds cinematic portfolio sites, Casablanca, Morocco" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/2-about-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/2-about-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/2-about-light.svg?v=0ba9746f1e" alt="About Haitam: git log with 4 entries" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/2-about-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/2-about-light.svg?v=d6beff1cce">
+  <img src="profile/cards/2-about-light.svg?v=d6beff1cce" alt="About Haitam: git log with 4 entries" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/3-stack-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/3-stack-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/3-stack-light.svg?v=0ba9746f1e" alt="Tech stack: TypeScript, React, Node.js, Laravel, Python, PostgreSQL, Docker, MongoDB, n8n, Make, Zapier, OpenAI, LangChain, HuggingFace, Figma" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/3-stack-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/3-stack-light.svg?v=d6beff1cce">
+  <img src="profile/cards/3-stack-light.svg?v=d6beff1cce" alt="Tech stack: TypeScript, React, Node.js, Laravel, Python, PostgreSQL, Docker, MongoDB, n8n, Make, Zapier, OpenAI, LangChain, HuggingFace, Figma" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/4-stats-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/4-stats-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/4-stats-light.svg?v=0ba9746f1e" alt="GitHub stats: commits, pull requests, issues, stars and repositories" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/4-stats-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/4-stats-light.svg?v=d6beff1cce">
+  <img src="profile/cards/4-stats-light.svg?v=d6beff1cce" alt="GitHub stats: commits, pull requests, issues, stars and repositories" width="49%">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/5-languages-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/5-languages-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/5-languages-light.svg?v=0ba9746f1e" alt="Languages by repository bytes: TypeScript 78%, Python 14%, JavaScript 5%, CSS 1%, Other 2%" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/5-languages-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/5-languages-light.svg?v=d6beff1cce">
+  <img src="profile/cards/5-languages-light.svg?v=d6beff1cce" alt="Languages by repository bytes: TypeScript 78%, Python 14%, JavaScript 5%, CSS 1%, Other 2%" width="49%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/6-streak-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/6-streak-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/6-streak-light.svg?v=0ba9746f1e" alt="Contribution calendar for the last 12 months with current and longest streaks" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/6-streak-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/6-streak-light.svg?v=d6beff1cce">
+  <img src="profile/cards/6-streak-light.svg?v=d6beff1cce" alt="Contribution calendar for the last 12 months with current and longest streaks" width="100%">
 </picture>
 
 <a href="https://github.com/haytamnajim/Email_tracker"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-1-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-1-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/7-projects-1-light.svg?v=0ba9746f1e" alt="Project: Email-Tacker - Track email opens and engagement with analytics" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-1-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-1-light.svg?v=d6beff1cce">
+  <img src="profile/cards/7-projects-1-light.svg?v=d6beff1cce" alt="Project: Email-Tacker - Track email opens and engagement with analytics" width="49%">
 </picture></a> <a href="https://github.com/haytamnajim/haytamnajim"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-2-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-2-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/7-projects-2-light.svg?v=0ba9746f1e" alt="Project: GitHub Profile Builder - Animated contribution-square profile generator" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-2-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-2-light.svg?v=d6beff1cce">
+  <img src="profile/cards/7-projects-2-light.svg?v=d6beff1cce" alt="Project: GitHub Profile Builder - Animated contribution-square profile generator" width="49%">
 </picture></a>
 
 <a href="https://github.com/haytamnajim/Email_tracker"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-3-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-3-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/7-projects-3-light.svg?v=0ba9746f1e" alt="Project: Email Tracker Pro - Advanced email tracking with open/snooze/batch features" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-3-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-3-light.svg?v=d6beff1cce">
+  <img src="profile/cards/7-projects-3-light.svg?v=d6beff1cce" alt="Project: Email Tracker Pro - Advanced email tracking with open/snooze/batch features" width="49%">
 </picture></a> <a href="https://github.com/haytamnajim/AI_Radar_tools-"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-4-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-4-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/7-projects-4-light.svg?v=0ba9746f1e" alt="Project: AI Automation Studio - Tools for AI workflow automation and LLM integration" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-4-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-4-light.svg?v=d6beff1cce">
+  <img src="profile/cards/7-projects-4-light.svg?v=d6beff1cce" alt="Project: AI Automation Studio - Tools for AI workflow automation and LLM integration" width="49%">
 </picture></a>
 
 <a href="https://instagram.com/haytamnajim"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-instagram-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-instagram-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/8-links-instagram-light.svg?v=0ba9746f1e" alt="Instagram - @haytamnajim" width="23%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-instagram-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-instagram-light.svg?v=d6beff1cce">
+  <img src="profile/cards/8-links-instagram-light.svg?v=d6beff1cce" alt="Instagram - @haytamnajim" width="23%">
 </picture></a> <a href="https://github.com/haytamnajim"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-github-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-github-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/8-links-github-light.svg?v=0ba9746f1e" alt="GitHub - @haytamnajim" width="23%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-github-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-github-light.svg?v=d6beff1cce">
+  <img src="profile/cards/8-links-github-light.svg?v=d6beff1cce" alt="GitHub - @haytamnajim" width="23%">
 </picture></a> <a href="https://linkedin.com/in/haitam-najim-653b8630a"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-linkedin-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-linkedin-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/8-links-linkedin-light.svg?v=0ba9746f1e" alt="LinkedIn - in/haitam-najim-653b8630a" width="23%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-linkedin-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-linkedin-light.svg?v=d6beff1cce">
+  <img src="profile/cards/8-links-linkedin-light.svg?v=d6beff1cce" alt="LinkedIn - in/haitam-najim-653b8630a" width="23%">
 </picture></a> <a href="mailto:haytamnajim07@gmail.com"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-email-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-email-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/8-links-email-light.svg?v=0ba9746f1e" alt="Email - haytamnajim07@gmail.com" width="23%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-email-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-email-light.svg?v=d6beff1cce">
+  <img src="profile/cards/8-links-email-light.svg?v=d6beff1cce" alt="Email - haytamnajim07@gmail.com" width="23%">
 </picture></a>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/9-footer-dark.svg?v=0ba9746f1e">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/9-footer-light.svg?v=0ba9746f1e">
-  <img src="profile/cards/9-footer-light.svg?v=0ba9746f1e" alt="git push origin main - Everything up-to-date" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/9-footer-dark.svg?v=d6beff1cce">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/9-footer-light.svg?v=d6beff1cce">
+  <img src="profile/cards/9-footer-light.svg?v=d6beff1cce" alt="git push origin main - Everything up-to-date" width="100%">
 </picture>
 
 </div>
