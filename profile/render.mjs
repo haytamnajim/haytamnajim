@@ -1444,6 +1444,12 @@ blocks.push(
   )
 );
 
+blocks.push(`<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${config.username}/${config.username}/output/snake-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/${config.username}/${config.username}/output/snake-light.svg">
+  <img src="https://raw.githubusercontent.com/${config.username}/${config.username}/output/snake-light.svg" alt="Animated contribution snake eating ${esc(config.shortName)}'s GitHub contribution graph" width="100%">
+</picture>`);
+
 for (let index = 0; index < projects.length; index += 2) {
   const pair = projects
     .slice(index, index + 2)
