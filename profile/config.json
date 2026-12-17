@@ -12,7 +12,7 @@
   "stack": [
     "TypeScript", "React", "Figma", "Node.js", "Laravel", "Python",
     "PostgreSQL", "Docker", "MongoDB", "n8n", "Make", "Zapier",
-    "OpenAI", "LangChain", "HuggingFace"
+    "OpenAI", "LangChain", "HuggingFace", "FastAPI"
   ],
   "ticker": [
     "AI AUTOMATION ENGINEER",
@@ -44,6 +44,28 @@
     ],
     "tools": ["OpenAI", "LangChain", "n8n", "Make", "Zapier", "HuggingFace"]
   },
+  "services": [
+    {
+      "title": "AI AGENTS",
+      "note": "tool calling / memory / human-in-the-loop",
+      "icon": "agents"
+    },
+    {
+      "title": "RAG PIPELINES",
+      "note": "retrieval / embeddings / grounded answers",
+      "icon": "rag"
+    },
+    {
+      "title": "WORKFLOW AUTOMATION",
+      "note": "n8n / Make / Zapier / custom APIs",
+      "icon": "flow"
+    },
+    {
+      "title": "FULL-STACK APPS",
+      "note": "React / Node.js / TypeScript / PostgreSQL",
+      "icon": "app"
+    }
+  ],
   "projects": [
     {
       "name": "Email-Tacker",

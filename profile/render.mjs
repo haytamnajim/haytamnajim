@@ -682,7 +682,110 @@ function buildAbout(theme) {
 
       return out;
     },
-    `<clipPath id="aboutBarClip"><rect x="968" y="248" width="232" height="4" rx="2"/></clipPath><clipPath id="aboutBarClip2"><rect width="0" height="0"/></clipPath>`
+    `<clipPath id="aboutBarClip"><rect x="968" y="248" width="232" height="4" rx="2"/></clipPath>`
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 02c - What I build                                                  */
+/* ------------------------------------------------------------------ */
+
+function serviceIcon(kind, x, y, size, fill) {
+  const scale = size / 24;
+  const stroke = `fill="none" stroke="${fill}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+  let inner = "";
+  if (kind === "agents") {
+    inner =
+      `<path d="M4 5.5h16v10.5H9.5L4 20V5.5z" ${stroke}/>` +
+      `<path d="M12 7.5l1.1 2.6 2.6 1.1-2.6 1.1L12 14.9l-1.1-2.6-2.6-1.1 2.6-1.1L12 7.5z" fill="${fill}"/>`;
+  } else if (kind === "rag") {
+    inner =
+      `<circle cx="10.5" cy="10.5" r="5.2" ${stroke}/>` +
+      `<path d="M14.5 14.5L20 20" ${stroke}/>` +
+      `<path d="M8 9h5M8 11.5h3.5" ${stroke}/>`;
+  } else if (kind === "flow") {
+    inner =
+      `<circle cx="5.5" cy="6" r="2.2" fill="${fill}"/>` +
+      `<circle cx="18.5" cy="12" r="2.2" fill="${fill}"/>` +
+      `<circle cx="5.5" cy="18" r="2.2" fill="${fill}"/>` +
+      `<path d="M7.5 6.8l8.7 4.2M7.5 17.2l8.7-4.2" ${stroke}/>`;
+  } else {
+    inner = `<path d="M8.5 6L3 12l5.5 6M15.5 6L21 12l-5.5 6M13.6 4.5l-3.2 15" ${stroke}/>`;
+  }
+  return `<g transform="translate(${x} ${y}) scale(${scale})">${inner}</g>`;
+}
+
+function buildServices(theme) {
+  const services = (config.services ?? []).slice(0, 4);
+  card(
+    "16-services",
+    1280,
+    220,
+    theme,
+    `What I build: ${services.map((service) => service.title).join(", ")}`,
+    (ctx) => {
+      const t = ctx.theme;
+      let out = cardBase(ctx);
+      out += head(ctx, "What I build", "AI automation services / 4 pillars");
+
+      services.forEach((service, index) => {
+        const x = 36 + index * 306;
+        const y = 84;
+        const w = 290;
+        const h = 112;
+        const delay = (1 + index * 1.5) % 12;
+        const negDelay = `-${(12 - delay).toFixed(1)}s`;
+
+        out += rect(x, y, w, h, t.surface, { rx: 10, stroke: t.surfaceBorder });
+        out += rect(x, y, w, h, "none", {
+          rx: 10,
+          stroke: t.accent,
+          sw: 1.5,
+          cls: "svcPulse",
+          extra: `opacity="0" style="animation-delay:${negDelay}"`,
+        });
+        out += rect(x + 16, y + 14, 34, 34, t.card, { rx: 9, stroke: t.surfaceBorder });
+        out += `<g class="svcIcon" style="animation-delay:${negDelay}">${serviceIcon(
+          service.icon,
+          x + 24,
+          y + 22,
+          18,
+          t.accent
+        )}</g>`;
+        out += txt(ctx, x + w - 16, y + 28, String(index + 1).padStart(2, "0"), {
+          size: 8,
+          fill: t.secondary,
+          anchor: "end",
+          ls: 1,
+        });
+        out += txt(ctx, x + 16, y + 74, clipText(service.title, 22).toUpperCase(), {
+          size: 11.5,
+          weight: 700,
+          ls: 0.4,
+        });
+        out += txt(ctx, x + 16, y + 92, clipText(service.note ?? "", 44), {
+          size: 8.2,
+          fill: t.secondary,
+        });
+        out += rect(x + 16, y + 100, w - 32, 3, t.surfaceBorder, { rx: 1.5 });
+        out += rect(x + 16, y + 100, w - 32, 3, t.accent, {
+          rx: 1.5,
+          cls: "svcBar",
+          extra: `style="animation-delay:${negDelay}"`,
+        });
+      });
+
+      return out;
+    },
+    "",
+    `
+.svcPulse{animation:svcPulse 12s ease-in-out infinite both}
+@keyframes svcPulse{0%,6%{opacity:0}9%,18%{opacity:1}23%,100%{opacity:0}}
+.svcBar{transform-box:fill-box;transform-origin:left;animation:svcBar 12s ease-in-out infinite both}
+@keyframes svcBar{0%{transform:scaleX(0)}5%,86%{transform:scaleX(1)}93%,100%{transform:scaleX(0)}}
+.svcIcon{transform-box:fill-box;transform-origin:center;animation:svcIcon 12s ease-in-out infinite both}
+@keyframes svcIcon{0%,10%{transform:translateY(0)}14%,22%{transform:translateY(-2.5px)}26%,100%{transform:translateY(0)}}
+`
   );
 }
 
@@ -763,6 +866,7 @@ const STACK_ICONS = {
   LangChain: si.siLangchain,
   HuggingFace: si.siHuggingface,
   Figma: si.siFigma,
+  FastAPI: si.siFastapi,
 };
 
 function stackIcon(ctx, tech, x, y, size, fill) {
@@ -2236,6 +2340,7 @@ for (const themeName of ["light", "dark"]) {
   buildHeader(theme);
   buildTicker(theme);
   buildAbout(theme);
+  buildServices(theme);
   buildStack(theme);
   buildAutomation(theme);
   buildAgent(theme);
@@ -2319,6 +2424,14 @@ blocks.push(
   pictureBlock(
     "2-about",
     `About ${config.shortName}: git log with ${config.about.length} entries`,
+    "100%"
+  )
+);
+
+blocks.push(
+  pictureBlock(
+    "16-services",
+    `What I build: ${(config.services ?? []).map((service) => service.title).join(", ")}`,
     "100%"
   )
 );
