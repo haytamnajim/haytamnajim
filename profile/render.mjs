@@ -1865,6 +1865,256 @@ function buildNow(theme) {
 }
 
 /* ------------------------------------------------------------------ */
+/* 08d - AI automation pipeline                                        */
+/* ------------------------------------------------------------------ */
+
+function automationIcon(kind, x, y, size, fill) {
+  const scale = size / 24;
+  const paths = {
+    trigger: {
+      d: "M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z",
+      fill: true,
+    },
+    context: {
+      d: "M4 6.5c0-1.8 3.6-3.2 8-3.2s8 1.4 8 3.2-3.6 3.2-8 3.2S4 8.3 4 6.5zM4 6.5v11c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-11M4 12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2",
+      fill: false,
+    },
+    reason: {
+      d: "M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z",
+      fill: true,
+    },
+    act: {
+      d: "M14.5 6.2a4.2 4.2 0 0 0-5.1 5.1l-6 6a1.7 1.7 0 0 0 2.4 2.4l6-6a4.2 4.2 0 0 0 5.1-5.1l-2.4 2.4-2.3-2.3 2.3-2.5z",
+      fill: false,
+    },
+    ship: {
+      d: "M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z",
+      fill: false,
+    },
+  };
+  const icon = paths[kind] ?? paths.reason;
+  const stroke = icon.fill
+    ? ""
+    : ` stroke="${fill}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"`;
+  return `<path d="${icon.d}" fill="${icon.fill ? fill : "none"}"${stroke} transform="translate(${x} ${y}) scale(${scale})"/>`;
+}
+
+function buildAutomation(theme) {
+  const pipeline = (config.automation?.pipeline ?? []).slice(0, 5);
+  const tags = (config.automation?.tags ?? []).slice(0, 4);
+  card(
+    "14-automation",
+    1280,
+    286,
+    theme,
+    `AI automation pipeline: ${pipeline.map((step) => step.label).join(" -> ")} with animated packets and status lights`,
+    (ctx) => {
+      const t = ctx.theme;
+      let out = cardBase(ctx);
+      out += head(ctx, "AI Automation", "event-driven pipelines / agents / 12s loop");
+
+      const nodeW = 176;
+      const nodeH = 88;
+      const gap = 48;
+      const count = Math.max(1, pipeline.length);
+      const total = count * nodeW + (count - 1) * gap;
+      const startX = (1280 - total) / 2;
+      const nodeY = 88;
+      const iconKinds = ["trigger", "context", "reason", "act", "ship"];
+      const delays = pipeline.map((_, index) => (1 + index * 1.5) % 12);
+
+      pipeline.forEach((step, index) => {
+        const x = startX + index * (nodeW + gap);
+        out += rect(x, nodeY, nodeW, nodeH, t.surface, { rx: 10, stroke: t.surfaceBorder });
+        out += rect(x, nodeY, nodeW, nodeH, "none", {
+          rx: 10,
+          stroke: t.accent,
+          sw: 1.5,
+          cls: "flowPulse",
+          extra: `opacity="0" style="animation-delay:-${(12 - delays[index]).toFixed(1)}s"`,
+        });
+        out += txt(ctx, x + 14, nodeY + 22, String(index + 1).padStart(2, "0"), {
+          size: 8,
+          fill: t.secondary,
+          ls: 1,
+        });
+        out += `<g opacity=".9">${automationIcon(
+          iconKinds[index] ?? "reason",
+          x + nodeW - 32,
+          nodeY + 14,
+          18,
+          t.accent
+        )}</g>`;
+        out += txt(ctx, x + 14, nodeY + 49, clipText(step.label, 14).toUpperCase(), {
+          size: 11.5,
+          weight: 700,
+        });
+        out += txt(ctx, x + 14, nodeY + 67, clipText(step.note ?? "", 24), {
+          size: 8.2,
+          fill: t.secondary,
+        });
+
+        if (index < pipeline.length - 1) {
+          const cx = x + nodeW;
+          out += line(cx + 4, nodeY + 44, cx + gap - 6, nodeY + 44, t.accent, {
+            sw: 1.2,
+            opacity: 0.45,
+          });
+          out += `<path d="M${cx + gap - 7} ${nodeY + 40}l5 4-5 4z" fill="${t.accent}" opacity=".7"/>`;
+          out += `<circle class="flowPacket" cx="${cx + 7}" cy="${nodeY + 44}" r="3.2" fill="${t.bright}" opacity="0" style="animation-delay:-${(12 - delays[index]).toFixed(1)}s"/>`;
+        }
+      });
+
+      // Loopback from SHIP to TRIGGER.
+      if (pipeline.length > 1) {
+        const lastX = startX + (pipeline.length - 1) * (nodeW + gap) + nodeW / 2;
+        const firstX = startX + nodeW / 2;
+        const loopY = nodeY + nodeH + 26;
+        out += `<path class="flowLoop" d="M${lastX} ${nodeY + nodeH}V${loopY - 8}Q${lastX} ${loopY} ${lastX - 8} ${loopY}H${firstX + 8}Q${firstX} ${loopY} ${firstX} ${loopY - 8}V${nodeY + nodeH}" fill="none" stroke="${t.accent}" stroke-width="1.2" stroke-dasharray="3 9" opacity=".5"/>`;
+        out += `<path d="M${firstX - 4} ${nodeY + nodeH + 8}l4-7 4 7z" fill="${t.accent}" opacity=".7"/>`;
+        out += txt(ctx, 640, loopY + 15, "RETRY / SCHEDULE / LOOP", {
+          size: 7.5,
+          fill: t.secondary,
+          anchor: "middle",
+          ls: 1.2,
+        });
+      }
+
+      // Capability chips.
+      if (tags.length) {
+        const chipH = 22;
+        const chipY = 236;
+        const widths = tags.map((tag) => Math.round(String(tag).length * 4.9 + 30));
+        const totalW = widths.reduce((sum, width) => sum + width, 0) + (tags.length - 1) * 10;
+        let cx = (1280 - totalW) / 2;
+        tags.forEach((tag, index) => {
+          const width = widths[index];
+          out += rect(cx, chipY, width, chipH, t.card, { rx: 11, stroke: t.surfaceBorder });
+          out += `<circle cx="${cx + 11}" cy="${chipY + 11}" r="2.6" fill="${t.accent}"/>`;
+          out += txt(ctx, cx + 20, chipY + 14.5, String(tag).toUpperCase(), {
+            size: 7.5,
+            weight: 700,
+            fill: t.secondary,
+            ls: 0.8,
+          });
+          cx += width + 10;
+        });
+      }
+
+      return out;
+    },
+    "",
+    `
+.flowPulse{animation:flowPulse 12s ease-in-out infinite both}
+@keyframes flowPulse{0%,7%{opacity:0}9%,18%{opacity:1}23%,100%{opacity:0}}
+.flowPacket{animation:flowPacket 12s linear infinite both}
+@keyframes flowPacket{0%,1%{transform:translateX(0);opacity:0}2%{opacity:1}6%{transform:translateX(34px);opacity:1}7%,100%{transform:translateX(34px);opacity:0}}
+.flowLoop{animation:flowLoop 12s linear infinite both}
+@keyframes flowLoop{to{stroke-dashoffset:-160}}
+`
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 08e - Agent run                                                     */
+/* ------------------------------------------------------------------ */
+
+function buildAgent(theme) {
+  const steps = (config.automation?.agent ?? []).slice(0, 4);
+  const tools = (config.automation?.tools ?? []).slice(0, 6);
+  card(
+    "15-agent",
+    1280,
+    246,
+    theme,
+    "Agent run: ingest, plan, act and ship steps with a live AI toolbelt",
+    (ctx) => {
+      const t = ctx.theme;
+      let out = cardBase(ctx);
+      out += head(ctx, "Agent Run", "agent.log --follow / reference workflow");
+
+      // Terminal panel.
+      out += rect(32, 76, 760, 146, t.surface, { rx: 8, stroke: t.surfaceBorder });
+      out += line(32, 106, 792, 106, t.surfaceBorder);
+      [t.squares[3], t.squares[2], t.squares[1]].forEach((fill, index) => {
+        out += `<circle cx="${50 + index * 18}" cy="91" r="4" fill="${fill}"/>`;
+      });
+      out += txt(ctx, 106, 95, "agent@workflow: ~/run", { size: 9, fill: t.secondary });
+      out += `<circle class="statusDot" cx="724" cy="91" r="3" fill="${t.accent}"/>`;
+      out += txt(ctx, 734, 95, "STREAM", {
+        size: 7.5,
+        weight: 700,
+        fill: t.accent,
+        ls: 1,
+      });
+
+      out += txt(ctx, 48, 126, "$", { size: 11.5, weight: 700, fill: t.accent });
+      out += typedReveal(ctx, {
+        id: "agentcmd",
+        x: 64,
+        y: 126,
+        text: "agent run --workflow inbox-ops",
+        size: 11.5,
+        fill: t.text,
+        start: 4,
+        end: 15,
+        keepCursor: true,
+        cursorColor: t.accent,
+        cover: t.surface,
+      });
+
+      steps.forEach((step, index) => {
+        const y = 148 + index * 18;
+        out += `<g class="fade" style="animation-delay:${300 + index * 120}ms">`;
+        out += `<circle cx="54" cy="${y - 4}" r="3.4" fill="${t.accent}"/>`;
+        out += txt(ctx, 66, y, String(step.label ?? "").toUpperCase(), {
+          size: 9,
+          weight: 700,
+          fill: t.accent,
+        });
+        out += txt(ctx, 156, y, clipText(step.value ?? "", 82), {
+          size: 10.2,
+          fill: t.secondary,
+        });
+        out += `</g>`;
+      });
+
+      out += rect(48, 214, 728, 4, t.surfaceBorder, { rx: 2 });
+      out += rect(48, 214, 728, 4, t.accent, { rx: 2, cls: "agentBar" });
+
+      // Toolbelt panel.
+      out += rect(816, 76, 432, 146, t.surface, { rx: 8, stroke: t.surfaceBorder });
+      out += txt(ctx, 834, 98, "TOOLBELT", { size: 9, weight: 700, ls: 1.5 });
+      out += txt(ctx, 1230, 98, `${tools.length} CONNECTED`, {
+        size: 7.5,
+        fill: t.secondary,
+        anchor: "end",
+        ls: 0.8,
+      });
+      tools.forEach((tool, index) => {
+        const col = index % 2;
+        const row = Math.floor(index / 2);
+        const x = 834 + col * 202;
+        const y = 112 + row * 36;
+        out += `<g class="fade" style="animation-delay:${360 + index * 90}ms">`;
+        out += rect(x, y, 190, 30, t.card, { rx: 6, stroke: t.surfaceBorder });
+        out += `<g opacity=".95">${stackIcon(ctx, tool, x + 10, y + 8, 14, t.accent)}</g>`;
+        out += txt(ctx, x + 32, y + 19.5, clipText(tool, 13), { size: 9, weight: 700 });
+        out += `<circle cx="${x + 176}" cy="${y + 15}" r="2.4" fill="${t.accent}" opacity=".8"/>`;
+        out += `</g>`;
+      });
+
+      return out;
+    },
+    "",
+    `
+.agentBar{transform-box:fill-box;transform-origin:left;animation:agentBar 12s ease-in-out infinite both}
+@keyframes agentBar{0%{transform:scaleX(0)}4%,88%{transform:scaleX(1)}94%,100%{transform:scaleX(0)}}
+`
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* 08c - Ticker separator                                              */
 /* ------------------------------------------------------------------ */
 
@@ -1987,6 +2237,8 @@ for (const themeName of ["light", "dark"]) {
   buildTicker(theme);
   buildAbout(theme);
   buildStack(theme);
+  buildAutomation(theme);
+  buildAgent(theme);
   buildSeparator(theme);
   buildStats(theme);
   buildLanguages(theme);
@@ -2075,6 +2327,24 @@ blocks.push(
   pictureBlock(
     "3-stack",
     `Tech stack: ${config.stack.join(", ")}`,
+    "100%"
+  )
+);
+
+blocks.push(
+  pictureBlock(
+    "14-automation",
+    `AI automation pipeline: ${(config.automation?.pipeline ?? [])
+      .map((step) => step.label)
+      .join(" -> ")} with animated packets and status lights`,
+    "100%"
+  )
+);
+
+blocks.push(
+  pictureBlock(
+    "15-agent",
+    "Agent run trace with ingest, plan, act and ship steps plus a live AI toolbelt",
     "100%"
   )
 );

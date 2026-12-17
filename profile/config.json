@@ -1,11 +1,11 @@
 {
   "username": "haytamnajim",
   "shortName": "Haitam",
-  "role": "Full-Stack Developer who builds cinematic portfolio sites",
+  "role": "AI Automation Engineer / Full-Stack Developer",
   "location": "Casablanca, Morocco",
   "about": [
-    "building AI-powered automation and scalable web apps",
-    "learning LLM orchestration, cloud automation and system design",
+    "designing AI automation systems and agentic workflows",
+    "building LLM pipelines with RAG and tool calling",
     "shipped an AI workflow automation tool last month",
     "creating bugs since 2023 and fixing them with AI"
   ],
@@ -15,18 +15,35 @@
     "OpenAI", "LangChain", "HuggingFace"
   ],
   "ticker": [
-    "FULL-STACK DEVELOPER",
-    "AI AUTOMATION",
-    "CINEMATIC INTERFACES",
+    "AI AUTOMATION ENGINEER",
+    "AGENTIC WORKFLOWS",
+    "LLM + TOOL CALLING",
     "REACT + NODE.JS",
     "CASABLANCA, MOROCCO",
     "OPEN TO WORK"
   ],
   "now": [
-    { "label": "building", "value": "AI-powered email automation and cinematic web apps" },
-    { "label": "learning", "value": "LLM orchestration, cloud automation and system design" },
-    { "label": "open to", "value": "Full-Stack / AI Automation roles, Casablanca or remote" }
+    { "label": "building", "value": "agentic AI automation and cinematic web apps" },
+    { "label": "learning", "value": "LLM orchestration, RAG and multi-agent systems" },
+    { "label": "open to", "value": "AI Automation / Full-Stack roles, Casablanca or remote" }
   ],
+  "automation": {
+    "pipeline": [
+      { "label": "TRIGGER", "note": "webhook / cron / event" },
+      { "label": "CONTEXT", "note": "docs / inbox / CRM" },
+      { "label": "REASON", "note": "LLM plans tool calls" },
+      { "label": "ACT", "note": "APIs / n8n / scripts" },
+      { "label": "SHIP", "note": "verify / log / notify" }
+    ],
+    "tags": ["EVENT-DRIVEN", "TOOL CALLING", "RAG", "HUMAN-IN-THE-LOOP"],
+    "agent": [
+      { "label": "ingest", "value": "webhook received an inbox event" },
+      { "label": "plan", "value": "LLM selects tools and arguments" },
+      { "label": "act", "value": "APIs updated, records synced" },
+      { "label": "ship", "value": "verified, logged and notified" }
+    ],
+    "tools": ["OpenAI", "LangChain", "n8n", "Make", "Zapier", "HuggingFace"]
+  },
   "projects": [
     {
       "name": "Email-Tacker",
