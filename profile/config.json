@@ -66,6 +66,36 @@
       "icon": "app"
     }
   ],
+  "blueprints": [
+    {
+      "title": "INBOX TRIAGE",
+      "icon": "inbox",
+      "note": "Classify inbound mail, draft replies, route to CRM",
+      "steps": ["WEBHOOK", "CLASSIFY", "DRAFT", "APPROVE"],
+      "stack": ["OpenAI", "n8n"]
+    },
+    {
+      "title": "RAG SUPPORT BOT",
+      "icon": "rag",
+      "note": "Grounded answers from docs with source citations",
+      "steps": ["INGEST", "EMBED", "RETRIEVE", "ANSWER"],
+      "stack": ["LangChain", "FastAPI"]
+    },
+    {
+      "title": "LEAD QUALIFICATION",
+      "icon": "lead",
+      "note": "Enrich inbound forms, score intent, route to sales",
+      "steps": ["FORM", "ENRICH", "SCORE", "ROUTE"],
+      "stack": ["Make", "HuggingFace"]
+    },
+    {
+      "title": "OPS REPORTING",
+      "icon": "report",
+      "note": "Collect metrics on a schedule and post a digest",
+      "steps": ["CRON", "COLLECT", "SUMMARIZE", "POST"],
+      "stack": ["Zapier", "OpenAI"]
+    }
+  ],
   "projects": [
     {
       "name": "Email-Tacker",
@@ -94,6 +124,20 @@
       "description": "Tools for AI workflow automation and LLM integration",
       "language": "JavaScript",
       "tags": ["Python", "OpenAI", "Automation"]
+    },
+    {
+      "name": "Matlou7ch App",
+      "link": "https://github.com/haytamnajim/matlou7ch-app",
+      "description": "React give-away marketplace with listings, favorites, chat and admin",
+      "language": "JavaScript",
+      "tags": ["React", "Supabase", "Marketplace"]
+    },
+    {
+      "name": "OumniRoute",
+      "link": "https://github.com/haytamnajim/OumniRoute",
+      "description": "AI gateway unifying LLM providers behind one endpoint with routing and fallback",
+      "language": "TypeScript",
+      "tags": ["AI Gateway", "LLM Routing", "TypeScript"]
     }
   ],
   "links": {

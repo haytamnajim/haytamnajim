@@ -165,6 +165,33 @@ function makeSampleData() {
           { name: "CSS", size: 9000, color: "#663399" },
         ],
       },
+      {
+        name: "matlou7ch-app",
+        description: "React give-away marketplace with listings, favorites, chat and admin",
+        url: "https://github.com/haytamnajim/matlou7ch-app",
+        primaryLanguage: { name: "JavaScript", color: "#f1e05a" },
+        stargazerCount: 5,
+        languages: [
+          { name: "JavaScript", size: 98000, color: "#f1e05a" },
+          { name: "CSS", size: 41000, color: "#663399" },
+          { name: "HTML", size: 12000, color: "#e34c26" },
+        ],
+      },
+      {
+        name: "OumniRoute",
+        description: "AI gateway unifying LLM providers behind one endpoint with routing and fallback",
+        url: "https://github.com/haytamnajim/OumniRoute",
+        primaryLanguage: { name: "TypeScript", color: "#3178c6" },
+        stargazerCount: 2,
+        languages: [
+          { name: "TypeScript", size: 412000, color: "#3178c6" },
+          { name: "JavaScript", size: 64000, color: "#f1e05a" },
+          { name: "CSS", size: 21000, color: "#663399" },
+          { name: "Shell", size: 12000, color: "#89e051" },
+          { name: "Python", size: 9000, color: "#3572A5" },
+          { name: "Dockerfile", size: 4000, color: "#384d54" },
+        ],
+      },
     ],
   };
 }

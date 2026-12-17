@@ -2219,6 +2219,165 @@ function buildAgent(theme) {
 }
 
 /* ------------------------------------------------------------------ */
+/* 08f - Workflow blueprints                                           */
+/* ------------------------------------------------------------------ */
+
+function blueprintIcon(kind, x, y, size, fill) {
+  const scale = size / 24;
+  const stroke = `fill="none" stroke="${fill}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
+  let inner = "";
+  if (kind === "inbox") {
+    inner =
+      `<rect x="3.5" y="6" width="17" height="12.5" rx="2" ${stroke}/>` +
+      `<path d="M4 8l8 5.5L20 8" ${stroke}/>`;
+  } else if (kind === "lead") {
+    inner = `<path d="M3.5 5h17l-6.4 7.6v6.2l-4.2-2.2v-4L3.5 5z" ${stroke}/>`;
+  } else if (kind === "report") {
+    inner = `<path d="M4 20h16M7 20v-6M12 20V9M17 20V5" ${stroke}/>`;
+  } else {
+    inner =
+      `<path d="M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4" ${stroke}/>` +
+      `<path d="M9 12h6M9 15.5h4.5" ${stroke}/>`;
+  }
+  return `<g transform="translate(${x} ${y}) scale(${scale})">${inner}</g>`;
+}
+
+function buildBlueprints(theme) {
+  const items = (config.blueprints ?? []).slice(0, 4);
+  card(
+    "17-blueprints",
+    1280,
+    268,
+    theme,
+    `Workflow blueprints: ${items.map((item) => item.title).join(", ")} with animated step flows`,
+    (ctx) => {
+      const t = ctx.theme;
+      let out = cardBase(ctx);
+      out += head(ctx, "Workflow Blueprints", "concrete AI automation use cases / 4 plays");
+
+      items.forEach((item, index) => {
+        const x = 36 + index * 306;
+        const y = 84;
+        const w = 290;
+        const h = 158;
+        const delay = (1 + index * 1.5) % 12;
+        const startStyle = `animation-delay:${(delay - 12).toFixed(2)}s`;
+
+        out += rect(x, y, w, h, t.surface, { rx: 10, stroke: t.surfaceBorder });
+        out += rect(x, y, w, h, "none", {
+          rx: 10,
+          stroke: t.accent,
+          sw: 1.5,
+          cls: "bpPulse",
+          extra: `opacity="0" style="${startStyle}"`,
+        });
+
+        out += rect(x + 16, y + 14, 30, 30, t.card, { rx: 8, stroke: t.surfaceBorder });
+        out += `<g class="bpIcon" style="${startStyle}">${blueprintIcon(
+          item.icon,
+          x + 23,
+          y + 21,
+          16,
+          t.accent
+        )}</g>`;
+
+        out += txt(ctx, x + w - 16, y + 25, String(index + 1).padStart(2, "0"), {
+          size: 8,
+          fill: t.secondary,
+          anchor: "end",
+          ls: 1,
+        });
+        out += txt(
+          ctx,
+          x + w - 16,
+          y + 39,
+          clipText((item.stack ?? []).join(" + ").toUpperCase(), 22),
+          {
+            size: 6.4,
+            weight: 700,
+            fill: t.accent,
+            anchor: "end",
+            ls: 0.4,
+          }
+        );
+
+        out += txt(ctx, x + 16, y + 64, clipText(String(item.title ?? "").toUpperCase(), 22), {
+          size: 11.5,
+          weight: 700,
+          ls: 0.4,
+        });
+
+        const lines = wrapText(item.note ?? "", 52, 2);
+        lines.forEach((lineText, lineIndex) => {
+          out += txt(ctx, x + 16, y + 80 + lineIndex * 13, lineText, {
+            size: 8,
+            fill: t.secondary,
+          });
+        });
+
+        const steps = (item.steps ?? []).slice(0, 4);
+        const nodeY = y + 112;
+        const firstX = x + 40;
+        const lastX = x + w - 40;
+        if (steps.length > 1) {
+          const gap = (lastX - firstX) / (steps.length - 1);
+          for (let s = 0; s < steps.length - 1; s++) {
+            out += `<line x1="${(firstX + s * gap + 9).toFixed(1)}" y1="${nodeY}" x2="${(
+              firstX +
+              (s + 1) * gap -
+              9
+            ).toFixed(1)}" y2="${nodeY}" stroke="${t.accent}" stroke-width="1" stroke-dasharray="2 4" opacity=".45"/>`;
+          }
+        }
+        steps.forEach((step, s) => {
+          const cx =
+            steps.length > 1 ? firstX + s * ((lastX - firstX) / (steps.length - 1)) : x + w / 2;
+          const level = Math.min(s, 3);
+          out += `<g class="bpStep${level}" style="${startStyle}">`;
+          out += `<circle cx="${cx.toFixed(1)}" cy="${nodeY}" r="5.5" fill="${t.card}" stroke="${t.accent}" stroke-width="1.4"/>`;
+          out += `<circle cx="${cx.toFixed(1)}" cy="${nodeY}" r="2.1" fill="${t.accent}"/>`;
+          out += `</g>`;
+          out += txt(ctx, cx, nodeY + 19, clipText(String(step ?? "").toUpperCase(), 10), {
+            size: 6.3,
+            weight: 700,
+            fill: t.secondary,
+            anchor: "middle",
+            ls: 0.2,
+          });
+        });
+
+        out += rect(x + 16, y + 142, w - 32, 3, t.surfaceBorder, { rx: 1.5 });
+        out += rect(x + 16, y + 142, w - 32, 3, t.accent, {
+          rx: 1.5,
+          cls: "bpBar",
+          extra: `style="${startStyle}"`,
+        });
+      });
+
+      return out;
+    },
+    "",
+    `
+.bpPulse{animation:bpPulse 12s ease-in-out infinite both}
+@keyframes bpPulse{0%,3%{opacity:0}7%,24%{opacity:1}30%,100%{opacity:0}}
+.bpIcon{transform-box:fill-box;transform-origin:center;animation:bpIcon 12s ease-in-out infinite both}
+@keyframes bpIcon{0%,4%{transform:translateY(0)}9%{transform:translateY(-2.5px)}15%,100%{transform:translateY(0)}}
+.bpStep0,.bpStep1,.bpStep2,.bpStep3{transform-box:fill-box;transform-origin:center;animation-duration:12s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-fill-mode:both}
+.bpStep0{animation-name:bpStep0}
+.bpStep1{animation-name:bpStep1}
+.bpStep2{animation-name:bpStep2}
+.bpStep3{animation-name:bpStep3}
+@keyframes bpStep0{0%,5%{opacity:.4;transform:scale(.82)}7%,25%{opacity:1;transform:scale(1.14)}28%,100%{opacity:.4;transform:scale(.82)}}
+@keyframes bpStep1{0%,10%{opacity:.4;transform:scale(.82)}12%,25%{opacity:1;transform:scale(1.14)}28%,100%{opacity:.4;transform:scale(.82)}}
+@keyframes bpStep2{0%,15%{opacity:.4;transform:scale(.82)}17%,25%{opacity:1;transform:scale(1.14)}28%,100%{opacity:.4;transform:scale(.82)}}
+@keyframes bpStep3{0%,20%{opacity:.4;transform:scale(.82)}22%,26%{opacity:1;transform:scale(1.14)}29%,100%{opacity:.4;transform:scale(.82)}}
+.bpBar{transform-box:fill-box;transform-origin:left;animation:bpBar 12s ease-in-out infinite both}
+@keyframes bpBar{0%,3%{transform:scaleX(0)}26%{transform:scaleX(1)}31%,100%{transform:scaleX(0)}}
+`
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* 08c - Ticker separator                                              */
 /* ------------------------------------------------------------------ */
 
@@ -2332,7 +2491,7 @@ function buildFooter(theme) {
 /* Build every card in both themes                                    */
 /* ------------------------------------------------------------------ */
 
-const projects = (config.projects ?? []).slice(0, 4);
+const projects = (config.projects ?? []).slice(0, 6);
 const linkEntries = Object.entries(config.links ?? {});
 
 for (const themeName of ["light", "dark"]) {
@@ -2344,6 +2503,7 @@ for (const themeName of ["light", "dark"]) {
   buildStack(theme);
   buildAutomation(theme);
   buildAgent(theme);
+  buildBlueprints(theme);
   buildSeparator(theme);
   buildStats(theme);
   buildLanguages(theme);
@@ -2458,6 +2618,16 @@ blocks.push(
   pictureBlock(
     "15-agent",
     "Agent run trace with ingest, plan, act and ship steps plus a live AI toolbelt",
+    "100%"
+  )
+);
+
+blocks.push(
+  pictureBlock(
+    "17-blueprints",
+    `Workflow blueprints: ${(config.blueprints ?? [])
+      .map((item) => item.title)
+      .join(", ")} with animated step flows`,
     "100%"
   )
 );
