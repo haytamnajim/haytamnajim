@@ -98,6 +98,57 @@ function txt(ctx, x, y, content, opts = {}) {
   return out + `>${esc(content)}</text>`;
 }
 
+function typedReveal(ctx, opts) {
+  const {
+    id,
+    x,
+    y,
+    text,
+    size = 13,
+    weight = 400,
+    fill = ctx.theme.text,
+    start = 16,
+    end = 32,
+    keepCursor = true,
+    cursorColor = ctx.theme.accent,
+    cover = ctx.theme.card,
+    ls = 0,
+    cursor = true,
+  } = opts;
+  const value = String(text ?? "");
+  const charW = size * 0.602 + ls;
+  const width = Math.ceil(value.length * charW + 3);
+  const height = Math.round(size * 1.45);
+  const top = Math.round(y - size * 1.04);
+  const cursorW = Math.max(5, Math.round(size * 0.48));
+  const cursorH = Math.round(size * 1.12);
+  const cursorY = Math.round(y - size * 0.92);
+  const steps = Math.max(8, Math.min(90, value.length));
+  const coverCls = `typeCover_${id}`;
+
+  // Text is fully present in the DOM; a card-coloured cover scales away to reveal it
+  // left to right in steps. Under prefers-reduced-motion the cover is hidden instead.
+  ctx.css +=
+    `.${coverCls}{transform-box:fill-box;transform-origin:right center;animation:${coverCls} 12s steps(${steps},end) infinite both}` +
+    `@keyframes ${coverCls}{0%,${start}%{transform:scaleX(1)}${end}%,92%{transform:scaleX(0)}94%,100%{transform:scaleX(1)}}`;
+
+  let out = txt(ctx, x, y, value, { size, weight, fill, ls });
+  out += `<rect class="${coverCls}" x="${x - 1}" y="${top}" width="${width + 2}" height="${height}" fill="${cover}"/>`;
+
+  if (cursor) {
+    const hidePct = keepCursor ? 92 : Math.min(88, end + 3);
+    ctx.css +=
+      `.typeCursor_${id}{animation:typeCursor_${id} 12s steps(${steps},end) infinite both}` +
+      `@keyframes typeCursor_${id}{0%,${start}%{transform:translateX(0);opacity:0}` +
+      `${Math.min(90, start + 1)}%{transform:translateX(0);opacity:1}` +
+      `${end}%{transform:translateX(${width}px);opacity:1}` +
+      `${hidePct}%{transform:translateX(${width}px);opacity:${keepCursor ? 1 : 0}}` +
+      `${keepCursor ? `${hidePct + 1}%,100%{transform:translateX(0);opacity:0}` : `${Math.min(90, hidePct + 1)}%,100%{transform:translateX(0);opacity:0}`}}`;
+    out += `<g class="typeCursor_${id}" opacity="0"><rect class="blink" x="${x}" y="${cursorY}" width="${cursorW}" height="${cursorH}" fill="${cursorColor}"/></g>`;
+  }
+  return out;
+}
+
 function iconPath(icon, x, y, size, fill) {
   const scale = size / 24;
   return `<path d="${icon.path}" fill="${fill}" transform="translate(${x} ${y}) scale(${scale})"/>`;
@@ -270,10 +321,28 @@ function avatarLevel(value) {
 
 const CARDS_LIST = [];
 
-function card(file, width, height, theme, label, build, defs = "", css = "") {
-  const ctx = { width, height, theme, texts: new Set(), file };
-  const body = build(ctx);
-  CARDS_LIST.push({ file, width, height, theme, label, body, texts: ctx.texts, defs, css });
+function card(file, width, height, theme, label, build, defs = "", css = "", opts = {}) {
+  const ctx = { width, height, theme, texts: new Set(), file, defs: "", css: "" };
+  let body = build(ctx);
+  let allDefs = defs + ctx.defs;
+  let allCss = css + ctx.css;
+
+  if (opts.enterDelay !== undefined) {
+    body = `<g class="cardEnter" style="animation-delay:${opts.enterDelay}ms">${body}</g>`;
+  }
+
+  if (opts.ambient !== false) {
+    const t = theme;
+    const sweepCls = `ambientSweep_${width}`;
+    allDefs += `<linearGradient id="ambientGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.accent}" stop-opacity="0"/><stop offset=".5" stop-color="${t.accent}" stop-opacity=".13"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient><clipPath id="ambientClip"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="10"/></clipPath>`;
+    allCss +=
+      `.${sweepCls}{animation:${sweepCls} 12s ease-in-out infinite both}` +
+      `@keyframes ${sweepCls}{0%,44%{transform:translateX(-240px);opacity:0}48%{opacity:1}72%{transform:translateX(${width + 20}px);opacity:1}76%,100%{transform:translateX(${width + 20}px);opacity:0}}`;
+    const phase = [...file].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % 4200;
+    body += `<g clip-path="url(#ambientClip)" pointer-events="none"><rect class="${sweepCls}" x="0" y="0" width="220" height="${height}" fill="url(#ambientGrad)" opacity="0" style="animation-delay:-${phase}ms"/></g>`;
+  }
+
+  CARDS_LIST.push({ file, width, height, theme, label, body, texts: ctx.texts, defs: allDefs, css: allCss });
 }
 
 const BASE_CSS = `
@@ -290,6 +359,44 @@ text{font-family:'JetBrains Mono',ui-monospace,monospace}
 @keyframes growX{0%{transform:scaleX(0)}5%,90%{transform:scaleX(1)}95%,100%{transform:scaleX(0)}}
 .growY{transform-box:fill-box;transform-origin:top;animation:growY 12s ease-in-out infinite both}
 @keyframes growY{0%{transform:scaleY(0)}5%,90%{transform:scaleY(1)}95%,100%{transform:scaleY(0)}}
+.headPulse{animation:headPulse 12s ease-in-out infinite both}
+@keyframes headPulse{0%,44%{opacity:1}50%{opacity:.45}56%,100%{opacity:1}}
+.pulseSoft{animation:pulseSoft 12s ease-in-out infinite both}
+@keyframes pulseSoft{0%,40%{opacity:1}50%{opacity:.55}60%,100%{opacity:1}}
+.arrowPulse{transform-box:fill-box;animation:arrowPulse 12s ease-in-out infinite both}
+@keyframes arrowPulse{0%,40%{transform:translateX(0)}46%{transform:translateX(4px)}52%{transform:translateX(0)}58%{transform:translateX(3px)}64%,100%{transform:translateX(0)}}
+.pxTwinkle{animation:pxTwinkle 12s ease-in-out infinite both}
+@keyframes pxTwinkle{0%,88%{opacity:1}91%{opacity:.35}94%,100%{opacity:1}}
+.iconPulse{transform-box:fill-box;transform-origin:center;animation:iconPulse 12s ease-in-out infinite both}
+@keyframes iconPulse{0%,42%{transform:scale(1)}48%{transform:scale(1.08)}54%{transform:scale(1)}60%{transform:scale(1.04)}66%,100%{transform:scale(1)}}
+.cardEnter{animation:cardEnter 12s ease-in-out infinite both}
+@keyframes cardEnter{0%{opacity:0;transform:translateY(8px)}4%,92%{opacity:1;transform:translateY(0)}96%,100%{opacity:0;transform:translateY(-4px)}}
+.nameGlow{animation:nameGlow 12s ease-in-out infinite both}
+@keyframes nameGlow{0%,40%{opacity:1}50%{opacity:.86}58%,90%{opacity:1}94%,100%{opacity:0}}
+.scanline{animation:scanline 6s linear infinite both}
+@keyframes scanline{0%{transform:translateY(0);opacity:0}10%{opacity:.85}82%{opacity:.85}100%{transform:translateY(328px);opacity:0}}
+.statusDot{animation:statusDot 1.7s ease-in-out infinite both}
+@keyframes statusDot{0%,100%{opacity:1}50%{opacity:.3}}
+.statusPing{transform-box:fill-box;transform-origin:center;animation:statusPing 2.2s ease-out infinite both}
+@keyframes statusPing{0%{transform:scale(.7);opacity:.85}70%,100%{transform:scale(2.4);opacity:0}}
+.statusBar{animation:statusBar 12s ease-in-out infinite both}
+@keyframes statusBar{0%,4%{transform:scaleX(0)}10%,88%{transform:scaleX(1)}94%,100%{transform:scaleX(0)}}
+.tileHalo{animation:tileHalo 12s ease-in-out infinite both}
+@keyframes tileHalo{0%,54%{opacity:0}58%,68%{opacity:.95}74%,100%{opacity:0}}
+.towerBlock{transform-box:fill-box;transform-origin:center bottom;animation:towerBlock 12s cubic-bezier(.34,1.56,.64,1) infinite both}
+@keyframes towerBlock{0%{opacity:0;transform:scaleY(0)}4%{opacity:1;transform:scaleY(1.14)}6%,90%{opacity:1;transform:scaleY(1)}95%,100%{opacity:0;transform:scaleY(0)}}
+.towerShine{animation:towerShine 12s ease-in-out infinite both}
+@keyframes towerShine{0%,40%{opacity:0}46%{opacity:.3}52%{opacity:0}100%{opacity:0}}
+.graphScan{animation:graphScan 12s ease-in-out infinite both}
+@keyframes graphScan{0%,36%{transform:translateY(156px);opacity:0}40%{opacity:.85}68%{transform:translateY(0);opacity:.85}76%,100%{transform:translateY(0);opacity:0}}
+.langCell{transform-box:fill-box;transform-origin:center;animation:langCell 12s cubic-bezier(.34,1.56,.64,1) infinite both}
+@keyframes langCell{0%{opacity:0;transform:scale(.25)}4%{opacity:1;transform:scale(1.14)}6%,90%{opacity:1;transform:scale(1)}95%,100%{opacity:0;transform:scale(.8)}}
+.spark{animation:spark 12s ease-in-out infinite both}
+@keyframes spark{0%,38%{opacity:0}44%{opacity:.55}50%{opacity:0}100%{opacity:0}}
+.calScan{animation:calScan 12s ease-in-out infinite both}
+@keyframes calScan{0%,24%{transform:translateX(0);opacity:0}28%{opacity:.65}66%{transform:translateX(528px);opacity:.65}72%,100%{transform:translateX(528px);opacity:0}}
+.todayPulse{animation:todayPulse 12s ease-in-out infinite both}
+@keyframes todayPulse{0%,28%{opacity:0}32%{opacity:1}38%{opacity:.35}44%{opacity:1}50%{opacity:.35}56%{opacity:1}72%{opacity:.7}78%,100%{opacity:0}}
 `;
 
 function svgDoc(entry, font) {
@@ -298,8 +405,8 @@ function svgDoc(entry, font) {
 <style>${font}
 ${BASE_CSS}
 ${entry.css}
-@media (prefers-reduced-motion: reduce){*{animation:none !important}}
-</style>
+@media (prefers-reduced-motion: reduce){*{animation:none !important}[class*="typeCover"],.snakeDash,.calScan,.graphScan,.sepComet,.footerCursor{display:none}}
+${""}</style>
 ${entry.body}
 </svg>
 `;
@@ -314,21 +421,20 @@ function cardBase(ctx, rx = 8) {
 
 function head(ctx, title, subtitle) {
   const t = ctx.theme;
-  let out = rect(32, 29, 9, 9, t.accent, { rx: 2 });
+  let out = rect(32, 29, 9, 9, t.accent, { rx: 2, cls: "headPulse" });
   out += txt(ctx, 50, 39, title.toUpperCase(), { size: 13, weight: 700, ls: 2 });
   if (subtitle) out += txt(ctx, 50, 56, subtitle, { size: 9.5, fill: t.secondary });
   return out;
 }
 
-function sampleBadge(ctx) {
+function sampleBadge(ctx, x = ctx.width - 24 - 108, y = 22) {
   if (!SAMPLE) return "";
   const t = ctx.theme;
   const label = "SAMPLE DATA";
   const w = 108;
-  const x = ctx.width - 24 - w;
-  let out = rect(x, 22, w, 22, t.card, { rx: 11, stroke: t.accent, sw: 1 });
-  out += `<circle cx="${x + 13}" cy="33" r="3" fill="${t.accent}"/>`;
-  out += txt(ctx, x + 23, 36.5, label, { size: 8, weight: 700, ls: 0.5, fill: t.accent });
+  let out = rect(x, y, w, 22, t.card, { rx: 11, stroke: t.accent, sw: 1 });
+  out += `<circle cx="${x + 13}" cy="${y + 11}" r="3" fill="${t.accent}"/>`;
+  out += txt(ctx, x + 23, y + 14.5, label, { size: 8, weight: 700, ls: 0.5, fill: t.accent });
   return out;
 }
 
@@ -356,6 +462,10 @@ function buildHeader(theme) {
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
+      ctx.defs +=
+        `<clipPath id="avatarClip"><rect x="40" y="50" width="320" height="320" rx="6"/></clipPath>` +
+        `<linearGradient id="avatarScan" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.bright}" stop-opacity="0"/><stop offset=".5" stop-color="${t.bright}" stop-opacity=".9"/><stop offset="1" stop-color="${t.bright}" stop-opacity="0"/></linearGradient>` +
+        `<linearGradient id="avatarFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.card}" stop-opacity=".35"/><stop offset=".5" stop-color="${t.card}" stop-opacity="0"/><stop offset="1" stop-color="${t.card}" stop-opacity=".35"/></linearGradient>`;
 
       out += txt(ctx, 1240, 40, `PROFILE / ${YEAR}`, {
         size: 9,
@@ -374,12 +484,23 @@ function buildHeader(theme) {
           const index = theme.name === "light" ? 4 - brightness : brightness;
           const diagonal = row + col;
           if (!groups.has(diagonal)) groups.set(diagonal, []);
-          groups.get(diagonal).push(rect(40 + col * 8, 50 + row * 8, 7, 7, t.squares[index], { rx: 1 }));
+          const twinkle = (row * 37 + col * 19) % 113 === 0;
+          groups.get(diagonal).push(
+            rect(40 + col * 8, 50 + row * 8, 7, 7, t.squares[index], {
+              rx: 1,
+              cls: twinkle ? "pxTwinkle" : "",
+              delay: twinkle ? (row * 17 + col * 11) % 900 : null,
+            })
+          );
         }
       }
+      out += `<g clip-path="url(#avatarClip)">`;
       for (const [diagonal, squares] of [...groups.entries()].sort((a, b) => a[0] - b[0])) {
         out += `<g class="wave" style="animation-delay:${100 + diagonal * 9}ms">${squares.join("")}</g>`;
       }
+      out += `<rect class="scanline" x="40" y="50" width="320" height="4" fill="url(#avatarScan)" opacity="0" pointer-events="none"/>`;
+      out += `<rect x="40" y="50" width="320" height="320" fill="url(#avatarFade)" pointer-events="none"/>`;
+      out += `</g>`;
 
       out += txt(ctx, 40, 394, "40 x 40 / CONTRIBUTION PORTRAIT", {
         size: 9,
@@ -390,12 +511,14 @@ function buildHeader(theme) {
       out += txt(ctx, 420, 86, ">", { size: 12, weight: 700, fill: t.accent, cls: "fade", delay: 80 });
       out += txt(ctx, 436, 86, "whoami", { size: 12, fill: t.secondary, cls: "fade", delay: 120 });
 
+      out += `<g class="nameGlow" style="animation-delay:450ms;filter:drop-shadow(0 0 8px ${t.accent}88)">`;
       out += pixelWord(ctx, 420, 104, config.shortName, 15, {
         fill: t.bright,
         delay: 450,
         step: 8,
         letterStep: 95,
       });
+      out += `</g>`;
 
       out += rect(968, 106, 9, 101, t.accent, { cls: "blink", opacity: 0.9, delay: 1900 });
       out += pixelWord(ctx, 1014, 112, "</>", 12, {
@@ -406,7 +529,7 @@ function buildHeader(theme) {
       });
 
       out += txt(ctx, 420, 254, config.role, {
-        size: 18,
+        size: 16.5,
         weight: 700,
         cls: "fade",
         delay: 1450,
@@ -422,25 +545,41 @@ function buildHeader(theme) {
         delay: 1600,
       });
 
+      // Pulsing availability pill (scene 3 of the header loop).
+      out += `<g class="fade" style="animation-delay:1750ms">`;
+      out += rect(1024, 222, 216, 32, t.surface, { rx: 16, stroke: t.surfaceBorder });
+      out += `<circle class="statusPing" cx="1042" cy="238" r="4" fill="none" stroke="${t.accent}" stroke-width="1.4"/>`;
+      out += `<circle class="statusDot" cx="1042" cy="238" r="4" fill="${t.accent}"/>`;
+      out += txt(ctx, 1054, 242, "OPEN TO WORK", {
+        size: 8.5,
+        weight: 700,
+        fill: t.accent,
+        ls: 1.1,
+      });
+      out += `</g>`;
+
       out += line(420, 306, 1240, 306, t.border, { cls: "growX", delay: 1650 });
 
-      const echo = `echo "${clipText(config.about[0], 60)}"`;
+      const echo = `echo "${clipText(config.about[0], 58)}"`;
       out += txt(ctx, 420, 334, "$", {
         size: 11.5,
         weight: 700,
         fill: t.accent,
         cls: "fade",
-        delay: 1800,
+        delay: 1750,
       });
-      out += txt(ctx, 438, 334, echo, {
+      out += typedReveal(ctx, {
+        id: "echo",
+        x: 438,
+        y: 334,
+        text: echo,
         size: 11.5,
         fill: t.secondary,
-        cls: "fade",
-        delay: 1850,
-      });
-      out += rect(438 + echo.length * 6.9 + 6, 324, 7, 13, t.accent, {
-        cls: "blink",
-        delay: 2200,
+        start: 19,
+        end: 41,
+        keepCursor: true,
+        cursorColor: t.accent,
+        cover: t.card,
       });
 
       return out;
@@ -495,38 +634,119 @@ function buildAbout(theme) {
           cls: "fade",
           delay: delay + 110,
         });
+        if (index === aboutRows.length - 1) {
+          const endX = 150 + clipText(message, 88).length * 7.25 + 8;
+          out += rect(endX, y - 11, 6, 12, t.accent, { cls: "blink", delay: delay + 150 });
+        }
       });
 
       out += line(944, 116, 944, 244, t.surfaceBorder);
 
-      out += txt(ctx, 968, 132, "$ git status", { size: 10, fill: t.accent, cls: "fade", delay: 500 });
-      out += txt(ctx, 968, 152, "On branch main", { size: 10, fill: t.secondary, cls: "fade", delay: 560 });
-      out += txt(ctx, 968, 172, "nothing to commit", { size: 10, fill: t.secondary, cls: "fade", delay: 620 });
-      out += txt(ctx, 968, 192, "working tree clean", { size: 10, fill: t.secondary, cls: "fade", delay: 680 });
+      out += typedReveal(ctx, {
+        id: "gitstatus",
+        x: 968,
+        y: 132,
+        text: "$ git status",
+        size: 10,
+        fill: t.accent,
+        start: 8,
+        end: 22,
+        keepCursor: true,
+        cursorColor: t.accent,
+        cover: t.surface,
+      });
+      out += txt(ctx, 968, 154, "On branch main", { size: 10, fill: t.secondary, cls: "fade", delay: 560 });
+      out += txt(ctx, 968, 174, "nothing to commit", { size: 10, fill: t.secondary, cls: "fade", delay: 620 });
+      out += txt(ctx, 968, 194, "working tree clean", { size: 10, fill: t.secondary, cls: "fade", delay: 680 });
 
       for (let i = 0; i < 20; i++) {
-        out += rect(968 + i * 13, 214, 10, 10, t.squares[i % 5], {
+        out += rect(968 + i * 11.5, 208, 9, 9, t.squares[i % 5], {
           rx: 2,
           cls: "pop",
-          delay: 750 + i * 18,
+          delay: 730 + i * 18,
         });
       }
 
-      out += txt(ctx, 968, 244, `${aboutRows.length} commits / main`, {
+      out += txt(ctx, 968, 238, `${aboutRows.length} commits / main`, {
         size: 8.5,
         fill: t.secondary,
         cls: "fade",
         delay: 900,
       });
 
+      out += rect(968, 248, 232, 4, t.surfaceBorder, { rx: 2 });
+      out += `<g clip-path="url(#aboutBarClip)">${rect(968, 248, 232, 4, t.accent, {
+        rx: 2,
+        cls: "statusBar",
+      })}</g>`;
+
       return out;
-    }
+    },
+    `<clipPath id="aboutBarClip"><rect x="968" y="248" width="232" height="4" rx="2"/></clipPath><clipPath id="aboutBarClip2"><rect width="0" height="0"/></clipPath>`
   );
 }
 
 /* ------------------------------------------------------------------ */
-/* 03 - Stack                                                         */
+/* 02b - Ticker                                                        */
 /* ------------------------------------------------------------------ */
+
+function buildTicker(theme) {
+  const items = (config.ticker ?? []).map((item) => String(item).toUpperCase());
+  card("10-ticker", 1280, 56, theme, `Ticker: ${items.join(" / ")}`, (ctx) => {
+    const t = ctx.theme;
+    const height = 56;
+    let out = rect(0.5, 0.5, 1279, height - 1, t.surface, { rx: 8, stroke: t.border });
+
+    const size = 11;
+    const ls = 1.6;
+    const charW = size * 0.602 + ls;
+    const slotGap = 40;
+    const slots = items.map((item) => {
+      const textW = item.length * charW;
+      return { item, textW, slotW: textW + slotGap };
+    });
+    const ordered = [...slots];
+    let used = slots.reduce((sum, slot) => sum + slot.slotW, 0);
+    let idx = 0;
+    while (used < 1360) {
+      const slot = slots[idx % slots.length];
+      ordered.push(slot);
+      used += slot.slotW;
+      idx++;
+    }
+    const total = used;
+
+    const copy = (xOffset) => {
+      let inner = "";
+      let x = 0;
+      for (const [index, slot] of ordered.entries()) {
+        const fill = index % 2 === 0 ? t.text : t.secondary;
+        inner += `<text x="${x + xOffset}" y="34" font-size="${size}" font-weight="700" fill="${fill}" textLength="${slot.textW.toFixed(1)}" lengthAdjust="spacing">${esc(slot.item)}</text>`;
+        ctx.texts.add(slot.item);
+        const squareX = x + xOffset + slot.textW + 16;
+        inner += rect(squareX, 24, 8, 8, index % 3 === 0 ? t.bright : t.accent, { rx: 2 });
+        x += slot.slotW;
+      }
+      return inner;
+    };
+
+    ctx.defs +=
+      `<clipPath id="tickerClip"><rect x="1" y="1" width="1278" height="${height - 2}" rx="8"/></clipPath>` +
+      `<linearGradient id="tickerFadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.surface}" stop-opacity="1"/><stop offset="1" stop-color="${t.surface}" stop-opacity="0"/></linearGradient>` +
+      `<linearGradient id="tickerFadeR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.surface}" stop-opacity="0"/><stop offset="1" stop-color="${t.surface}" stop-opacity="1"/></linearGradient>`;
+
+    ctx.css +=
+      `.tickerScroll{animation:tickerScroll 12s linear infinite both}` +
+      `@keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-${total.toFixed(1)}px)}}`;
+
+    out += `<g clip-path="url(#tickerClip)">`;
+    out += `<g class="tickerScroll">${copy(0)}<g transform="translate(${total.toFixed(1)} 0)">${copy(0)}</g></g>`;
+    out += `</g>`;
+    out += rect(1, 1, 46, height - 2, "url(#tickerFadeL)");
+    out += rect(1233, 1, 46, height - 2, "url(#tickerFadeR)");
+    return out;
+  }, "");
+}
 
 const STACK_ICONS = {
   TypeScript: si.siTypescript,
@@ -557,47 +777,74 @@ function stackIcon(ctx, tech, x, y, size, fill) {
   });
 }
 
+const STACK_GROUPS = [
+  { label: "FRONTEND / BACKEND", subtitle: "WEB & APIs" },
+  { label: "DATA / AI / AUTOMATION", subtitle: "PIPELINES & AGENTS" },
+];
+
 function buildStack(theme) {
   card(
     "3-stack",
     1280,
-    400,
+    448,
     theme,
     `Tech stack: ${config.stack.join(", ")}`,
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "Stack", "8 tiles per row / flipping on a 12s loop");
+      out += head(ctx, "Stack", "grouped tiles / flip wave on a 12s loop");
 
       const tiles = config.stack.slice(0, 16);
       const rows = [tiles.slice(0, 8), tiles.slice(8, 16)];
-      const size = 132;
-      const gap = 20;
+      const size = 124;
+      const gap = 18;
+      const rowConfig = [
+        { labelY: 98, tileY: 110, label: STACK_GROUPS[0] },
+        { labelY: 276, tileY: 288, label: STACK_GROUPS[1] },
+      ];
 
       rows.forEach((row, rowIndex) => {
         const total = row.length * size + (row.length - 1) * gap;
         const startX = (1280 - total) / 2;
-        const y = 84 + rowIndex * (size + gap);
+        const { labelY, tileY, label } = rowConfig[rowIndex];
+
+        out += txt(ctx, startX, labelY, label.label, {
+          size: 8.5,
+          weight: 700,
+          fill: t.accent,
+          ls: 1.5,
+          cls: "fade",
+          delay: 120 + rowIndex * 120,
+        });
+        out += txt(ctx, 1280 - startX, labelY, label.subtitle, {
+          size: 8,
+          fill: t.secondary,
+          anchor: "end",
+          ls: 1.2,
+          cls: "fade",
+          delay: 160 + rowIndex * 120,
+        });
 
         row.forEach((tech, colIndex) => {
           const index = rowIndex * 8 + colIndex;
           const x = startX + colIndex * (size + gap);
-          const delay = 100 + index * 90;
-          const brand = STACK_ICONS[tech]?.hex ?? t.accent;
-          const brandFg = contrast(brand);
+          const y = tileY;
+          const delay = 140 + rowIndex * 430 + colIndex * 80;
+          const backFill = (rowIndex + colIndex) % 2 === 0 ? t.accent : t.bright;
+          const backFg = contrast(backFill);
 
           out += `<g class="tile" style="animation-delay:${delay}ms">`;
           out += `<g class="flip" style="animation-delay:${delay}ms">`;
 
           out += `<g class="front" style="animation-delay:${delay}ms">`;
-          out += rect(x, y, size, size, t.surface, { rx: 10, stroke: t.surfaceBorder });
+          out += rect(x, y, size, size, t.surface, { rx: 11, stroke: t.surfaceBorder });
           out += txt(ctx, x + 14, y + 22, String(index + 1).padStart(2, "0"), {
             size: 8,
             fill: t.secondary,
             ls: 1,
           });
-          out += stackIcon(ctx, tech, x + 44, y + 34, 44, t.text);
-          out += txt(ctx, x + size / 2, y + 108, tech, {
+          out += stackIcon(ctx, tech, x + (size - 46) / 2, y + 28, 46, t.text);
+          out += txt(ctx, x + size / 2, y + 102, tech, {
             size: 11,
             weight: 700,
             anchor: "middle",
@@ -605,17 +852,19 @@ function buildStack(theme) {
           out += `</g>`;
 
           out += `<g class="back" opacity="0" style="animation-delay:${delay}ms">`;
-          out += rect(x, y, size, size, brand, { rx: 10 });
-          out += stackIcon(ctx, tech, x + 44, y + 34, 44, brandFg);
-          out += txt(ctx, x + size / 2, y + 108, tech, {
+          out += rect(x, y, size, size, backFill, { rx: 11 });
+          out += stackIcon(ctx, tech, x + (size - 46) / 2, y + 28, 46, backFg);
+          out += txt(ctx, x + size / 2, y + 102, tech, {
             size: 11,
             weight: 700,
-            fill: brandFg,
+            fill: backFg,
             anchor: "middle",
           });
           out += `</g>`;
 
-          out += `</g></g>`;
+          out += `</g>`;
+          out += `<rect class="tileHalo" x="${x - 6}" y="${y - 6}" width="${size + 12}" height="${size + 12}" rx="16" fill="none" stroke="${t.accent}" stroke-width="2" opacity="0" style="animation-delay:${delay}ms;filter:drop-shadow(0 0 8px ${t.accent}aa)"/>`;
+          out += `</g>`;
         });
       });
 
@@ -733,6 +982,9 @@ function buildStats(theme) {
       let out = cardBase(ctx);
       out += head(ctx, "Stats", "last 12 months / log scale");
       out += sampleBadge(ctx);
+      ctx.defs +=
+        `<linearGradient id="statsScanGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.accent}" stop-opacity="0"/><stop offset=".5" stop-color="${t.accent}" stop-opacity=".7"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient>` +
+        `<clipPath id="statsPlotClip"><rect x="64" y="98" width="536" height="156"/></clipPath>`;
 
       const metrics = [
         { label: "COMMITS", value: data.totalCommits },
@@ -761,6 +1013,8 @@ function buildStats(theme) {
 
       out += txt(ctx, 600, 96, "LOG SCALE", { size: 8, fill: t.secondary, anchor: "end", ls: 1 });
 
+      out += `<g clip-path="url(#statsPlotClip)"><rect class="graphScan" x="64" y="96" width="536" height="3" fill="url(#statsScanGrad)" opacity="0" pointer-events="none"/></g>`;
+
       const towerWidth = 64;
       const gap = 38;
       const startX = (630 - (5 * towerWidth + 4 * gap)) / 2;
@@ -779,8 +1033,16 @@ function buildStats(theme) {
               : 4 - Math.round((row / Math.max(1, count - 1)) * 2);
           out += rect(x + 1, y, towerWidth - 2, 12, t.squares[level], {
             rx: 2,
-            cls: "pop",
-            delay: index * 70 + (count - 1 - row) * 45,
+            cls: "towerBlock",
+            delay: 140 + index * 110 + row * 50,
+          });
+        }
+
+        if (count > 0) {
+          out += rect(x + 1, baseline - count * 14, towerWidth - 2, count * 14, t.bright, {
+            rx: 2,
+            cls: "towerShine",
+            delay: index * 190,
           });
         }
 
@@ -847,14 +1109,21 @@ function buildLanguages(theme) {
           if (index >= 100) break;
           const col = index % 10;
           const row = Math.floor(index / 10);
-          out += rect(
-            gridX + col * (cell + gap),
-            gridY + row * (cell + gap),
-            cell,
-            cell,
-            t.squares[shades[rank] ?? 0],
-            { rx: 3, cls: "pop", delay: 150 + index * 12 }
-          );
+          const x = gridX + col * (cell + gap);
+          const y = gridY + row * (cell + gap);
+          out += rect(x, y, cell, cell, t.squares[shades[rank] ?? 0], {
+            rx: 3,
+            cls: "langCell",
+            delay: 140 + (col + row) * 42,
+          });
+          if (rank < 2) {
+            out += rect(x, y, cell, cell, t.bright, {
+              rx: 3,
+              opacity: 0,
+              cls: "spark",
+              delay: ((col * 7 + row * 11) % 12) * 85,
+            });
+          }
         }
         cursor += language.percent;
       });
@@ -918,6 +1187,9 @@ function buildStreak(theme) {
       let out = cardBase(ctx);
       out += head(ctx, "Contributions", "last 12 months / 53 weeks");
       out += sampleBadge(ctx);
+      ctx.defs +=
+        `<clipPath id="calendarClip"><rect x="${64}" y="${88}" width="528" height="68" rx="2"/></clipPath>` +
+        `<linearGradient id="calScanGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.accent}" stop-opacity="0"/><stop offset=".5" stop-color="${t.bright}" stop-opacity=".85"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient>`;
 
       const weeks = calendarMatrix();
       const cell = 8;
@@ -981,9 +1253,26 @@ function buildStreak(theme) {
           anchor: "middle",
           ls: 1,
         });
+      } else {
+        out += `<g clip-path="url(#calendarClip)"><rect class="calScan" x="${gridX - 9}" y="${gridY}" width="18" height="68" fill="url(#calScanGrad)" opacity="0" pointer-events="none"/></g>`;
       }
 
       const streak = computeStreaks();
+
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const latestPast = [...positions.keys()].filter((date) => date <= todayIso).sort().pop();
+      const todayPos = positions.get(todayIso) ?? (latestPast ? positions.get(latestPast) : null);
+      if (todayPos) {
+        const tx = gridX + todayPos.week * (cell + gap);
+        const ty = gridY + todayPos.day * (cell + gap);
+        out += rect(tx - 1.5, ty - 1.5, cell + 3, cell + 3, "none", {
+          rx: 2.5,
+          stroke: t.bright,
+          sw: 2,
+          cls: "todayPulse",
+          opacity: 0,
+        });
+      }
 
       if (streak.currentStart && streak.currentEnd) {
         const start = positions.get(streak.currentStart);
@@ -1006,13 +1295,20 @@ function buildStreak(theme) {
 
       const stats = [
         { x: 32, value: streak.total, label: "TOTAL CONTRIBUTIONS" },
-        { x: 240, value: streak.current, label: "CURRENT STREAK / DAYS" },
+        { x: 256, value: streak.current, label: "CURRENT STREAK / DAYS" },
         { x: 450, value: streak.longest, label: "LONGEST STREAK / DAYS" },
       ];
 
       [210, 420].forEach((x) => {
         out += line(x, 206, x, 258, t.border);
       });
+
+      out += rect(224, 202, 190, 62, t.surface, {
+        rx: 10,
+        stroke: t.accent,
+        cls: "pulseSoft",
+      });
+      out += `<circle class="statusDot" cx="240" cy="246" r="3.5" fill="${t.accent}"/>`;
 
       stats.forEach((stat, index) => {
         out += txt(ctx, stat.x, 230, String(stat.value), {
@@ -1032,6 +1328,125 @@ function buildStreak(theme) {
 
       return out;
     }
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 06b - Snake card                                                    */
+/* ------------------------------------------------------------------ */
+
+function buildSnake(theme) {
+  const weeks = calendarMatrix();
+  const totalWeeks = Math.max(1, weeks.length);
+  const totalSteps = totalWeeks * 7 - 1;
+  const cellSize = 18;
+  const gap = 4;
+  const stride = cellSize + gap;
+  const gridWidth = totalWeeks * stride - gap;
+  const gridHeight = 7 * stride - gap;
+  const gridX = (1280 - gridWidth) / 2;
+  const gridY = 112;
+  const total = data.contributionCalendar?.totalContributions ??
+    CALENDAR_DAYS.reduce((sum, day) => sum + day.contributionCount, 0);
+  const streak = computeStreaks();
+
+  card(
+    "11-snake",
+    1280,
+    332,
+    theme,
+    `SNAKE.EXE: animated contribution snake crossing ${totalWeeks} weeks of GitHub contributions`,
+    (ctx) => {
+      const t = ctx.theme;
+      let out = cardBase(ctx);
+      out += head(ctx, "SNAKE.EXE", "contribution graph eater / 12s loop");
+      out += sampleBadge(ctx);
+      out += txt(ctx, 1240, 56, `TOTAL ${Number(total).toLocaleString("en-US")} CONTRIBUTIONS`, {
+        size: 8.5,
+        fill: t.secondary,
+        anchor: "end",
+        ls: 1.2,
+      });
+
+      // Serpentine path through every cell centre; pathLength normalises dash timing.
+      const points = [];
+      for (let day = 0; day < 7; day++) {
+        const forward = day % 2 === 0;
+        for (let step = 0; step < totalWeeks; step++) {
+          const weekIndex = forward ? step : totalWeeks - 1 - step;
+          points.push([
+            gridX + weekIndex * stride + cellSize / 2,
+            gridY + day * stride + cellSize / 2,
+          ]);
+        }
+      }
+      const pathD = points.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+
+      out += `<g class="snakeGrid">${weeks
+        .map((week, weekIndex) => {
+          let group = "";
+          for (let day = 0; day < 7; day++) {
+            const entry = week[day];
+            if (!entry) continue;
+            const count = entry.contributionCount ?? 0;
+            let level = 0;
+            if (count >= 10) level = 4;
+            else if (count >= 6) level = 3;
+            else if (count >= 3) level = 2;
+            else if (count >= 1) level = 1;
+            const x = gridX + weekIndex * stride;
+            const y = gridY + day * stride;
+            const orderIndex = day * totalWeeks + (day % 2 === 0 ? weekIndex : totalWeeks - 1 - weekIndex);
+            const fraction = orderIndex / Math.max(1, totalSteps);
+            const delay = 12 * fraction - 0.56 * 12;
+            group += `<rect class="snakeCell" x="${x}" y="${y}" width="${cellSize}" height="${cellSize}" rx="3" fill="${t.squares[level]}" style="animation-delay:${delay.toFixed(2)}s"/>`;
+          }
+          return group;
+        })
+        .join("")}</g>`;
+
+      out += `<g class="snakeGlow" pointer-events="none">`;
+      out += `<path class="snakeDash snakeBody" d="${pathD}" fill="none" stroke="${t.accent}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity=".16" pathLength="1000"/>`;
+      out += `<path class="snakeDash snakeBody" d="${pathD}" fill="none" stroke="${t.accent}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity=".95" pathLength="1000"/>`;
+      out += `<path class="snakeDash snakeHead" d="${pathD}" fill="none" stroke="${t.bright}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" pathLength="1000"/>`;
+      out += `</g>`;
+
+      out += line(60, 280, 1220, 280, t.border, { cls: "growX", delay: 200 });
+
+      out += txt(ctx, 44, 303, "LESS", { size: 8, fill: t.secondary, anchor: "end", ls: 1 });
+      for (let i = 0; i < 5; i++) {
+        out += rect(60 + i * 16, 292, 11, 11, t.squares[i], {
+          rx: 2,
+          stroke: i === 0 ? t.border : null,
+        });
+      }
+      out += txt(ctx, 60 + 5 * 16 + 1, 303, "MORE", { size: 8, fill: t.secondary, ls: 1 });
+
+      out += txt(ctx, 640, 303, "SNAKE EATS SQUARES / THEY REGROW BEHIND", {
+        size: 8,
+        fill: t.secondary,
+        anchor: "middle",
+        ls: 1.2,
+      });
+      out += txt(ctx, 1220, 303, `${totalWeeks} WEEKS / ${streak.current} DAY STREAK`, {
+        size: 8,
+        fill: t.secondary,
+        anchor: "end",
+        ls: 1.2,
+      });
+
+      return out;
+    },
+    "",
+    `
+.snakeCell{transform-box:fill-box;transform-origin:center;animation:snakeCell 12s linear infinite both}
+@keyframes snakeCell{0%,54%{transform:scale(1);opacity:1}58%,95%{transform:scale(.14);opacity:.08}100%{transform:scale(1);opacity:1}}
+.snakeBody{stroke-dasharray:70 930;stroke-dashoffset:70;animation:snakeBody 12s linear infinite both}
+@keyframes snakeBody{from{stroke-dashoffset:70}to{stroke-dashoffset:-930}}
+.snakeHead{stroke-dasharray:9 991;stroke-dashoffset:9;animation:snakeHead 12s linear infinite both}
+@keyframes snakeHead{from{stroke-dashoffset:9}to{stroke-dashoffset:-991}}
+.snakeGlow{filter:drop-shadow(0 0 6px ${theme.accent}88)}
+`
   );
 }
 
@@ -1081,16 +1496,54 @@ function wrapText(value, maxChars, maxLines = 2) {
   return lines.slice(0, maxLines);
 }
 
+function normaliseRepoUrl(url) {
+  return String(url ?? "").trim().replace(/\/+$/, "").toLowerCase();
+}
+
+function findProjectRepo(project) {
+  const repos = data.repositories ?? [];
+  const target = normaliseRepoUrl(project.link);
+  const byUrl = repos.find((repo) => normaliseRepoUrl(repo.url) === target);
+  if (byUrl) return byUrl;
+  const slug = target.split("/").pop();
+  return slug ? repos.find((repo) => String(repo.name ?? "").toLowerCase() === slug) ?? null : null;
+}
+
+function repoLanguageMix(repo) {
+  const langs = (repo?.languages ?? []).filter((lang) => lang && lang.size > 0);
+  if (!langs.length) return [];
+  if (langs.length <= 4) return withPercentages(langs);
+  const head = langs.slice(0, 3);
+  const otherSize = langs.slice(3).reduce((sum, lang) => sum + lang.size, 0);
+  return withPercentages([...head, { name: "Other", size: otherSize }]);
+}
+
+function starIcon(x, y, size, fill) {
+  const scale = size / 24;
+  return `<path d="M12 2.2l3 6.1 6.7.9-4.9 4.7 1.2 6.7L12 17.4 6 20.6l1.2-6.7L2.3 9.2 9 8.3 12 2.2z" fill="${fill}" transform="translate(${x} ${y}) scale(${scale})"/>`;
+}
+
 function buildProject(theme, project, index) {
+  const repo = findProjectRepo(project);
+  const stars = repo && Number.isFinite(repo.stargazerCount) ? repo.stargazerCount : null;
+  const mix = repoLanguageMix(repo);
+  const featured = index === 0;
+  const title = clipText(project.name, 26);
+  const titleWidth = title.length * 19 * 0.602;
+  const cardHeight = 204;
+
   card(
     `7-projects-${index + 1}`,
     630,
-    168,
+    cardHeight,
     theme,
     `Project ${index + 1}: ${project.name} - ${project.description}`,
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
+      ctx.defs +=
+        `<clipPath id="cardClip"><rect width="630" height="${cardHeight}" rx="8"/></clipPath>` +
+        `<clipPath id="projectBarClip"><rect x="360" y="147" width="206" height="9" rx="4.5"/></clipPath>`;
 
       out += `<g clip-path="url(#cardClip)">${rect(0, 0, 630, 3, t.accent, {
         cls: "growX",
@@ -1112,44 +1565,121 @@ function buildProject(theme, project, index) {
         t.accent
       )}</g>`;
 
-      out += txt(ctx, 84, 48, clipText(project.name, 32), {
-        size: 20,
+      out += txt(ctx, 84, 48, title, {
+        size: 19,
         weight: 700,
         cls: "fade",
         delay: 200,
       });
-      out += txt(ctx, 600, 48, "->", {
-        size: 13,
-        weight: 700,
-        fill: t.accent,
-        anchor: "end",
-        cls: "fade",
-        delay: 260,
-      });
 
-      const lines = wrapText(project.description, 58, 2);
-      const descriptionY = lines.length === 1 ? 96 : 84;
+      if (featured) {
+        const badgeX = 84 + titleWidth + 12;
+        out += `<g class="fade" style="animation-delay:240ms">`;
+        out += rect(badgeX, 31, 72, 18, t.accent, { rx: 9 });
+        out += txt(ctx, badgeX + 36, 43.5, "FEATURED", {
+          size: 7,
+          weight: 700,
+          fill: contrast(t.accent),
+          anchor: "middle",
+          ls: 0.8,
+        });
+        out += `</g>`;
+      }
+
+      if (SAMPLE) {
+        const sampleX = 84 + titleWidth + (featured ? 12 + 72 + 8 : 12);
+        out += sampleBadge(ctx, sampleX, 29);
+      }
+
+      // Real star count pill from profile/data/github.json.
+      const pillText = stars === null ? "STARS N/A" : `${stars} STAR${stars === 1 ? "" : "S"}`;
+      const pillW = stars === null ? 88 : Math.max(76, Math.round(pillText.length * 5.4 + 42));
+      const pillX = 600 - pillW;
+      out += `<g class="fade" style="animation-delay:230ms">`;
+      out += rect(pillX, 30, pillW, 26, t.surface, { rx: 13, stroke: t.surfaceBorder });
+      if (stars !== null) {
+        out += starIcon(pillX + 11, 37, 12, t.accent);
+        out += txt(ctx, pillX + 29, 47, pillText, {
+          size: 9,
+          weight: 700,
+          fill: t.text,
+        });
+      } else {
+        out += txt(ctx, pillX + pillW / 2, 46.5, pillText, {
+          size: 8,
+          weight: 700,
+          fill: t.secondary,
+          anchor: "middle",
+          ls: 0.6,
+        });
+      }
+      out += `</g>`;
+
+      const lines = wrapText(project.description, 60, 2);
+      const descriptionY = lines.length === 1 ? 102 : 90;
       lines.forEach((line, lineIndex) => {
         out += txt(ctx, 28, descriptionY + lineIndex * 22, line, {
-          size: 15,
+          size: 14.5,
           fill: t.secondary,
           cls: "fade",
           delay: 300 + lineIndex * 60,
         });
       });
 
-      out += line(28, 126, 602, 126, t.border, { cls: "growX", delay: 340 });
+      out += line(28, 136, 602, 136, t.border, { cls: "growX", delay: 340 });
 
-      out += `<circle cx="32" cy="148" r="4" fill="${t.accent}"/>`;
-      out += txt(ctx, 46, 152, project.language || "Code", {
+      out += `<circle cx="32" cy="162" r="4" fill="${t.accent}" class="headPulse"/>`;
+      out += txt(ctx, 46, 166, project.language || "Code", {
         size: 13,
+        weight: 700,
         cls: "fade",
         delay: 380,
       });
 
+      // Micro language distribution bar from the repository's real byte totals.
+      out += txt(ctx, 302, 166, "LANG MIX", {
+        size: 7.5,
+        fill: t.secondary,
+        ls: 1,
+        cls: "fade",
+        delay: 420,
+      });
+      out += rect(360, 147, 206, 9, t.surfaceBorder, { rx: 4.5 });
+      if (mix.length) {
+        const shades = theme.name === "dark" ? [4, 3, 2, 1] : [3, 2, 1, 0];
+        let segX = 360;
+        let segments = "";
+        mix.forEach((item, segmentIndex) => {
+          const width = (item.percent / 100) * 206;
+          if (width <= 0) return;
+          segments += rect(segX, 147, width + 0.6, 9, t.squares[shades[segmentIndex % shades.length]], {
+            cls: "growX",
+            delay: 430 + segmentIndex * 110,
+          });
+          segX += width;
+        });
+        out += `<g clip-path="url(#projectBarClip)">${segments}</g>`;
+      } else {
+        out += txt(ctx, 463, 166, "NO MIX DATA", {
+          size: 7.5,
+          fill: t.secondary,
+          anchor: "middle",
+          ls: 0.8,
+        });
+      }
+
+      out += `<g class="fade" style="animation-delay:360ms"><g class="arrowPulse">${txt(ctx, 600, 166, "->", {
+        size: 13,
+        weight: 700,
+        fill: t.accent,
+        anchor: "end",
+      })}</g></g>`;
+
       return out;
     },
-    `<clipPath id="cardClip"><rect width="630" height="168" rx="8"/></clipPath>`
+    "",
+    "",
+    { enterDelay: index * 140 }
   );
 }
 
@@ -1219,14 +1749,14 @@ function buildLink(theme, name, url) {
         cls: "pop",
         delay: 100,
       });
-      out += `<g class="fade" style="animation-delay:170ms">${linkIcon(
+      out += `<g class="fade" style="animation-delay:170ms"><g class="iconPulse">${linkIcon(
         ctx,
         name,
         27,
         35,
         26,
         t.accent
-      )}</g>`;
+      )}</g></g>`;
 
       out += txt(ctx, 72, 43, LINK_META[name]?.label ?? name, {
         size: 17,
@@ -1240,14 +1770,12 @@ function buildLink(theme, name, url) {
         cls: "fade",
         delay: 280,
       });
-      out += txt(ctx, 260, 43, "->", {
+      out += `<g class="fade" style="animation-delay:340ms"><g class="arrowPulse">${txt(ctx, 260, 43, "->", {
         size: 12,
         weight: 700,
         fill: t.accent,
         anchor: "end",
-        cls: "fade",
-        delay: 340,
-      });
+      })}</g></g>`;
 
       out += `<g clip-path="url(#linkClip)">${rect(0, 93, 280, 3, t.accent, {
         cls: "growX",
@@ -1261,6 +1789,113 @@ function buildLink(theme, name, url) {
 }
 
 /* ------------------------------------------------------------------ */
+/* 08b - Now                                                           */
+/* ------------------------------------------------------------------ */
+
+function buildNow(theme) {
+  const entries = (config.now ?? []).slice(0, 3);
+  card(
+    "12-now",
+    1280,
+    200,
+    theme,
+    `Now: ${entries.map((entry) => `${entry.label}: ${entry.value}`).join("; ")}`,
+    (ctx) => {
+      const t = ctx.theme;
+      let out = cardBase(ctx);
+      out += head(ctx, "Now", "status --watch / live from config.json");
+
+      out += `<g class="fade" style="animation-delay:200ms">`;
+      out += `<circle class="statusPing" cx="1177" cy="36" r="3.5" fill="none" stroke="${t.accent}" stroke-width="1.3"/>`;
+      out += `<circle class="statusDot" cx="1177" cy="36" r="3.5" fill="${t.accent}"/>`;
+      out += txt(ctx, 1240, 40, "LIVE NOW", {
+        size: 8.5,
+        weight: 700,
+        fill: t.accent,
+        anchor: "end",
+        ls: 1.3,
+      });
+      out += `</g>`;
+
+      out += rect(32, 74, 1216, 108, t.surface, { rx: 8, stroke: t.surfaceBorder });
+      out += line(50, 116, 1230, 116, t.surfaceBorder, { opacity: 0.6 });
+      out += line(50, 146, 1230, 146, t.surfaceBorder, { opacity: 0.6 });
+
+      if (!entries.length) {
+        out += txt(ctx, 640, 134, "NO STATUS ENTRIES", {
+          size: 10,
+          fill: t.secondary,
+          anchor: "middle",
+          ls: 1,
+        });
+      }
+
+      entries.forEach((entry, index) => {
+        const y = 101 + index * 30;
+        const start = 7 + index * 13;
+        const end = start + 17;
+        out += `<g class="fade" style="animation-delay:${120 + index * 100}ms">`;
+        out += rect(50, y - 15, 92, 22, t.card, { rx: 11, stroke: t.surfaceBorder });
+        out += txt(ctx, 96, y, String(entry.label ?? "").toUpperCase(), {
+          size: 8,
+          weight: 700,
+          fill: t.accent,
+          anchor: "middle",
+          ls: 1,
+        });
+        out += `</g>`;
+        out += typedReveal(ctx, {
+          id: `now${index}`,
+          x: 160,
+          y,
+          text: String(entry.value ?? ""),
+          size: 12.5,
+          fill: t.text,
+          start,
+          end: Math.min(74, end),
+          keepCursor: index === entries.length - 1,
+          cursorColor: t.accent,
+          cover: t.surface,
+        });
+      });
+
+      return out;
+    }
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 08c - Ticker separator                                              */
+/* ------------------------------------------------------------------ */
+
+function buildSeparator(theme) {
+  card(
+    "13-separator",
+    1280,
+    28,
+    theme,
+    "Animated section separator with travelling squares",
+    (ctx) => {
+      const t = ctx.theme;
+      let out = line(24, 14, 1256, 14, t.border, { sw: 1 });
+      out += `<line class="sepDash" x1="24" y1="14" x2="1256" y2="14" stroke="${t.accent}" stroke-width="1.5" stroke-dasharray="2 16" opacity=".75"/>`;
+      for (let i = 0; i < 4; i++) {
+        out += `<rect class="sepComet" x="0" y="10" width="8" height="8" rx="2" fill="${i % 2 === 0 ? t.accent : t.bright}" style="animation-delay:-${i * 3}s"/>`;
+      }
+      return out;
+    },
+    "",
+    `
+.sepDash{animation:sepDash 12s linear infinite both}
+@keyframes sepDash{from{stroke-dashoffset:0}to{stroke-dashoffset:-180}}
+.sepComet{animation:sepComet 12s linear infinite both}
+@keyframes sepComet{from{transform:translateX(-12px);opacity:0}4%{opacity:1}92%{opacity:1}to{transform:translateX(1292px);opacity:0}}
+`,
+    { ambient: false }
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* 09 - Footer                                                        */
 /* ------------------------------------------------------------------ */
 
@@ -1270,13 +1905,19 @@ function buildFooter(theme) {
     let out = cardBase(ctx);
 
     out += txt(ctx, 32, 44, "$", { size: 13.5, weight: 700, fill: t.accent, cls: "fade", delay: 80 });
-    out += txt(ctx, 52, 44, "git push origin main", {
+    out += typedReveal(ctx, {
+      id: "push",
+      x: 52,
+      y: 44,
+      text: "git push origin main",
       size: 13.5,
       fill: t.text,
-      cls: "fade",
-      delay: 120,
+      start: 6,
+      end: 18,
+      keepCursor: false,
+      cursorColor: t.accent,
+      cover: t.card,
     });
-    out += rect(52 + 20 * 8.1 + 6, 33, 7, 13, t.accent, { cls: "blink", delay: 1600 });
 
     for (let index = 0; index < 30; index++) {
       const x = 32 + index * 22;
@@ -1284,46 +1925,52 @@ function buildFooter(theme) {
         rx: 3,
         stroke: t.surfaceBorder,
         cls: "fade",
-        delay: 150 + index * 12,
+        delay: 180 + index * 10,
       });
       out += rect(x, 60, 18, 18, t.accent, {
         rx: 3,
         cls: "barFill",
-        delay: 200 + index * 35,
+        delay: 430 + index * 30,
       });
     }
 
-    out += `<g class="fade" style="animation-delay:1400ms">`;
+    out += `<g class="fade" style="animation-delay:1900ms">`;
     out += checkIcon(720, 63, 14, t.accent);
     out += txt(ctx, 742, 76, "Everything up-to-date", { size: 12.5, weight: 700 });
     out += `</g>`;
+    out += rect(742 + 21 * 12.5 * 0.602 + 12, 63, 7, 14, t.accent, {
+      cls: "footerCursor",
+      opacity: 0,
+    });
 
     out += txt(ctx, 1248, 76, "main -> main", {
       size: 9.5,
       fill: t.secondary,
       anchor: "end",
       cls: "fade",
-      delay: 1500,
+      delay: 2000,
     });
 
     out += txt(ctx, 32, 104, "nothing to commit, working tree clean", {
       size: 9.5,
       fill: t.secondary,
       cls: "fade",
-      delay: 1650,
+      delay: 2100,
     });
     out += txt(ctx, 1248, 104, "source: profile/config.json", {
       size: 9,
       fill: t.secondary,
       anchor: "end",
       cls: "fade",
-      delay: 1700,
+      delay: 2200,
     });
 
     return out;
   }, "", `
 .barFill{animation:barFill 12s linear infinite both}
-@keyframes barFill{0%,2%{opacity:0}6%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes barFill{0%{opacity:0}3%,92%{opacity:1}96%,100%{opacity:0}}
+.footerCursor{animation:footerCursor 12s steps(1,end) infinite both}
+@keyframes footerCursor{0%,17%{opacity:0}19%,23%{opacity:1}25%,29%{opacity:0}31%,35%{opacity:1}37%,41%{opacity:0}43%,47%{opacity:1}49%,100%{opacity:0}}
 `);
 }
 
@@ -1337,12 +1984,16 @@ const linkEntries = Object.entries(config.links ?? {});
 for (const themeName of ["light", "dark"]) {
   const theme = THEMES[themeName];
   buildHeader(theme);
+  buildTicker(theme);
   buildAbout(theme);
   buildStack(theme);
+  buildSeparator(theme);
   buildStats(theme);
   buildLanguages(theme);
   buildStreak(theme);
+  buildSnake(theme);
   projects.forEach((project, index) => buildProject(theme, project, index));
+  buildNow(theme);
   linkEntries.forEach(([name, url]) => buildLink(theme, name, url));
   buildFooter(theme);
 }
@@ -1406,6 +2057,14 @@ blocks.push(
 
 blocks.push(
   pictureBlock(
+    "10-ticker",
+    `Ticker: ${(config.ticker ?? []).join(" / ")}`,
+    "100%"
+  )
+);
+
+blocks.push(
+  pictureBlock(
     "2-about",
     `About ${config.shortName}: git log with ${config.about.length} entries`,
     "100%"
@@ -1419,6 +2078,8 @@ blocks.push(
     "100%"
   )
 );
+
+blocks.push(pictureBlock("13-separator", "Animated section separator with travelling squares", "100%"));
 
 blocks.push(
   pictureBlock(
@@ -1444,20 +2105,27 @@ blocks.push(
   )
 );
 
-blocks.push(`<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/${config.username}/${config.username}/output/snake-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/${config.username}/${config.username}/output/snake-light.svg">
-  <img src="https://raw.githubusercontent.com/${config.username}/${config.username}/output/snake-light.svg" alt="Animated contribution snake eating ${esc(config.shortName)}'s GitHub contribution graph" width="100%">
-</picture>`);
+blocks.push(
+  pictureBlock(
+    "11-snake",
+    `Animated SNAKE.EXE snake eating squares across ${config.shortName}'s GitHub contribution graph${sampleSuffix}`,
+    "100%"
+  )
+);
+
+blocks.push(pictureBlock("13-separator", "Animated section separator with travelling squares", "100%"));
 
 for (let index = 0; index < projects.length; index += 2) {
   const pair = projects
     .slice(index, index + 2)
     .map((project, offset) => {
       const number = index + offset + 1;
+      const repo = findProjectRepo(project);
+      const stars = repo && Number.isFinite(repo.stargazerCount) ? repo.stargazerCount : null;
+      const starsPart = stars === null ? "" : `, ${stars} GitHub stars`;
       return `<a href="${project.link}">${pictureBlock(
         `7-projects-${number}`,
-        `Project: ${project.name} - ${project.description}`,
+        `Project: ${project.name} - ${project.description}${starsPart}${sampleSuffix}`,
         "49%",
         true
       )}</a>`;
@@ -1465,6 +2133,14 @@ for (let index = 0; index < projects.length; index += 2) {
     .join(" ");
   blocks.push(pair);
 }
+
+blocks.push(
+  pictureBlock(
+    "12-now",
+    `Now: ${(config.now ?? []).map((entry) => `${entry.label}: ${entry.value}`).join("; ")}`,
+    "100%"
+  )
+);
 
 const linksRow = linkEntries
   .map(([name, url]) => {

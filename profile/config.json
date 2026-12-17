@@ -10,9 +10,22 @@
     "creating bugs since 2023 and fixing them with AI"
   ],
   "stack": [
-    "TypeScript", "React", "Node.js", "Laravel", "Python",
-    "PostgreSQL", "Docker", "MongoDB", "n8n", "Make",
-    "Zapier", "OpenAI", "LangChain", "HuggingFace", "Figma"
+    "TypeScript", "React", "Figma", "Node.js", "Laravel", "Python",
+    "PostgreSQL", "Docker", "MongoDB", "n8n", "Make", "Zapier",
+    "OpenAI", "LangChain", "HuggingFace"
+  ],
+  "ticker": [
+    "FULL-STACK DEVELOPER",
+    "AI AUTOMATION",
+    "CINEMATIC INTERFACES",
+    "REACT + NODE.JS",
+    "CASABLANCA, MOROCCO",
+    "OPEN TO WORK"
+  ],
+  "now": [
+    { "label": "building", "value": "AI-powered email automation and cinematic web apps" },
+    { "label": "learning", "value": "LLM orchestration, cloud automation and system design" },
+    { "label": "open to", "value": "Full-Stack / AI Automation roles, Casablanca or remote" }
   ],
   "projects": [
     {

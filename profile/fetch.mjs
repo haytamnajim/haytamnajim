@@ -134,6 +134,12 @@ function makeSampleData() {
         url: "https://github.com/haytamnajim/Email_tracker",
         primaryLanguage: { name: "TypeScript", color: "#3178c6" },
         stargazerCount: 6,
+        languages: [
+          { name: "TypeScript", size: 184000, color: "#3178c6" },
+          { name: "JavaScript", size: 42000, color: "#f1e05a" },
+          { name: "HTML", size: 18000, color: "#e34c26" },
+          { name: "CSS", size: 11000, color: "#663399" },
+        ],
       },
       {
         name: "haytamnajim",
@@ -141,6 +147,23 @@ function makeSampleData() {
         url: "https://github.com/haytamnajim/haytamnajim",
         primaryLanguage: { name: "JavaScript", color: "#f1e05a" },
         stargazerCount: 4,
+        languages: [
+          { name: "JavaScript", size: 96000, color: "#f1e05a" },
+          { name: "CSS", size: 24000, color: "#663399" },
+          { name: "HTML", size: 8000, color: "#e34c26" },
+        ],
+      },
+      {
+        name: "AI_Radar_tools-",
+        description: "Tools for AI workflow automation and LLM integration",
+        url: "https://github.com/haytamnajim/AI_Radar_tools-",
+        primaryLanguage: { name: "JavaScript", color: "#f1e05a" },
+        stargazerCount: 3,
+        languages: [
+          { name: "JavaScript", size: 71000, color: "#f1e05a" },
+          { name: "Python", size: 38000, color: "#3572A5" },
+          { name: "CSS", size: 9000, color: "#663399" },
+        ],
       },
     ],
   };
@@ -242,6 +265,13 @@ function normaliseUser(user) {
       url: repo.url,
       primaryLanguage: repo.primaryLanguage ?? null,
       stargazerCount: repo.stargazerCount ?? 0,
+      languages: (repo.languages?.edges ?? [])
+        .filter((edge) => edge?.node?.name && edge.size > 0)
+        .map((edge) => ({
+          name: edge.node.name,
+          size: edge.size,
+          color: edge.node.color ?? null,
+        })),
     })),
   };
 }
