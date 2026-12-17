@@ -1379,9 +1379,12 @@ const HASH = createHash("sha256")
 /* README                                                             */
 /* ------------------------------------------------------------------ */
 
-function pictureBlock(name, alt, width) {
+function pictureBlock(name, alt, width, inline = false) {
   const light = `profile/cards/${name}-light.svg?v=${HASH}`;
   const dark = `profile/cards/${name}-dark.svg?v=${HASH}`;
+  if (inline) {
+    return `<picture><source media="(prefers-color-scheme: dark)" srcset="${dark}"><source media="(prefers-color-scheme: light)" srcset="${light}"><img src="${light}" alt="${esc(alt)}" width="${width}"></picture>`;
+  }
   return `<picture>
   <source media="(prefers-color-scheme: dark)" srcset="${dark}">
   <source media="(prefers-color-scheme: light)" srcset="${light}">
@@ -1449,7 +1452,8 @@ for (let index = 0; index < projects.length; index += 2) {
       return `<a href="${project.link}">${pictureBlock(
         `7-projects-${number}`,
         `Project: ${project.name} - ${project.description}`,
-        "49%"
+        "49%",
+        true
       )}</a>`;
     })
     .join(" ");
@@ -1462,7 +1466,8 @@ const linksRow = linkEntries
     return `<a href="${url}">${pictureBlock(
       `8-links-${name}`,
       `${label} - ${linkHandle(name, url)}`,
-      "23%"
+      "23%",
+      true
     )}</a>`;
   })
   .join(" ");
