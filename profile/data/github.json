@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-20T07:21:53.873Z",
+  "fetchedAt": "2026-12-21T08:04:02.706Z",
   "profile": {
     "name": "Haitam Najim ",
     "bio": "Full-Stack Developer & AI Workflow Automation Builder",
@@ -15,15 +15,11 @@
   "totalStars": 8,
   "totalRepos": 18,
   "contributionCalendar": {
-    "totalContributions": 45176,
+    "totalContributions": 45549,
     "weeks": [
       {
-        "firstDay": "2025-12-21",
+        "firstDay": "2025-12-22",
         "contributionDays": [
-          {
-            "date": "2025-12-21",
-            "contributionCount": 0
-          },
           {
             "date": "2025-12-22",
             "contributionCount": 0
@@ -1738,6 +1734,10 @@
         "contributionDays": [
           {
             "date": "2026-12-20",
+            "contributionCount": 373
+          },
+          {
+            "date": "2026-12-21",
             "contributionCount": 0
           }
         ]
@@ -1755,11 +1755,11 @@
     },
     {
       "name": "JavaScript",
-      "size": 5215261
+      "size": 5232156
     },
     {
       "name": "CSS",
-      "size": 890354
+      "size": 900699
     },
     {
       "name": "HTML",
@@ -1820,6 +1820,33 @@
   ],
   "repositories": [
     {
+      "name": "haytam-najim-portfolio",
+      "description": "",
+      "url": "https://github.com/haytamnajim/haytam-najim-portfolio",
+      "primaryLanguage": {
+        "name": "JavaScript",
+        "color": "#f1e05a"
+      },
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "size": 359067,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "size": 139902,
+          "color": "#663399"
+        },
+        {
+          "name": "HTML",
+          "size": 2202,
+          "color": "#e34c26"
+        }
+      ]
+    },
+    {
       "name": "haytamnajim",
       "description": "",
       "url": "https://github.com/haytamnajim/haytamnajim",
@@ -1833,33 +1860,6 @@
           "name": "JavaScript",
           "size": 120168,
           "color": "#f1e05a"
-        }
-      ]
-    },
-    {
-      "name": "haytam-najim-portfolio",
-      "description": "",
-      "url": "https://github.com/haytamnajim/haytam-najim-portfolio",
-      "primaryLanguage": {
-        "name": "JavaScript",
-        "color": "#f1e05a"
-      },
-      "stargazerCount": 0,
-      "languages": [
-        {
-          "name": "JavaScript",
-          "size": 342172,
-          "color": "#f1e05a"
-        },
-        {
-          "name": "CSS",
-          "size": 129557,
-          "color": "#663399"
-        },
-        {
-          "name": "HTML",
-          "size": 2202,
-          "color": "#e34c26"
         }
       ]
     },
