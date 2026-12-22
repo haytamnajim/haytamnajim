@@ -2,112 +2,112 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/1-header-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/1-header-light.svg?v=c159b4f302">
-  <img src="profile/cards/1-header-light.svg?v=c159b4f302" alt="Haitam - AI Automation Engineer / Big Data, Cloud &amp; Full-Stack, Casablanca, Morocco" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/1-header-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/1-header-light.svg?v=860c6627b4">
+  <img src="profile/cards/1-header-light.svg?v=860c6627b4" alt="Haitam - AI Automation Engineer / Big Data, Cloud &amp; Full-Stack, Casablanca, Morocco" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/10-ticker-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/10-ticker-light.svg?v=c159b4f302">
-  <img src="profile/cards/10-ticker-light.svg?v=c159b4f302" alt="Ticker: AI AUTOMATION ENGINEER / BIG DATA + CLOUD / CLOUD DATA PIPELINES / AGENTIC WORKFLOWS / REACT + NODE.JS / CASABLANCA, MOROCCO / OPEN TO WORK" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/10-ticker-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/10-ticker-light.svg?v=860c6627b4">
+  <img src="profile/cards/10-ticker-light.svg?v=860c6627b4" alt="Ticker: AI AUTOMATION ENGINEER / BIG DATA + CLOUD / CLOUD DATA PIPELINES / AGENTIC WORKFLOWS / REACT + NODE.JS / CASABLANCA, MOROCCO / OPEN TO WORK" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/2-about-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/2-about-light.svg?v=c159b4f302">
-  <img src="profile/cards/2-about-light.svg?v=c159b4f302" alt="About Haitam: git log with 4 entries" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/2-about-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/2-about-light.svg?v=860c6627b4">
+  <img src="profile/cards/2-about-light.svg?v=860c6627b4" alt="About Haitam: git log with 4 entries" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/16-services-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/16-services-light.svg?v=c159b4f302">
-  <img src="profile/cards/16-services-light.svg?v=c159b4f302" alt="What I build: AI AGENTS, RAG PIPELINES, WORKFLOW AUTOMATION, BIG DATA &amp; CLOUD" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/16-services-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/16-services-light.svg?v=860c6627b4">
+  <img src="profile/cards/16-services-light.svg?v=860c6627b4" alt="What I build: AI AGENTS, RAG PIPELINES, WORKFLOW AUTOMATION, BIG DATA &amp; CLOUD" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/3-stack-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/3-stack-light.svg?v=c159b4f302">
-  <img src="profile/cards/3-stack-light.svg?v=c159b4f302" alt="Tech stack: TypeScript, React, Figma, Node.js, Laravel, Python, PostgreSQL, Docker, MongoDB, n8n, Make, Zapier, OpenAI, LangChain, HuggingFace, FastAPI, Apache Spark, Apache Kafka, Apache Airflow, Snowflake, Google Cloud, Kubernetes, Terraform, Databricks" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/3-stack-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/3-stack-light.svg?v=860c6627b4">
+  <img src="profile/cards/3-stack-light.svg?v=860c6627b4" alt="Tech stack: TypeScript, React, Figma, Node.js, Laravel, Python, PostgreSQL, Docker, MongoDB, n8n, Make, Zapier, OpenAI, LangChain, HuggingFace, FastAPI, Apache Spark, Apache Kafka, Apache Airflow, Snowflake, Google Cloud, Kubernetes, Terraform, Databricks" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/14-automation-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/14-automation-light.svg?v=c159b4f302">
-  <img src="profile/cards/14-automation-light.svg?v=c159b4f302" alt="AI automation pipeline: TRIGGER -&gt; CONTEXT -&gt; REASON -&gt; ACT -&gt; SHIP with animated packets and status lights" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/14-automation-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/14-automation-light.svg?v=860c6627b4">
+  <img src="profile/cards/14-automation-light.svg?v=860c6627b4" alt="AI automation pipeline: TRIGGER -&gt; CONTEXT -&gt; REASON -&gt; ACT -&gt; SHIP with animated packets and status lights" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/15-agent-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/15-agent-light.svg?v=c159b4f302">
-  <img src="profile/cards/15-agent-light.svg?v=c159b4f302" alt="Agent run trace with ingest, plan, act and ship steps plus a live AI toolbelt" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/15-agent-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/15-agent-light.svg?v=860c6627b4">
+  <img src="profile/cards/15-agent-light.svg?v=860c6627b4" alt="Agent run trace with ingest, plan, act and ship steps plus a live AI toolbelt" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/17-blueprints-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/17-blueprints-light.svg?v=c159b4f302">
-  <img src="profile/cards/17-blueprints-light.svg?v=c159b4f302" alt="Workflow blueprints: INBOX TRIAGE, RAG SUPPORT BOT, LEAD QUALIFICATION, OPS REPORTING with animated step flows" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/17-blueprints-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/17-blueprints-light.svg?v=860c6627b4">
+  <img src="profile/cards/17-blueprints-light.svg?v=860c6627b4" alt="Workflow blueprints: INBOX TRIAGE, RAG SUPPORT BOT, LEAD QUALIFICATION, OPS REPORTING with animated step flows" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/18-datacloud-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/18-datacloud-light.svg?v=c159b4f302">
-  <img src="profile/cards/18-datacloud-light.svg?v=c159b4f302" alt="Big Data and Cloud pipeline: INGEST -&gt; STORE -&gt; PROCESS -&gt; SERVE with animated data packets and cloud stack chips" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/18-datacloud-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/18-datacloud-light.svg?v=860c6627b4">
+  <img src="profile/cards/18-datacloud-light.svg?v=860c6627b4" alt="Big Data and Cloud pipeline: INGEST -&gt; STORE -&gt; PROCESS -&gt; SERVE with animated data packets and cloud stack chips" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/13-separator-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/13-separator-light.svg?v=c159b4f302">
-  <img src="profile/cards/13-separator-light.svg?v=c159b4f302" alt="Animated section separator with travelling squares" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/13-separator-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/13-separator-light.svg?v=860c6627b4">
+  <img src="profile/cards/13-separator-light.svg?v=860c6627b4" alt="Animated section separator with travelling squares" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/4-stats-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/4-stats-light.svg?v=c159b4f302">
-  <img src="profile/cards/4-stats-light.svg?v=c159b4f302" alt="GitHub stats: commits, pull requests, issues, stars and repositories" width="49%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/4-stats-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/4-stats-light.svg?v=860c6627b4">
+  <img src="profile/cards/4-stats-light.svg?v=860c6627b4" alt="GitHub stats: commits, pull requests, issues, stars and repositories" width="49%">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/5-languages-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/5-languages-light.svg?v=c159b4f302">
-  <img src="profile/cards/5-languages-light.svg?v=c159b4f302" alt="Languages by repository bytes: TypeScript 78%, Python 14%, JavaScript 5%, CSS 1%, Other 2%" width="49%">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/6-streak-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/6-streak-light.svg?v=c159b4f302">
-  <img src="profile/cards/6-streak-light.svg?v=c159b4f302" alt="Contribution calendar for the last 12 months with current and longest streaks" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/5-languages-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/5-languages-light.svg?v=860c6627b4">
+  <img src="profile/cards/5-languages-light.svg?v=860c6627b4" alt="Languages by repository bytes: TypeScript 78%, Python 14%, JavaScript 5%, CSS 1%, Other 2%" width="49%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/11-snake-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/11-snake-light.svg?v=c159b4f302">
-  <img src="profile/cards/11-snake-light.svg?v=c159b4f302" alt="Animated SNAKE.EXE snake eating squares across Haitam's GitHub contribution graph" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/6-streak-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/6-streak-light.svg?v=860c6627b4">
+  <img src="profile/cards/6-streak-light.svg?v=860c6627b4" alt="Contribution calendar for the last 12 months with current and longest streaks" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/13-separator-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/13-separator-light.svg?v=c159b4f302">
-  <img src="profile/cards/13-separator-light.svg?v=c159b4f302" alt="Animated section separator with travelling squares" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/11-snake-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/11-snake-light.svg?v=860c6627b4">
+  <img src="profile/cards/11-snake-light.svg?v=860c6627b4" alt="Animated SNAKE.EXE snake eating squares across Haitam's GitHub contribution graph" width="100%">
 </picture>
 
-<a href="https://github.com/haytamnajim/Email_tracker"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-1-dark.svg?v=c159b4f302"><source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-1-light.svg?v=c159b4f302"><img src="profile/cards/7-projects-1-light.svg?v=c159b4f302" alt="Project: Email-Tacker - Track email opens and engagement with analytics, 0 GitHub stars" width="49%"></picture></a> <a href="https://github.com/haytamnajim/haytamnajim"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-2-dark.svg?v=c159b4f302"><source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-2-light.svg?v=c159b4f302"><img src="profile/cards/7-projects-2-light.svg?v=c159b4f302" alt="Project: GitHub Profile Builder - Animated contribution-square profile generator, 0 GitHub stars" width="49%"></picture></a>
-
-<a href="https://github.com/haytamnajim/Email_tracker"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-3-dark.svg?v=c159b4f302"><source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-3-light.svg?v=c159b4f302"><img src="profile/cards/7-projects-3-light.svg?v=c159b4f302" alt="Project: Email Tracker Pro - Advanced email tracking with open/snooze/batch features, 0 GitHub stars" width="49%"></picture></a> <a href="https://github.com/haytamnajim/AI_Radar_tools-"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-4-dark.svg?v=c159b4f302"><source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-4-light.svg?v=c159b4f302"><img src="profile/cards/7-projects-4-light.svg?v=c159b4f302" alt="Project: AI Automation Studio - Tools for AI workflow automation and LLM integration, 0 GitHub stars" width="49%"></picture></a>
-
-<a href="https://github.com/haytamnajim/matlou7ch-app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-5-dark.svg?v=c159b4f302"><source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-5-light.svg?v=c159b4f302"><img src="profile/cards/7-projects-5-light.svg?v=c159b4f302" alt="Project: Matlou7ch App - React give-away marketplace with listings, favorites, chat and admin, 5 GitHub stars" width="49%"></picture></a> <a href="https://github.com/haytamnajim/OumniRoute"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-6-dark.svg?v=c159b4f302"><source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-6-light.svg?v=c159b4f302"><img src="profile/cards/7-projects-6-light.svg?v=c159b4f302" alt="Project: OumniRoute - AI gateway unifying LLM providers behind one endpoint with routing and fallback, 2 GitHub stars" width="49%"></picture></a>
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/12-now-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/12-now-light.svg?v=c159b4f302">
-  <img src="profile/cards/12-now-light.svg?v=c159b4f302" alt="Now: building: agentic AI automation, data pipelines and cloud systems; learning: LLM orchestration, RAG, streaming data and cloud architecture; open to: AI Automation / Big Data &amp; Cloud / Full-Stack roles, Casablanca or remote" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/13-separator-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/13-separator-light.svg?v=860c6627b4">
+  <img src="profile/cards/13-separator-light.svg?v=860c6627b4" alt="Animated section separator with travelling squares" width="100%">
 </picture>
 
-<a href="https://instagram.com/haytamnajim"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-instagram-dark.svg?v=c159b4f302"><source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-instagram-light.svg?v=c159b4f302"><img src="profile/cards/8-links-instagram-light.svg?v=c159b4f302" alt="Instagram - @haytamnajim" width="23%"></picture></a> <a href="https://github.com/haytamnajim"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-github-dark.svg?v=c159b4f302"><source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-github-light.svg?v=c159b4f302"><img src="profile/cards/8-links-github-light.svg?v=c159b4f302" alt="GitHub - @haytamnajim" width="23%"></picture></a> <a href="https://linkedin.com/in/haitam-najim-653b8630a"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-linkedin-dark.svg?v=c159b4f302"><source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-linkedin-light.svg?v=c159b4f302"><img src="profile/cards/8-links-linkedin-light.svg?v=c159b4f302" alt="LinkedIn - in/haitam-najim-653b8630a" width="23%"></picture></a> <a href="mailto:haytamnajim07@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-email-dark.svg?v=c159b4f302"><source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-email-light.svg?v=c159b4f302"><img src="profile/cards/8-links-email-light.svg?v=c159b4f302" alt="Email - haytamnajim07@gmail.com" width="23%"></picture></a>
+<a href="https://github.com/haytamnajim/Email_tracker"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-1-dark.svg?v=860c6627b4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-1-light.svg?v=860c6627b4"><img src="profile/cards/7-projects-1-light.svg?v=860c6627b4" alt="Project: Email-Tacker - Track email opens and engagement with analytics, 0 GitHub stars" width="49%"></picture></a> <a href="https://github.com/haytamnajim/haytamnajim"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-2-dark.svg?v=860c6627b4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-2-light.svg?v=860c6627b4"><img src="profile/cards/7-projects-2-light.svg?v=860c6627b4" alt="Project: GitHub Profile Builder - Animated contribution-square profile generator, 0 GitHub stars" width="49%"></picture></a>
+
+<a href="https://github.com/haytamnajim/Email_tracker"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-3-dark.svg?v=860c6627b4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-3-light.svg?v=860c6627b4"><img src="profile/cards/7-projects-3-light.svg?v=860c6627b4" alt="Project: Email Tracker Pro - Advanced email tracking with open/snooze/batch features, 0 GitHub stars" width="49%"></picture></a> <a href="https://github.com/haytamnajim/AI_Radar_tools-"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-4-dark.svg?v=860c6627b4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-4-light.svg?v=860c6627b4"><img src="profile/cards/7-projects-4-light.svg?v=860c6627b4" alt="Project: AI Automation Studio - Tools for AI workflow automation and LLM integration, 0 GitHub stars" width="49%"></picture></a>
+
+<a href="https://github.com/haytamnajim/matlou7ch-app"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-5-dark.svg?v=860c6627b4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-5-light.svg?v=860c6627b4"><img src="profile/cards/7-projects-5-light.svg?v=860c6627b4" alt="Project: Matlou7ch App - React give-away marketplace with listings, favorites, chat and admin, 5 GitHub stars" width="49%"></picture></a> <a href="https://github.com/haytamnajim/OumniRoute"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/7-projects-6-dark.svg?v=860c6627b4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/7-projects-6-light.svg?v=860c6627b4"><img src="profile/cards/7-projects-6-light.svg?v=860c6627b4" alt="Project: OumniRoute - AI gateway unifying LLM providers behind one endpoint with routing and fallback, 2 GitHub stars" width="49%"></picture></a>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/9-footer-dark.svg?v=c159b4f302">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/9-footer-light.svg?v=c159b4f302">
-  <img src="profile/cards/9-footer-light.svg?v=c159b4f302" alt="git push origin main - Everything up-to-date" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/12-now-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/12-now-light.svg?v=860c6627b4">
+  <img src="profile/cards/12-now-light.svg?v=860c6627b4" alt="Now: building: agentic AI automation, data pipelines and cloud systems; learning: LLM orchestration, RAG, streaming data and cloud architecture; open to: AI Automation / Big Data &amp; Cloud / Full-Stack roles, Casablanca or remote" width="100%">
+</picture>
+
+<a href="https://instagram.com/haytamnajim"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-instagram-dark.svg?v=860c6627b4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-instagram-light.svg?v=860c6627b4"><img src="profile/cards/8-links-instagram-light.svg?v=860c6627b4" alt="Instagram - @haytamnajim" width="23%"></picture></a> <a href="https://github.com/haytamnajim"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-github-dark.svg?v=860c6627b4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-github-light.svg?v=860c6627b4"><img src="profile/cards/8-links-github-light.svg?v=860c6627b4" alt="GitHub - @haytamnajim" width="23%"></picture></a> <a href="https://linkedin.com/in/haitam-najim-653b8630a"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-linkedin-dark.svg?v=860c6627b4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-linkedin-light.svg?v=860c6627b4"><img src="profile/cards/8-links-linkedin-light.svg?v=860c6627b4" alt="LinkedIn - in/haitam-najim-653b8630a" width="23%"></picture></a> <a href="mailto:haytamnajim07@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/8-links-email-dark.svg?v=860c6627b4"><source media="(prefers-color-scheme: light)" srcset="profile/cards/8-links-email-light.svg?v=860c6627b4"><img src="profile/cards/8-links-email-light.svg?v=860c6627b4" alt="Email - haytamnajim07@gmail.com" width="23%"></picture></a>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/9-footer-dark.svg?v=860c6627b4">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/9-footer-light.svg?v=860c6627b4">
+  <img src="profile/cards/9-footer-light.svg?v=860c6627b4" alt="git push origin main - Everything up-to-date" width="100%">
 </picture>
 
 </div>

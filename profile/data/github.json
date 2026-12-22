@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-21T08:04:02.706Z",
+  "fetchedAt": "2026-12-22T08:11:06.887Z",
   "profile": {
     "name": "Haitam Najim ",
     "bio": "Full-Stack Developer & AI Workflow Automation Builder",
@@ -9,21 +9,17 @@
     "followers": 3,
     "following": 1
   },
-  "totalCommits": 370,
+  "totalCommits": 372,
   "totalPullRequests": 40,
   "totalIssues": 2,
   "totalStars": 8,
   "totalRepos": 18,
   "contributionCalendar": {
-    "totalContributions": 45549,
+    "totalContributions": 46318,
     "weeks": [
       {
-        "firstDay": "2025-12-22",
+        "firstDay": "2025-12-23",
         "contributionDays": [
-          {
-            "date": "2025-12-22",
-            "contributionCount": 0
-          },
           {
             "date": "2025-12-23",
             "contributionCount": 0
@@ -1738,7 +1734,11 @@
           },
           {
             "date": "2026-12-21",
-            "contributionCount": 0
+            "contributionCount": 520
+          },
+          {
+            "date": "2026-12-22",
+            "contributionCount": 249
           }
         ]
       }
@@ -1747,7 +1747,7 @@
   "languageTotals": [
     {
       "name": "TypeScript",
-      "size": 83683451
+      "size": 83686422
     },
     {
       "name": "Python",
@@ -1759,7 +1759,7 @@
     },
     {
       "name": "CSS",
-      "size": 900699
+      "size": 900943
     },
     {
       "name": "HTML",
@@ -1820,130 +1820,34 @@
   ],
   "repositories": [
     {
-      "name": "haytam-najim-portfolio",
+      "name": "FlowMarket",
       "description": "",
-      "url": "https://github.com/haytamnajim/haytam-najim-portfolio",
+      "url": "https://github.com/haytamnajim/FlowMarket",
       "primaryLanguage": {
-        "name": "JavaScript",
-        "color": "#f1e05a"
+        "name": "TypeScript",
+        "color": "#3178c6"
       },
       "stargazerCount": 0,
       "languages": [
-        {
-          "name": "JavaScript",
-          "size": 359067,
-          "color": "#f1e05a"
-        },
-        {
-          "name": "CSS",
-          "size": 139902,
-          "color": "#663399"
-        },
-        {
-          "name": "HTML",
-          "size": 2202,
-          "color": "#e34c26"
-        }
-      ]
-    },
-    {
-      "name": "haytamnajim",
-      "description": "",
-      "url": "https://github.com/haytamnajim/haytamnajim",
-      "primaryLanguage": {
-        "name": "JavaScript",
-        "color": "#f1e05a"
-      },
-      "stargazerCount": 0,
-      "languages": [
-        {
-          "name": "JavaScript",
-          "size": 120168,
-          "color": "#f1e05a"
-        }
-      ]
-    },
-    {
-      "name": "Email_tracker",
-      "description": "",
-      "url": "https://github.com/haytamnajim/Email_tracker",
-      "primaryLanguage": {
-        "name": "HTML",
-        "color": "#e34c26"
-      },
-      "stargazerCount": 0,
-      "languages": [
-        {
-          "name": "HTML",
-          "size": 563666,
-          "color": "#e34c26"
-        },
         {
           "name": "TypeScript",
-          "size": 504370,
+          "size": 539763,
           "color": "#3178c6"
         },
         {
           "name": "JavaScript",
-          "size": 29166,
+          "size": 20929,
           "color": "#f1e05a"
         },
         {
-          "name": "CSS",
-          "size": 13499,
-          "color": "#663399"
-        },
-        {
-          "name": "Standard ML",
-          "size": 536,
-          "color": "#dc566d"
-        }
-      ]
-    },
-    {
-      "name": "pipecat-voice-bot",
-      "description": "",
-      "url": "https://github.com/haytamnajim/pipecat-voice-bot",
-      "primaryLanguage": {
-        "name": "Python",
-        "color": "#3572A5"
-      },
-      "stargazerCount": 0,
-      "languages": [
-        {
-          "name": "Python",
-          "size": 14770723,
-          "color": "#3572A5"
-        },
-        {
-          "name": "TypeScript",
-          "size": 324208,
-          "color": "#3178c6"
-        },
-        {
-          "name": "Jinja",
-          "size": 128941,
-          "color": "#a52a22"
-        },
-        {
-          "name": "JavaScript",
-          "size": 21275,
-          "color": "#f1e05a"
+          "name": "PLpgSQL",
+          "size": 12250,
+          "color": "#336790"
         },
         {
           "name": "CSS",
-          "size": 18867,
+          "size": 4656,
           "color": "#663399"
-        },
-        {
-          "name": "HTML",
-          "size": 3485,
-          "color": "#e34c26"
-        },
-        {
-          "name": "Shell",
-          "size": 3441,
-          "color": "#89e051"
         }
       ]
     },
@@ -2082,34 +1986,130 @@
       ]
     },
     {
-      "name": "FlowMarket",
+      "name": "haytamnajim",
       "description": "",
-      "url": "https://github.com/haytamnajim/FlowMarket",
+      "url": "https://github.com/haytamnajim/haytamnajim",
       "primaryLanguage": {
-        "name": "TypeScript",
-        "color": "#3178c6"
+        "name": "JavaScript",
+        "color": "#f1e05a"
       },
       "stargazerCount": 0,
       "languages": [
         {
+          "name": "JavaScript",
+          "size": 120168,
+          "color": "#f1e05a"
+        }
+      ]
+    },
+    {
+      "name": "haytam-najim-portfolio",
+      "description": "",
+      "url": "https://github.com/haytamnajim/haytam-najim-portfolio",
+      "primaryLanguage": {
+        "name": "JavaScript",
+        "color": "#f1e05a"
+      },
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "size": 359067,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "size": 139902,
+          "color": "#663399"
+        },
+        {
+          "name": "HTML",
+          "size": 2202,
+          "color": "#e34c26"
+        }
+      ]
+    },
+    {
+      "name": "Email_tracker",
+      "description": "",
+      "url": "https://github.com/haytamnajim/Email_tracker",
+      "primaryLanguage": {
+        "name": "HTML",
+        "color": "#e34c26"
+      },
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "HTML",
+          "size": 563666,
+          "color": "#e34c26"
+        },
+        {
           "name": "TypeScript",
-          "size": 536792,
+          "size": 504370,
           "color": "#3178c6"
         },
         {
           "name": "JavaScript",
-          "size": 20929,
+          "size": 29166,
           "color": "#f1e05a"
         },
         {
-          "name": "PLpgSQL",
-          "size": 12250,
-          "color": "#336790"
+          "name": "CSS",
+          "size": 13499,
+          "color": "#663399"
+        },
+        {
+          "name": "Standard ML",
+          "size": 536,
+          "color": "#dc566d"
+        }
+      ]
+    },
+    {
+      "name": "pipecat-voice-bot",
+      "description": "",
+      "url": "https://github.com/haytamnajim/pipecat-voice-bot",
+      "primaryLanguage": {
+        "name": "Python",
+        "color": "#3572A5"
+      },
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "Python",
+          "size": 14770723,
+          "color": "#3572A5"
+        },
+        {
+          "name": "TypeScript",
+          "size": 324208,
+          "color": "#3178c6"
+        },
+        {
+          "name": "Jinja",
+          "size": 128941,
+          "color": "#a52a22"
+        },
+        {
+          "name": "JavaScript",
+          "size": 21275,
+          "color": "#f1e05a"
         },
         {
           "name": "CSS",
-          "size": 4412,
+          "size": 18867,
           "color": "#663399"
+        },
+        {
+          "name": "HTML",
+          "size": 3485,
+          "color": "#e34c26"
+        },
+        {
+          "name": "Shell",
+          "size": 3441,
+          "color": "#89e051"
         }
       ]
     },
