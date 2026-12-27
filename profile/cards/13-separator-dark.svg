@@ -35,6 +35,8 @@ text{font-family:'JetBrains Mono',ui-monospace,monospace}
 @keyframes statusDot{0%,100%{opacity:1}50%{opacity:.3}}
 .statusPing{transform-box:fill-box;transform-origin:center;animation:statusPing 2.2s ease-out infinite both}
 @keyframes statusPing{0%{transform:scale(.7);opacity:.85}70%,100%{transform:scale(2.4);opacity:0}}
+.sqPing{transform-box:fill-box;transform-origin:center;animation:sqPing 2.2s ease-out infinite both}
+@keyframes sqPing{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(2.3);opacity:0}}
 .statusBar{animation:statusBar 12s ease-in-out infinite both}
 @keyframes statusBar{0%,88%{transform:scaleX(1)}92%,96%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 .tileHalo{animation:tileHalo 12s ease-in-out infinite both}
@@ -60,7 +62,7 @@ text{font-family:'JetBrains Mono',ui-monospace,monospace}
 .sepComet{animation:sepComet 12s linear infinite both}
 @keyframes sepComet{from{transform:translateX(-12px);opacity:0}4%{opacity:1}92%{opacity:1}to{transform:translateX(1292px);opacity:0}}
 
-@media (prefers-reduced-motion: reduce){*{animation:none !important}[class*="typeCover"],.snakeDash,.calScan,.graphScan,.sepComet,.footerCursor,.scanline,.spark,.todayPulse,.tileHalo,.svcPulse,.flowPulse,.flowPacket,.dcPulse,.dcPacket,.bpPulse,.stepPulse,.statusPing,.towerShine{display:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}[class*="typeCover"],.snakeDash,.calScan,.graphScan,.sepComet,.footerCursor,.scanline,.spark,.todayPulse,.tileHalo,.svcPulse,.flowPulse,.flowPacket,.dcPulse,.dcPacket,.bpPulse,.stepPulse,.statusPing,.sqPing,.towerShine{display:none}}
 </style>
 <line x1="24" y1="14" x2="1256" y2="14" stroke="#263554" stroke-width="1"/><line class="sepDash" x1="24" y1="14" x2="1256" y2="14" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="2 16" opacity=".75"/><rect class="sepComet" x="0" y="10" width="8" height="8" rx="2" fill="#3B82F6" style="animation-delay:-0s"/><rect class="sepComet" x="0" y="10" width="8" height="8" rx="2" fill="#60A5FA" style="animation-delay:-3s"/><rect class="sepComet" x="0" y="10" width="8" height="8" rx="2" fill="#3B82F6" style="animation-delay:-6s"/><rect class="sepComet" x="0" y="10" width="8" height="8" rx="2" fill="#60A5FA" style="animation-delay:-9s"/>
 </svg>

@@ -570,6 +570,8 @@ text{font-family:'JetBrains Mono',ui-monospace,monospace}
 @keyframes statusDot{0%,100%{opacity:1}50%{opacity:.3}}
 .statusPing{transform-box:fill-box;transform-origin:center;animation:statusPing 2.2s ease-out infinite both}
 @keyframes statusPing{0%{transform:scale(.7);opacity:.85}70%,100%{transform:scale(2.4);opacity:0}}
+.sqPing{transform-box:fill-box;transform-origin:center;animation:sqPing 2.2s ease-out infinite both}
+@keyframes sqPing{0%{transform:scale(1);opacity:.8}70%,100%{transform:scale(2.3);opacity:0}}
 .statusBar{animation:statusBar 12s ease-in-out infinite both}
 @keyframes statusBar{0%,88%{transform:scaleX(1)}92%,96%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 .tileHalo{animation:tileHalo 12s ease-in-out infinite both}
@@ -596,7 +598,7 @@ function svgDoc(entry, font) {
 <style>${font}
 ${BASE_CSS}
 ${entry.css}
-@media (prefers-reduced-motion: reduce){*{animation:none !important}[class*="typeCover"],.snakeDash,.calScan,.graphScan,.sepComet,.footerCursor,.scanline,.spark,.todayPulse,.tileHalo,.svcPulse,.flowPulse,.flowPacket,.dcPulse,.dcPacket,.bpPulse,.stepPulse,.statusPing,.towerShine{display:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}[class*="typeCover"],.snakeDash,.calScan,.graphScan,.sepComet,.footerCursor,.scanline,.spark,.todayPulse,.tileHalo,.svcPulse,.flowPulse,.flowPacket,.dcPulse,.dcPacket,.bpPulse,.stepPulse,.statusPing,.sqPing,.towerShine{display:none}}
 </style>
 ${entry.body}
 </svg>
@@ -672,7 +674,7 @@ function buildHeader(theme) {
     1280,
     420,
     theme,
-    `${config.shortName} - ${config.role} - ${config.location}`,
+    `${config.shortName} - ${config.role} - ${config.location} - Open to work`,
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
@@ -759,16 +761,16 @@ function buildHeader(theme) {
         delay: 1600,
       });
 
-      // Pulsing availability pill (amber is reserved for live/status accents).
+      // Status badge aligned right with the role line (amber = availability state).
       out += `<g class="fade" style="animation-delay:1750ms">`;
-      out += rect(1024, 222, 216, 32, t.surface, { rx: 16, stroke: `${t.state}99` });
-      out += `<circle class="statusPing" cx="1042" cy="238" r="4" fill="none" stroke="${t.state}" stroke-width="1.4"/>`;
-      out += `<circle class="statusDot" cx="1042" cy="238" r="4" fill="${t.state}"/>`;
-      out += txt(ctx, 1056, 242.5, "OPEN TO WORK", {
-        size: 10,
+      out += `<rect x="1028" y="226" width="212" height="44" rx="4" fill="${t.state}" fill-opacity=".12" stroke="${t.state}" stroke-width="1.5"/>`;
+      out += `<rect class="sqPing" x="1065" y="242" width="12" height="12" rx="1" fill="none" stroke="${t.state}" stroke-width="1.4"/>`;
+      out += `<rect class="statusDot" x="1065" y="242" width="12" height="12" rx="1" fill="${t.state}"/>`;
+      out += txt(ctx, 1089, 253, "OPEN TO WORK", {
+        size: 13.5,
         weight: 700,
         fill: t.state,
-        ls: 1.1,
+        ls: 1.5,
       });
       out += `</g>`;
 
@@ -2800,7 +2802,7 @@ const blocks = [];
 blocks.push(
   pictureBlock(
     "1-header",
-    `${config.shortName} - ${config.role}, ${config.location}`,
+    `${config.shortName} - ${config.role}, ${config.location} - Open to work`,
     "100%"
   )
 );
