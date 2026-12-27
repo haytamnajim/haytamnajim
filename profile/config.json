@@ -72,7 +72,7 @@
   "datacloud": {
     "pipeline": [
       { "label": "INGEST", "note": "Kafka / events / CDC / batch" },
-      { "label": "STORE", "note": "lakehouse / warehouse / object storage" },
+      { "label": "STORE", "note": "lakehouse / warehouse / object store" },
       { "label": "PROCESS", "note": "Spark / SQL / orchestration" },
       { "label": "SERVE", "note": "BI dashboards / APIs / ML" }
     ],
@@ -167,14 +167,16 @@
       "border": "#DCE4F2",
       "text": "#0F172A",
       "secondary": "#5B6B85",
+      "state": "#B45309",
       "squares": ["#E8EDF7", "#C7D8F4", "#7FA6E8", "#2563EB", "#1E3A8A"]
     },
     "dark": {
-      "card": "#0B1220",
-      "border": "#1E2A44",
+      "card": "#111B2E",
+      "border": "#263554",
       "text": "#F3F6FC",
-      "secondary": "#94A3B8",
-      "squares": ["#111A2E", "#172554", "#1E40AF", "#3B82F6", "#60A5FA"]
+      "secondary": "#A6B4CC",
+      "state": "#F59E0B",
+      "squares": ["#1A2740", "#1E3A8A", "#2563EB", "#3B82F6", "#60A5FA"]
     }
   }
 }

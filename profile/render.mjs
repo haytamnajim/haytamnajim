@@ -21,6 +21,14 @@ const SAMPLE = data.sample === true;
 const NOW = new Date();
 const YEAR = NOW.getFullYear();
 
+// Shared 12s choreography: every pipeline-style card uses the same 2.4s step slots.
+const LOOP = 12;
+const SLOT = 2.4;
+function loopDelay(localStart, globalStart) {
+  const d = (((localStart - globalStart) % LOOP) + LOOP) % LOOP;
+  return `-${(d === 0 ? LOOP : d).toFixed(2)}s`;
+}
+
 /* ------------------------------------------------------------------ */
 /* Themes                                                             */
 /* ------------------------------------------------------------------ */
@@ -34,15 +42,17 @@ const THEMES = {
     accent: config.colors.light.squares[3],
     bright: config.colors.light.squares[4],
     soft: config.colors.light.squares[2],
+    state: config.colors.light.state ?? "#B45309",
   },
   dark: {
     name: "dark",
     ...config.colors.dark,
-    surface: "#111A2E",
-    surfaceBorder: "#22304D",
+    surface: "#16233A",
+    surfaceBorder: "#2A3B5C",
     accent: config.colors.dark.squares[3],
     bright: config.colors.dark.squares[4],
     soft: config.colors.dark.squares[2],
+    state: config.colors.dark.state ?? "#F59E0B",
   },
 };
 
@@ -107,8 +117,6 @@ function typedReveal(ctx, opts) {
     size = 13,
     weight = 400,
     fill = ctx.theme.text,
-    start = 16,
-    end = 32,
     keepCursor = true,
     cursorColor = ctx.theme.accent,
     cover = ctx.theme.card,
@@ -126,24 +134,22 @@ function typedReveal(ctx, opts) {
   const steps = Math.max(8, Math.min(90, value.length));
   const coverCls = `typeCover_${id}`;
 
-  // Text is fully present in the DOM; a card-coloured cover scales away to reveal it
-  // left to right in steps. Under prefers-reduced-motion the cover is hidden instead.
+  // Text is fully visible at t=0; the cover re-types it in the final 2.4s slot.
+  // Under prefers-reduced-motion the cover is hidden instead.
   ctx.css +=
     `.${coverCls}{transform-box:fill-box;transform-origin:right center;animation:${coverCls} 12s steps(${steps},end) infinite both}` +
-    `@keyframes ${coverCls}{0%,${start}%{transform:scaleX(1)}${end}%,92%{transform:scaleX(0)}94%,100%{transform:scaleX(1)}}`;
+    `@keyframes ${coverCls}{0%,68%{transform:scaleX(0)}69%,70%{transform:scaleX(1)}88%,100%{transform:scaleX(0)}}`;
 
   let out = txt(ctx, x, y, value, { size, weight, fill, ls });
   out += `<rect class="${coverCls}" x="${x - 1}" y="${top}" width="${width + 2}" height="${height}" fill="${cover}"/>`;
 
   if (cursor) {
-    const hidePct = keepCursor ? 92 : Math.min(88, end + 3);
     ctx.css +=
       `.typeCursor_${id}{animation:typeCursor_${id} 12s steps(${steps},end) infinite both}` +
-      `@keyframes typeCursor_${id}{0%,${start}%{transform:translateX(0);opacity:0}` +
-      `${Math.min(90, start + 1)}%{transform:translateX(0);opacity:1}` +
-      `${end}%{transform:translateX(${width}px);opacity:1}` +
-      `${hidePct}%{transform:translateX(${width}px);opacity:${keepCursor ? 1 : 0}}` +
-      `${keepCursor ? `${hidePct + 1}%,100%{transform:translateX(0);opacity:0}` : `${Math.min(90, hidePct + 1)}%,100%{transform:translateX(0);opacity:0}`}}`;
+      `@keyframes typeCursor_${id}{0%,68%{transform:translateX(0);opacity:0}` +
+      `69%,70%{transform:translateX(0);opacity:1}` +
+      `88%{transform:translateX(${width}px);opacity:${keepCursor ? 1 : 0}}` +
+      `89%,100%{transform:translateX(0);opacity:0}}`;
     out += `<g class="typeCursor_${id}" opacity="0"><rect class="blink" x="${x}" y="${cursorY}" width="${cursorW}" height="${cursorH}" fill="${cursorColor}"/></g>`;
   }
   return out;
@@ -153,6 +159,191 @@ function iconPath(icon, x, y, size, fill) {
   const scale = size / 24;
   return `<path d="${icon.path}" fill="${fill}" transform="translate(${x} ${y}) scale(${scale})"/>`;
 }
+
+function pixelGlyph(rows, x, y, size, fill) {
+  const cell = size / rows.length;
+  let out = "";
+  rows.forEach((row, r) => {
+    for (let c = 0; c < row.length; c++) {
+      if (row[c] !== "#") continue;
+      out += `<rect x="${(x + c * cell).toFixed(2)}" y="${(y + r * cell).toFixed(2)}" width="${cell.toFixed(2)}" height="${cell.toFixed(2)}" fill="${fill}"/>`;
+    }
+  });
+  return out;
+}
+
+const PIXEL_ICONS = {
+  agents: [
+    "...##...",
+    "........",
+    ".######.",
+    "#.#..#.#",
+    "#.#..#.#",
+    "#.####.#",
+    "#......#",
+    ".######.",
+  ],
+  rag: [
+    ".####...",
+    "#....#..",
+    "#....#..",
+    "#....#..",
+    ".####...",
+    "...##...",
+    "....##..",
+    ".....##.",
+  ],
+  flow: [
+    "###.....",
+    "###.....",
+    "...#.#..",
+    "....###.",
+    "....###.",
+    "..#.#...",
+    "###.....",
+    "###.....",
+  ],
+  cloud: [
+    "...###..",
+    "..#####.",
+    ".######.",
+    "##....##",
+    "#......#",
+    "#......#",
+    ".######.",
+    "........",
+  ],
+  trigger: [
+    "....##..",
+    "...##...",
+    "..##....",
+    ".#####..",
+    "...##...",
+    "..##....",
+    ".##.....",
+    ".#......",
+  ],
+  context: [
+    ".######.",
+    ".#....#.",
+    ".#....#.",
+    ".######.",
+    ".#....#.",
+    ".#....#.",
+    ".######.",
+    "........",
+  ],
+  reason: [
+    "...##...",
+    "..####..",
+    ".######.",
+    "########",
+    ".######.",
+    "..####..",
+    "...##...",
+    "........",
+  ],
+  act: [
+    ".#.##.#.",
+    "..####..",
+    ".######.",
+    "###..###",
+    "###..###",
+    ".######.",
+    "..####..",
+    ".#.##.#.",
+  ],
+  ship: [
+    "......#.",
+    ".....##.",
+    "....###.",
+    "...####.",
+    "..###...",
+    ".##.....",
+    "#.......",
+    "........",
+  ],
+  inbox: [
+    "........",
+    "########",
+    "##....##",
+    "#.#..#.#",
+    "#..##..#",
+    "#......#",
+    "########",
+    "........",
+  ],
+  lead: [
+    "########",
+    ".######.",
+    "..####..",
+    "...##...",
+    "...##...",
+    "....#...",
+    "....#...",
+    "........",
+  ],
+  report: [
+    "#.......",
+    "#..#....",
+    "#..#..#.",
+    "#..#..#.",
+    "#.##..#.",
+    "#.##.##.",
+    "########",
+    "........",
+  ],
+  ragdoc: [
+    ".#####..",
+    ".#...#..",
+    ".#.#.#..",
+    ".#...#..",
+    ".#.###..",
+    ".#...#..",
+    ".#####..",
+    "........",
+  ],
+  ingest: [
+    "...##...",
+    "...##...",
+    "...##...",
+    ".######.",
+    "..####..",
+    "...##...",
+    "........",
+    "########",
+  ],
+  store: [
+    ".######.",
+    "##....##",
+    ".######.",
+    "........",
+    ".######.",
+    "##....##",
+    ".######.",
+    "........",
+  ],
+  process: [
+    "..#..#..",
+    ".######.",
+    "##.##.##",
+    "#..##..#",
+    "#..##..#",
+    "##.##.##",
+    ".######.",
+    "..#..#..",
+  ],
+  serve: [
+    "########",
+    "#......#",
+    "#.#..#.#",
+    "#....#.#",
+    "#.####.#",
+    "#......#",
+    "########",
+    "..####..",
+  ],
+};
 
 function contrast(hex) {
   const clean = hex.replace("#", "");
@@ -334,7 +525,7 @@ function card(file, width, height, theme, label, build, defs = "", css = "", opt
   if (opts.ambient !== false) {
     const t = theme;
     const sweepCls = `ambientSweep_${width}`;
-    allDefs += `<linearGradient id="ambientGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.accent}" stop-opacity="0"/><stop offset=".5" stop-color="${t.accent}" stop-opacity=".13"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient><clipPath id="ambientClip"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="10"/></clipPath>`;
+    allDefs += `<linearGradient id="ambientGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.accent}" stop-opacity="0"/><stop offset=".5" stop-color="${t.accent}" stop-opacity=".13"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient><clipPath id="ambientClip"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="4"/></clipPath>`;
     allCss +=
       `.${sweepCls}{animation:${sweepCls} 12s ease-in-out infinite both}` +
       `@keyframes ${sweepCls}{0%,44%{transform:translateX(-240px);opacity:0}48%{opacity:1}72%{transform:translateX(${width + 20}px);opacity:1}76%,100%{transform:translateX(${width + 20}px);opacity:0}}`;
@@ -348,17 +539,17 @@ function card(file, width, height, theme, label, build, defs = "", css = "", opt
 const BASE_CSS = `
 text{font-family:'JetBrains Mono',ui-monospace,monospace}
 .fade{animation:fade 12s ease-in-out infinite both}
-@keyframes fade{0%,3%{opacity:0;transform:translateY(6px)}6%,90%{opacity:1;transform:translateY(0)}94%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes fade{0%,42%{opacity:1;transform:none}50%{opacity:.8;transform:none}58%,100%{opacity:1;transform:none}}
 .pop{transform-box:fill-box;transform-origin:center;animation:pop 12s ease-in-out infinite both}
-@keyframes pop{0%{opacity:0;transform:scale(.2)}3%{opacity:1;transform:scale(1)}90%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.8)}}
+@keyframes pop{0%,44%{opacity:1;transform:scale(1)}48%{opacity:.85;transform:scale(.9)}52%{opacity:1;transform:scale(1.06)}56%,100%{opacity:1;transform:scale(1)}}
 .wave{animation:wave 12s ease-in-out infinite both}
-@keyframes wave{0%{opacity:0}5%,90%{opacity:1}95%,100%{opacity:0}}
+@keyframes wave{0%,100%{opacity:1}50%{opacity:.78}}
 .blink{animation:blink 1.1s steps(1,end) infinite}
 @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
 .growX{transform-box:fill-box;transform-origin:left;animation:growX 12s ease-in-out infinite both}
-@keyframes growX{0%{transform:scaleX(0)}5%,90%{transform:scaleX(1)}95%,100%{transform:scaleX(0)}}
+@keyframes growX{0%,88%{transform:scaleX(1)}92%,96%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 .growY{transform-box:fill-box;transform-origin:top;animation:growY 12s ease-in-out infinite both}
-@keyframes growY{0%{transform:scaleY(0)}5%,90%{transform:scaleY(1)}95%,100%{transform:scaleY(0)}}
+@keyframes growY{0%,88%{transform:scaleY(1)}92%,96%{transform:scaleY(0)}100%{transform:scaleY(1)}}
 .headPulse{animation:headPulse 12s ease-in-out infinite both}
 @keyframes headPulse{0%,44%{opacity:1}50%{opacity:.45}56%,100%{opacity:1}}
 .pulseSoft{animation:pulseSoft 12s ease-in-out infinite both}
@@ -370,9 +561,9 @@ text{font-family:'JetBrains Mono',ui-monospace,monospace}
 .iconPulse{transform-box:fill-box;transform-origin:center;animation:iconPulse 12s ease-in-out infinite both}
 @keyframes iconPulse{0%,42%{transform:scale(1)}48%{transform:scale(1.08)}54%{transform:scale(1)}60%{transform:scale(1.04)}66%,100%{transform:scale(1)}}
 .cardEnter{animation:cardEnter 12s ease-in-out infinite both}
-@keyframes cardEnter{0%{opacity:0;transform:translateY(8px)}4%,92%{opacity:1;transform:translateY(0)}96%,100%{opacity:0;transform:translateY(-4px)}}
+@keyframes cardEnter{0%,90%{opacity:1;transform:none}94%,96%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
 .nameGlow{animation:nameGlow 12s ease-in-out infinite both}
-@keyframes nameGlow{0%,40%{opacity:1}50%{opacity:.86}58%,90%{opacity:1}94%,100%{opacity:0}}
+@keyframes nameGlow{0%,100%{opacity:1}50%{opacity:.86}}
 .scanline{animation:scanline 6s linear infinite both}
 @keyframes scanline{0%{transform:translateY(0);opacity:0}10%{opacity:.85}82%{opacity:.85}100%{transform:translateY(328px);opacity:0}}
 .statusDot{animation:statusDot 1.7s ease-in-out infinite both}
@@ -380,17 +571,17 @@ text{font-family:'JetBrains Mono',ui-monospace,monospace}
 .statusPing{transform-box:fill-box;transform-origin:center;animation:statusPing 2.2s ease-out infinite both}
 @keyframes statusPing{0%{transform:scale(.7);opacity:.85}70%,100%{transform:scale(2.4);opacity:0}}
 .statusBar{animation:statusBar 12s ease-in-out infinite both}
-@keyframes statusBar{0%,4%{transform:scaleX(0)}10%,88%{transform:scaleX(1)}94%,100%{transform:scaleX(0)}}
+@keyframes statusBar{0%,88%{transform:scaleX(1)}92%,96%{transform:scaleX(0)}100%{transform:scaleX(1)}}
 .tileHalo{animation:tileHalo 12s ease-in-out infinite both}
 @keyframes tileHalo{0%,54%{opacity:0}58%,68%{opacity:.95}74%,100%{opacity:0}}
 .towerBlock{transform-box:fill-box;transform-origin:center bottom;animation:towerBlock 12s cubic-bezier(.34,1.56,.64,1) infinite both}
-@keyframes towerBlock{0%{opacity:0;transform:scaleY(0)}4%{opacity:1;transform:scaleY(1.14)}6%,90%{opacity:1;transform:scaleY(1)}95%,100%{opacity:0;transform:scaleY(0)}}
+@keyframes towerBlock{0%,86%{opacity:1;transform:scaleY(1)}90%,96%{opacity:0;transform:scaleY(0)}100%{opacity:1;transform:scaleY(1)}}
 .towerShine{animation:towerShine 12s ease-in-out infinite both}
 @keyframes towerShine{0%,40%{opacity:0}46%{opacity:.3}52%{opacity:0}100%{opacity:0}}
 .graphScan{animation:graphScan 12s ease-in-out infinite both}
 @keyframes graphScan{0%,36%{transform:translateY(156px);opacity:0}40%{opacity:.85}68%{transform:translateY(0);opacity:.85}76%,100%{transform:translateY(0);opacity:0}}
 .langCell{transform-box:fill-box;transform-origin:center;animation:langCell 12s cubic-bezier(.34,1.56,.64,1) infinite both}
-@keyframes langCell{0%{opacity:0;transform:scale(.25)}4%{opacity:1;transform:scale(1.14)}6%,90%{opacity:1;transform:scale(1)}95%,100%{opacity:0;transform:scale(.8)}}
+@keyframes langCell{0%,86%{opacity:1;transform:scale(1)}90%,96%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
 .spark{animation:spark 12s ease-in-out infinite both}
 @keyframes spark{0%,38%{opacity:0}44%{opacity:.55}50%{opacity:0}100%{opacity:0}}
 .calScan{animation:calScan 12s ease-in-out infinite both}
@@ -405,36 +596,59 @@ function svgDoc(entry, font) {
 <style>${font}
 ${BASE_CSS}
 ${entry.css}
-@media (prefers-reduced-motion: reduce){*{animation:none !important}[class*="typeCover"],.snakeDash,.calScan,.graphScan,.sepComet,.footerCursor{display:none}}
-${""}</style>
+@media (prefers-reduced-motion: reduce){*{animation:none !important}[class*="typeCover"],.snakeDash,.calScan,.graphScan,.sepComet,.footerCursor,.scanline,.spark,.todayPulse,.tileHalo,.svcPulse,.flowPulse,.flowPacket,.dcPulse,.dcPacket,.bpPulse,.stepPulse,.statusPing,.towerShine{display:none}}
+</style>
 ${entry.body}
 </svg>
 `;
 }
 
-function cardBase(ctx, rx = 8) {
-  return rect(0.5, 0.5, ctx.width - 1, ctx.height - 1, ctx.theme.card, {
+function cardBase(ctx, rx = 4) {
+  const t = ctx.theme;
+  let out = rect(0.5, 0.5, ctx.width - 1, ctx.height - 1, t.card, {
     rx,
-    stroke: ctx.theme.border,
+    stroke: t.border,
   });
+  const w = ctx.width;
+  const h = ctx.height;
+  const ticks = [
+    [10, 10, 1, 1],
+    [w - 10, 10, -1, 1],
+    [10, h - 10, 1, -1],
+    [w - 10, h - 10, -1, -1],
+  ];
+  for (const [x, y, dx, dy] of ticks) {
+    out += `<path d="M${x + dx * 7} ${y}H${x}V${y + dy * 7}" fill="none" stroke="${t.accent}" stroke-width="1.5" opacity=".5"/>`;
+  }
+  return out;
 }
 
 function head(ctx, title, subtitle) {
   const t = ctx.theme;
-  let out = rect(32, 29, 9, 9, t.accent, { rx: 2, cls: "headPulse" });
-  out += txt(ctx, 50, 39, title.toUpperCase(), { size: 13, weight: 700, ls: 2 });
-  if (subtitle) out += txt(ctx, 50, 56, subtitle, { size: 9.5, fill: t.secondary });
+  let out = rect(32, 27, 10, 10, t.accent, { rx: 2, cls: "headPulse" });
+  const prefix = title.startsWith("~/") ? "~/" : title.startsWith("./") ? "./" : "";
+  if (prefix) {
+    out += txt(ctx, 52, 39, prefix, { size: 15, weight: 700, ls: 0.2, fill: t.accent });
+    out += txt(ctx, 52 + prefix.length * 15 * 0.602, 39, title.slice(prefix.length), {
+      size: 15,
+      weight: 700,
+      ls: 0.2,
+    });
+  } else {
+    out += txt(ctx, 52, 39, title, { size: 15, weight: 700, ls: 0.2 });
+  }
+  if (subtitle) out += txt(ctx, 52, 57, subtitle, { size: 10.5, fill: t.secondary });
   return out;
 }
 
-function sampleBadge(ctx, x = ctx.width - 24 - 108, y = 22) {
+function sampleBadge(ctx, x = ctx.width - 24 - 100, y = 24) {
   if (!SAMPLE) return "";
   const t = ctx.theme;
   const label = "SAMPLE DATA";
-  const w = 108;
-  let out = rect(x, y, w, 22, t.card, { rx: 11, stroke: t.accent, sw: 1 });
-  out += `<circle cx="${x + 13}" cy="${y + 11}" r="3" fill="${t.accent}"/>`;
-  out += txt(ctx, x + 23, y + 14.5, label, { size: 8, weight: 700, ls: 0.5, fill: t.accent });
+  const w = 100;
+  let out = rect(x, y, w, 20, t.surface, { rx: 10, stroke: t.border });
+  out += `<circle cx="${x + 12}" cy="${y + 10}" r="2.4" fill="${t.state}"/>`;
+  out += txt(ctx, x + 21, y + 13.5, label, { size: 8.5, weight: 700, ls: 0.4, fill: t.secondary });
   return out;
 }
 
@@ -468,13 +682,13 @@ function buildHeader(theme) {
         `<linearGradient id="avatarFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.card}" stop-opacity=".35"/><stop offset=".5" stop-color="${t.card}" stop-opacity="0"/><stop offset="1" stop-color="${t.card}" stop-opacity=".35"/></linearGradient>`;
 
       out += txt(ctx, 1240, 40, `PROFILE / ${YEAR}`, {
-        size: 9,
+        size: 10.5,
         fill: t.secondary,
         anchor: "end",
         ls: 2,
       });
 
-      out += rect(36, 46, 328, 328, "none", { rx: 10, stroke: t.border });
+      out += rect(36, 46, 328, 328, "none", { rx: 4, stroke: t.border });
 
       const groups = new Map();
       for (let row = 0; row < 40; row++) {
@@ -503,13 +717,13 @@ function buildHeader(theme) {
       out += `</g>`;
 
       out += txt(ctx, 40, 394, "40 x 40 / CONTRIBUTION PORTRAIT", {
-        size: 9,
+        size: 10,
         fill: t.secondary,
         ls: 1,
       });
 
-      out += txt(ctx, 420, 86, ">", { size: 12, weight: 700, fill: t.accent, cls: "fade", delay: 80 });
-      out += txt(ctx, 436, 86, "whoami", { size: 12, fill: t.secondary, cls: "fade", delay: 120 });
+      out += txt(ctx, 420, 86, ">", { size: 13.5, weight: 700, fill: t.accent, cls: "fade", delay: 80 });
+      out += txt(ctx, 438, 86, "whoami", { size: 13.5, fill: t.secondary, cls: "fade", delay: 120 });
 
       out += `<g class="nameGlow" style="animation-delay:450ms;filter:drop-shadow(0 0 8px ${t.accent}88)">`;
       out += pixelWord(ctx, 420, 104, config.shortName, 15, {
@@ -529,7 +743,7 @@ function buildHeader(theme) {
       });
 
       out += txt(ctx, 420, 254, config.role, {
-        size: 16.5,
+        size: 17,
         weight: 700,
         cls: "fade",
         delay: 1450,
@@ -538,22 +752,22 @@ function buildHeader(theme) {
       out += `<g class="fade" style="animation-delay:1600ms">`;
       out += pinIcon(420, 267, 13, t.accent);
       out += `</g>`;
-      out += txt(ctx, 440, 280, config.location, {
-        size: 12,
+      out += txt(ctx, 440, 281, config.location, {
+        size: 13,
         fill: t.secondary,
         cls: "fade",
         delay: 1600,
       });
 
-      // Pulsing availability pill (scene 3 of the header loop).
+      // Pulsing availability pill (amber is reserved for live/status accents).
       out += `<g class="fade" style="animation-delay:1750ms">`;
-      out += rect(1024, 222, 216, 32, t.surface, { rx: 16, stroke: t.surfaceBorder });
-      out += `<circle class="statusPing" cx="1042" cy="238" r="4" fill="none" stroke="${t.accent}" stroke-width="1.4"/>`;
-      out += `<circle class="statusDot" cx="1042" cy="238" r="4" fill="${t.accent}"/>`;
-      out += txt(ctx, 1054, 242, "OPEN TO WORK", {
-        size: 8.5,
+      out += rect(1024, 222, 216, 32, t.surface, { rx: 16, stroke: `${t.state}99` });
+      out += `<circle class="statusPing" cx="1042" cy="238" r="4" fill="none" stroke="${t.state}" stroke-width="1.4"/>`;
+      out += `<circle class="statusDot" cx="1042" cy="238" r="4" fill="${t.state}"/>`;
+      out += txt(ctx, 1056, 242.5, "OPEN TO WORK", {
+        size: 10,
         weight: 700,
-        fill: t.accent,
+        fill: t.state,
         ls: 1.1,
       });
       out += `</g>`;
@@ -562,7 +776,7 @@ function buildHeader(theme) {
 
       const echo = `echo "${clipText(config.about[0], 58)}"`;
       out += txt(ctx, 420, 334, "$", {
-        size: 11.5,
+        size: 12.5,
         weight: 700,
         fill: t.accent,
         cls: "fade",
@@ -573,7 +787,7 @@ function buildHeader(theme) {
         x: 438,
         y: 334,
         text: echo,
-        size: 11.5,
+        size: 12.5,
         fill: t.secondary,
         start: 19,
         end: 41,
@@ -601,17 +815,17 @@ function buildAbout(theme) {
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "About", "git log --graph --oneline");
+      out += head(ctx, "~/about", "git log --oneline");
 
-      out += rect(32, 72, 1216, 184, t.surface, { rx: 8, stroke: t.surfaceBorder });
+      out += rect(32, 72, 1216, 184, t.surface, { rx: 4, stroke: t.surfaceBorder });
       out += line(32, 104, 1248, 104, t.surfaceBorder);
 
       [t.squares[3], t.squares[2], t.squares[1]].forEach((fill, index) => {
         out += `<circle cx="${52 + index * 18}" cy="88" r="4" fill="${fill}"/>`;
       });
-      out += txt(ctx, 104, 92, "haitam@casablanca: ~/about", { size: 9.5, fill: t.secondary });
+      out += txt(ctx, 104, 92, "haitam@casablanca: ~/about", { size: 10.5, fill: t.secondary });
       out += txt(ctx, 920, 92, "HEAD -> main", {
-        size: 8.5,
+        size: 9.5,
         weight: 700,
         fill: t.accent,
         anchor: "end",
@@ -621,22 +835,23 @@ function buildAbout(theme) {
       out += rect(59, 124, 2, 118, t.squares[1], { cls: "growY", delay: 150 });
 
       const aboutRows = config.about.slice(0, 4);
+      const aboutSize = 13.5;
       aboutRows.forEach((message, index) => {
         const y = 132 + index * 34;
         const delay = 250 + index * 130;
         out += `<circle cx="60" cy="${y - 4}" r="4.5" fill="${t.card}" stroke="${t.accent}" stroke-width="2" class="pop" style="animation-delay:${delay}ms"/>`;
-        out += txt(ctx, 80, y, shortHash(message), { size: 10, fill: t.secondary, cls: "fade", delay: delay + 50 });
-        out += txt(ctx, 150, y, clipText(message, 88), { size: 12, cls: "fade", delay: delay + 90 });
+        out += txt(ctx, 80, y, shortHash(message), { size: 10.5, fill: t.secondary, cls: "fade", delay: delay + 50 });
+        out += txt(ctx, 152, y, clipText(message, 82), { size: aboutSize, cls: "fade", delay: delay + 90 });
         out += txt(ctx, 920, y, String(index + 1).padStart(2, "0"), {
-          size: 9,
+          size: 10,
           fill: t.secondary,
           anchor: "end",
           cls: "fade",
           delay: delay + 110,
         });
         if (index === aboutRows.length - 1) {
-          const endX = 150 + clipText(message, 88).length * 7.25 + 8;
-          out += rect(endX, y - 11, 6, 12, t.accent, { cls: "blink", delay: delay + 150 });
+          const endX = 152 + clipText(message, 82).length * aboutSize * 0.602 + 8;
+          out += rect(endX, y - 12, 7, 13, t.accent, { cls: "blink", delay: delay + 150 });
         }
       });
 
@@ -647,7 +862,7 @@ function buildAbout(theme) {
         x: 968,
         y: 132,
         text: "$ git status",
-        size: 10,
+        size: 11.5,
         fill: t.accent,
         start: 8,
         end: 22,
@@ -655,12 +870,12 @@ function buildAbout(theme) {
         cursorColor: t.accent,
         cover: t.surface,
       });
-      out += txt(ctx, 968, 154, "On branch main", { size: 10, fill: t.secondary, cls: "fade", delay: 560 });
-      out += txt(ctx, 968, 174, "nothing to commit", { size: 10, fill: t.secondary, cls: "fade", delay: 620 });
-      out += txt(ctx, 968, 194, "working tree clean", { size: 10, fill: t.secondary, cls: "fade", delay: 680 });
+      out += txt(ctx, 968, 155, "On branch main", { size: 11, fill: t.secondary, cls: "fade", delay: 560 });
+      out += txt(ctx, 968, 175, "nothing to commit", { size: 11, fill: t.secondary, cls: "fade", delay: 620 });
+      out += txt(ctx, 968, 195, "working tree clean", { size: 11, fill: t.secondary, cls: "fade", delay: 680 });
 
       for (let i = 0; i < 20; i++) {
-        out += rect(968 + i * 11.5, 208, 9, 9, t.squares[i % 5], {
+        out += rect(968 + i * 11.5, 209, 9, 9, t.squares[i % 5], {
           rx: 2,
           cls: "pop",
           delay: 730 + i * 18,
@@ -668,7 +883,7 @@ function buildAbout(theme) {
       }
 
       out += txt(ctx, 968, 238, `${aboutRows.length} commits / main`, {
-        size: 8.5,
+        size: 9.5,
         fill: t.secondary,
         cls: "fade",
         delay: 900,
@@ -691,32 +906,7 @@ function buildAbout(theme) {
 /* ------------------------------------------------------------------ */
 
 function serviceIcon(kind, x, y, size, fill) {
-  const scale = size / 24;
-  const stroke = `fill="none" stroke="${fill}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
-  let inner = "";
-  if (kind === "agents") {
-    inner =
-      `<path d="M4 5.5h16v10.5H9.5L4 20V5.5z" ${stroke}/>` +
-      `<path d="M12 7.5l1.1 2.6 2.6 1.1-2.6 1.1L12 14.9l-1.1-2.6-2.6-1.1 2.6-1.1L12 7.5z" fill="${fill}"/>`;
-  } else if (kind === "rag") {
-    inner =
-      `<circle cx="10.5" cy="10.5" r="5.2" ${stroke}/>` +
-      `<path d="M14.5 14.5L20 20" ${stroke}/>` +
-      `<path d="M8 9h5M8 11.5h3.5" ${stroke}/>`;
-  } else if (kind === "flow") {
-    inner =
-      `<circle cx="5.5" cy="6" r="2.2" fill="${fill}"/>` +
-      `<circle cx="18.5" cy="12" r="2.2" fill="${fill}"/>` +
-      `<circle cx="5.5" cy="18" r="2.2" fill="${fill}"/>` +
-      `<path d="M7.5 6.8l8.7 4.2M7.5 17.2l8.7-4.2" ${stroke}/>`;
-  } else if (kind === "cloud") {
-    inner =
-      `<path d="M7 18.5h10a4 4 0 0 0 .7-7.94 6 6 0 0 0-11.4-1.8A5 5 0 0 0 7 18.5z" ${stroke}/>` +
-      `<path d="M9 14.5h6" ${stroke}/>`;
-  } else {
-    inner = `<path d="M8.5 6L3 12l5.5 6M15.5 6L21 12l-5.5 6M13.6 4.5l-3.2 15" ${stroke}/>`;
-  }
-  return `<g transform="translate(${x} ${y}) scale(${scale})">${inner}</g>`;
+  return pixelGlyph(PIXEL_ICONS[kind] ?? PIXEL_ICONS.agents, x, y, size, fill);
 }
 
 function buildServices(theme) {
@@ -730,53 +920,47 @@ function buildServices(theme) {
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "What I build", "AI automation, data + cloud / 4 pillars");
+      out += head(ctx, "~/services", "4 pillars");
 
       services.forEach((service, index) => {
         const x = 36 + index * 306;
         const y = 84;
         const w = 290;
         const h = 112;
-        const delay = (1 + index * 1.5) % 12;
-        const negDelay = `-${(12 - delay).toFixed(1)}s`;
+        const delay = loopDelay(0, index * SLOT);
 
-        out += rect(x, y, w, h, t.surface, { rx: 10, stroke: t.surfaceBorder });
+        out += rect(x, y, w, h, t.surface, { rx: 4, stroke: t.surfaceBorder });
         out += rect(x, y, w, h, "none", {
-          rx: 10,
-          stroke: t.accent,
+          rx: 4,
+          stroke: t.state,
           sw: 1.5,
           cls: "svcPulse",
-          extra: `opacity="0" style="animation-delay:${negDelay}"`,
+          extra: `opacity="0" style="animation-delay:${delay}"`,
         });
-        out += rect(x + 16, y + 14, 34, 34, t.card, { rx: 9, stroke: t.surfaceBorder });
-        out += `<g class="svcIcon" style="animation-delay:${negDelay}">${serviceIcon(
+        out += rect(x + 16, y + 14, 34, 34, t.card, { rx: 4, stroke: t.surfaceBorder });
+        out += `<g class="svcIcon" style="animation-delay:${delay}">${serviceIcon(
           service.icon,
-          x + 24,
-          y + 22,
-          18,
+          x + 21,
+          y + 19,
+          24,
           t.accent
         )}</g>`;
         out += txt(ctx, x + w - 16, y + 28, String(index + 1).padStart(2, "0"), {
-          size: 8,
+          size: 9.5,
           fill: t.secondary,
           anchor: "end",
           ls: 1,
         });
-        out += txt(ctx, x + 16, y + 74, clipText(service.title, 22).toUpperCase(), {
-          size: 11.5,
+        out += txt(ctx, x + 16, y + 75, clipText(service.title, 22).toUpperCase(), {
+          size: 14,
           weight: 700,
           ls: 0.4,
         });
-        out += txt(ctx, x + 16, y + 92, clipText(service.note ?? "", 44), {
-          size: 8.2,
+        out += txt(ctx, x + 16, y + 94, clipText(service.note ?? "", 42), {
+          size: 10.5,
           fill: t.secondary,
         });
-        out += rect(x + 16, y + 100, w - 32, 3, t.surfaceBorder, { rx: 1.5 });
-        out += rect(x + 16, y + 100, w - 32, 3, t.accent, {
-          rx: 1.5,
-          cls: "svcBar",
-          extra: `style="animation-delay:${negDelay}"`,
-        });
+        out += rect(x + 16, y + 102, w - 32, 3, t.accent, { rx: 1.5 });
       });
 
       return out;
@@ -784,11 +968,9 @@ function buildServices(theme) {
     "",
     `
 .svcPulse{animation:svcPulse 12s ease-in-out infinite both}
-@keyframes svcPulse{0%,6%{opacity:0}9%,18%{opacity:1}23%,100%{opacity:0}}
-.svcBar{transform-box:fill-box;transform-origin:left;animation:svcBar 12s ease-in-out infinite both}
-@keyframes svcBar{0%{transform:scaleX(0)}5%,86%{transform:scaleX(1)}93%,100%{transform:scaleX(0)}}
+@keyframes svcPulse{0%,14%{opacity:1}18%,100%{opacity:0}}
 .svcIcon{transform-box:fill-box;transform-origin:center;animation:svcIcon 12s ease-in-out infinite both}
-@keyframes svcIcon{0%,10%{transform:translateY(0)}14%,22%{transform:translateY(-2.5px)}26%,100%{transform:translateY(0)}}
+@keyframes svcIcon{0%{transform:translateY(0)}4%{transform:translateY(-2.5px)}8%,100%{transform:translateY(0)}}
 `
   );
 }
@@ -804,10 +986,10 @@ function buildTicker(theme) {
     const height = 56;
     let out = rect(0.5, 0.5, 1279, height - 1, t.surface, { rx: 8, stroke: t.border });
 
-    const size = 11;
-    const ls = 1.6;
+    const size = 12.5;
+    const ls = 1.4;
     const charW = size * 0.602 + ls;
-    const slotGap = 40;
+    const slotGap = 42;
     const slots = items.map((item) => {
       const textW = item.length * charW;
       return { item, textW, slotW: textW + slotGap };
@@ -827,11 +1009,12 @@ function buildTicker(theme) {
       let inner = "";
       let x = 0;
       for (const [index, slot] of ordered.entries()) {
-        const fill = index % 2 === 0 ? t.text : t.secondary;
-        inner += `<text x="${x + xOffset}" y="34" font-size="${size}" font-weight="700" fill="${fill}" textLength="${slot.textW.toFixed(1)}" lengthAdjust="spacing">${esc(slot.item)}</text>`;
+        const isOpen = slot.item.includes("OPEN TO WORK");
+        const fill = isOpen ? t.state : index % 2 === 0 ? t.text : t.secondary;
+        inner += `<text x="${x + xOffset}" y="34.5" font-size="${size}" font-weight="700" fill="${fill}" textLength="${slot.textW.toFixed(1)}" lengthAdjust="spacing">${esc(slot.item)}</text>`;
         ctx.texts.add(slot.item);
         const squareX = x + xOffset + slot.textW + 16;
-        inner += rect(squareX, 24, 8, 8, index % 3 === 0 ? t.bright : t.accent, { rx: 2 });
+        inner += rect(squareX, 24, 10, 10, isOpen ? t.state : index % 3 === 0 ? t.bright : t.accent, { rx: 2 });
         x += slot.slotW;
       }
       return inner;
@@ -893,96 +1076,65 @@ function stackIcon(ctx, tech, x, y, size, fill) {
   });
 }
 
-const STACK_GROUPS = [
-  { label: "FRONTEND / BACKEND", subtitle: "WEB & APIs" },
-  { label: "DATA / AI / AUTOMATION", subtitle: "PIPELINES & AGENTS" },
-  { label: "BIG DATA / CLOUD", subtitle: "STREAMING & INFRA" },
-];
+const STACK_GROUPS = ["FRONTEND / BACKEND", "DATA / AI / AUTOMATION", "BIG DATA / CLOUD"];
 
 function buildStack(theme) {
   card(
     "3-stack",
     1280,
-    584,
+    440,
     theme,
     `Tech stack: ${config.stack.join(", ")}`,
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "Stack", "grouped tiles / flip wave on a 12s loop");
+      out += head(ctx, "~/stack", "24 tools / 3 groups");
 
       const tiles = config.stack.slice(0, 24);
-      const rows = [tiles.slice(0, 8), tiles.slice(8, 16), tiles.slice(16, 24)];
-      const size = 114;
-      const gap = 16;
-      const rowConfig = [
-        { labelY: 98, tileY: 110, label: STACK_GROUPS[0] },
-        { labelY: 262, tileY: 274, label: STACK_GROUPS[1] },
-        { labelY: 426, tileY: 438, label: STACK_GROUPS[2] },
-      ];
+      const groups = [tiles.slice(0, 8), tiles.slice(8, 16), tiles.slice(16, 24)];
+      const blockW = 388;
+      const blockGap = 22;
+      const blockY = 74;
+      const blockH = 338;
+      const tileW = 175;
+      const tileH = 62;
+      const colGap = 10;
+      const rowGap = 10;
 
-      rows.forEach((row, rowIndex) => {
-        const total = row.length * size + (row.length - 1) * gap;
-        const startX = (1280 - total) / 2;
-        const { labelY, tileY, label } = rowConfig[rowIndex];
-
-        out += txt(ctx, startX, labelY, label.label, {
-          size: 8.5,
+      groups.forEach((group, blockIndex) => {
+        const blockX = 36 + blockIndex * (blockW + blockGap);
+        out += rect(blockX, blockY, blockW, blockH, t.surface, { rx: 4, stroke: t.surfaceBorder });
+        out += txt(ctx, blockX + 14, blockY + 27, STACK_GROUPS[blockIndex] ?? "", {
+          size: 13,
           weight: 700,
           fill: t.accent,
-          ls: 1.5,
-          cls: "fade",
-          delay: 120 + rowIndex * 120,
+          ls: 0.4,
         });
-        out += txt(ctx, 1280 - startX, labelY, label.subtitle, {
-          size: 8,
-          fill: t.secondary,
-          anchor: "end",
-          ls: 1.2,
-          cls: "fade",
-          delay: 160 + rowIndex * 120,
-        });
+        out += line(blockX + 14, blockY + 37, blockX + blockW - 14, blockY + 37, t.surfaceBorder);
 
-        row.forEach((tech, colIndex) => {
-          const index = rowIndex * 8 + colIndex;
-          const x = startX + colIndex * (size + gap);
-          const y = tileY;
-          const delay = 140 + rowIndex * 430 + colIndex * 80;
-          const backFill = (rowIndex + colIndex) % 2 === 0 ? t.accent : t.bright;
+        group.forEach((tech, slot) => {
+          const col = slot % 2;
+          const row = Math.floor(slot / 2);
+          const globalIndex = blockIndex * 8 + slot;
+          const x = blockX + 14 + col * (tileW + colGap);
+          const y = blockY + 46 + row * (tileH + rowGap);
+          const delay = `-${(globalIndex * 0.05).toFixed(2)}s`;
+          const backFill = (blockIndex + row + col) % 2 === 0 ? t.accent : t.bright;
           const backFg = contrast(backFill);
 
-          out += `<g class="tile" style="animation-delay:${delay}ms">`;
-          out += `<g class="flip" style="animation-delay:${delay}ms">`;
-
-          out += `<g class="front" style="animation-delay:${delay}ms">`;
-          out += rect(x, y, size, size, t.surface, { rx: 11, stroke: t.surfaceBorder });
-          out += txt(ctx, x + 14, y + 20, String(index + 1).padStart(2, "0"), {
-            size: 8,
-            fill: t.secondary,
-            ls: 1,
-          });
-          out += stackIcon(ctx, tech, x + (size - 42) / 2, y + 26, 42, t.text);
-          out += txt(ctx, x + size / 2, y + 98, tech, {
-            size: 10.5,
-            weight: 700,
-            anchor: "middle",
-          });
+          out += `<g class="flip" style="animation-delay:${delay}">`;
+          out += `<g class="front" style="animation-delay:${delay}">`;
+          out += rect(x, y, tileW, tileH, t.card, { rx: 4, stroke: t.surfaceBorder });
+          out += stackIcon(ctx, tech, x + 12, y + 19, 24, t.text);
+          out += txt(ctx, x + 44, y + 36, tech, { size: 13, weight: 700 });
           out += `</g>`;
-
-          out += `<g class="back" opacity="0" style="animation-delay:${delay}ms">`;
-          out += rect(x, y, size, size, backFill, { rx: 11 });
-          out += stackIcon(ctx, tech, x + (size - 42) / 2, y + 26, 42, backFg);
-          out += txt(ctx, x + size / 2, y + 98, tech, {
-            size: 10.5,
-            weight: 700,
-            fill: backFg,
-            anchor: "middle",
-          });
+          out += `<g class="back" opacity="0" style="animation-delay:${delay}">`;
+          out += rect(x, y, tileW, tileH, backFill, { rx: 4 });
+          out += stackIcon(ctx, tech, x + 12, y + 19, 24, backFg);
+          out += txt(ctx, x + 44, y + 36, tech, { size: 13, weight: 700, fill: backFg });
           out += `</g>`;
-
           out += `</g>`;
-          out += `<rect class="tileHalo" x="${x - 6}" y="${y - 6}" width="${size + 12}" height="${size + 12}" rx="16" fill="none" stroke="${t.accent}" stroke-width="2" opacity="0" style="animation-delay:${delay}ms;filter:drop-shadow(0 0 8px ${t.accent}aa)"/>`;
-          out += `</g>`;
+          out += `<rect class="tileHalo" x="${x - 4}" y="${y - 4}" width="${tileW + 8}" height="${tileH + 8}" rx="8" fill="none" stroke="${t.accent}" stroke-width="2" opacity="0" style="animation-delay:${delay};filter:drop-shadow(0 0 6px ${t.accent}aa)"/>`;
         });
       });
 
@@ -990,8 +1142,6 @@ function buildStack(theme) {
     },
     "",
     `
-.tile{transform-box:fill-box;transform-origin:center;animation:tile 12s ease-in-out infinite both}
-@keyframes tile{0%,2%{opacity:0;transform:scale(.85)}5%,90%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(.9)}}
 .flip{transform-box:fill-box;transform-origin:center;animation:flip 12s ease-in-out infinite both}
 @keyframes flip{0%,56%{transform:scaleX(1)}58%{transform:scaleX(.04)}60%,100%{transform:scaleX(1)}}
 .front{animation:faceA 12s linear infinite both}
@@ -1098,7 +1248,7 @@ function buildStats(theme) {
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "Stats", "last 12 months / log scale");
+      out += head(ctx, "~/stats", "last 12 months");
       out += sampleBadge(ctx);
       ctx.defs +=
         `<linearGradient id="statsScanGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${t.accent}" stop-opacity="0"/><stop offset=".5" stop-color="${t.accent}" stop-opacity=".7"/><stop offset="1" stop-color="${t.accent}" stop-opacity="0"/></linearGradient>` +
@@ -1123,13 +1273,13 @@ function buildStats(theme) {
         const y = baseline - (Math.log10(value + 1) / Math.log10(scaleMax + 1)) * plotHeight;
         out += line(64, y, 600, y, t.border, { opacity: 0.55 });
         out += txt(ctx, 56, y + 3, value >= 1000 ? `${value / 1000}K` : String(value), {
-          size: 8,
+          size: 9.5,
           fill: t.secondary,
           anchor: "end",
         });
       }
 
-      out += txt(ctx, 600, 96, "LOG SCALE", { size: 8, fill: t.secondary, anchor: "end", ls: 1 });
+      out += txt(ctx, 600, 96, "LOG SCALE", { size: 9.5, fill: t.secondary, anchor: "end", ls: 1 });
 
       out += `<g clip-path="url(#statsPlotClip)"><rect class="graphScan" x="64" y="96" width="536" height="3" fill="url(#statsScanGrad)" opacity="0" pointer-events="none"/></g>`;
 
@@ -1159,23 +1309,24 @@ function buildStats(theme) {
         if (count > 0) {
           out += rect(x + 1, baseline - count * 14, towerWidth - 2, count * 14, t.bright, {
             rx: 2,
+            opacity: 0,
             cls: "towerShine",
             delay: index * 190,
           });
         }
 
         out += txt(ctx, x + towerWidth / 2, baseline - count * 14 - 10, value === null ? "n/a" : String(value), {
-          size: 14,
+          size: 15,
           weight: 700,
           anchor: "middle",
           cls: "fade",
           delay: 500 + index * 70,
         });
-        out += txt(ctx, x + towerWidth / 2, 274, metric.label, {
-          size: 9,
+        out += txt(ctx, x + towerWidth / 2, 276, metric.label, {
+          size: 10,
           fill: t.secondary,
           anchor: "middle",
-          ls: 1,
+          ls: 0.8,
           cls: "fade",
           delay: 550 + index * 70,
         });
@@ -1200,7 +1351,7 @@ function buildLanguages(theme) {
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "Languages", "top languages by repository bytes");
+      out += head(ctx, "~/languages", "by repository bytes");
       out += sampleBadge(ctx);
 
       const languages = topLanguages();
@@ -1248,7 +1399,7 @@ function buildLanguages(theme) {
 
       if (!languages.length) {
         out += txt(ctx, 160, 190, "NO LANGUAGE DATA", {
-          size: 10,
+          size: 11,
           fill: t.secondary,
           anchor: "middle",
           ls: 1,
@@ -1256,20 +1407,20 @@ function buildLanguages(theme) {
       }
 
       languages.forEach((language, index) => {
-        const y = 100 + index * 36;
-        out += rect(330, y - 11, 12, 12, t.squares[shades[index] ?? 0], {
+        const y = 102 + index * 36;
+        out += rect(330, y - 11, 13, 13, t.squares[shades[index] ?? 0], {
           rx: 2,
           cls: "pop",
           delay: 350 + index * 80,
         });
         out += txt(ctx, 352, y, clipText(language.name, 16), {
-          size: 12,
+          size: 13.5,
           weight: 700,
           cls: "fade",
           delay: 400 + index * 80,
         });
         out += txt(ctx, 598, y, `${language.percent}%`, {
-          size: 11,
+          size: 12,
           fill: t.secondary,
           anchor: "end",
           cls: "fade",
@@ -1278,7 +1429,7 @@ function buildLanguages(theme) {
       });
 
       out += txt(ctx, 330, 292, "100 squares = 100% of detected bytes", {
-        size: 9,
+        size: 10,
         fill: t.secondary,
         cls: "fade",
         delay: 800,
@@ -1303,7 +1454,7 @@ function buildStreak(theme) {
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "Contributions", "last 12 months / 53 weeks");
+      out += head(ctx, "~/contributions", "last 12 months");
       out += sampleBadge(ctx);
       ctx.defs +=
         `<clipPath id="calendarClip"><rect x="${64}" y="${88}" width="528" height="68" rx="2"/></clipPath>` +
@@ -1323,9 +1474,9 @@ function buildStreak(theme) {
         const month = new Date(first.date + "T12:00:00Z").getUTCMonth();
         if (month !== lastMonth && weekIndex - lastLabelWeek >= 3) {
           out += txt(ctx, gridX + weekIndex * (cell + gap), 80, MONTHS[month], {
-            size: 8,
+            size: 9,
             fill: t.secondary,
-            ls: 0.5,
+            ls: 0.4,
             cls: "fade",
             delay: 200 + weekIndex * 8,
           });
@@ -1339,7 +1490,7 @@ function buildStreak(theme) {
       ["M", "W", "F"].forEach((label, index) => {
         const day = [1, 3, 5][index];
         out += txt(ctx, 52, gridY + day * (cell + gap) + 7, label, {
-          size: 8,
+          size: 9,
           fill: t.secondary,
           anchor: "end",
         });
@@ -1366,7 +1517,7 @@ function buildStreak(theme) {
 
       if (!weeks.length) {
         out += txt(ctx, 315, 130, "NO CONTRIBUTION DATA", {
-          size: 10,
+          size: 11,
           fill: t.secondary,
           anchor: "middle",
           ls: 1,
@@ -1398,10 +1549,10 @@ function buildStreak(theme) {
         if (start && end) {
           const x1 = gridX + start.week * (cell + gap);
           const x2 = gridX + end.week * (cell + gap) + cell;
-          out += rect(x1, 164, x2 - x1, 2, t.accent, { cls: "growX", delay: 600 });
-          out += txt(ctx, x2, 178, "CURRENT STREAK", {
-            size: 7.5,
-            fill: t.accent,
+          out += rect(x1, 164, x2 - x1, 2, t.state, { cls: "growX", delay: 600 });
+          out += txt(ctx, x2, 180, "CURRENT STREAK", {
+            size: 9,
+            fill: t.state,
             weight: 700,
             ls: 1,
             anchor: "end",
@@ -1422,23 +1573,23 @@ function buildStreak(theme) {
       });
 
       out += rect(224, 202, 190, 62, t.surface, {
-        rx: 10,
-        stroke: t.accent,
+        rx: 4,
+        stroke: t.state,
         cls: "pulseSoft",
       });
-      out += `<circle class="statusDot" cx="240" cy="246" r="3.5" fill="${t.accent}"/>`;
+      out += `<circle class="statusDot" cx="240" cy="246" r="3.5" fill="${t.state}"/>`;
 
       stats.forEach((stat, index) => {
         out += txt(ctx, stat.x, 230, String(stat.value), {
-          size: 22,
+          size: 24,
           weight: 700,
           cls: "fade",
           delay: 700 + index * 60,
         });
-        out += txt(ctx, stat.x, 250, stat.label, {
-          size: 8.5,
+        out += txt(ctx, stat.x, 251, stat.label, {
+          size: 10,
           fill: t.secondary,
-          ls: 1,
+          ls: 0.8,
           cls: "fade",
           delay: 720 + index * 60,
         });
@@ -1477,13 +1628,13 @@ function buildSnake(theme) {
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "SNAKE.EXE", "contribution graph eater / 12s loop");
+      out += head(ctx, "./snake.exe", "contribution graph eater");
       out += sampleBadge(ctx);
-      out += txt(ctx, 1240, 56, `TOTAL ${Number(total).toLocaleString("en-US")} CONTRIBUTIONS`, {
-        size: 8.5,
+      out += txt(ctx, 1240, 57, `TOTAL ${Number(total).toLocaleString("en-US")} CONTRIBUTIONS`, {
+        size: 10,
         fill: t.secondary,
         anchor: "end",
-        ls: 1.2,
+        ls: 1,
       });
 
       // Serpentine path through every cell centre; pathLength normalises dash timing.
@@ -1531,26 +1682,26 @@ function buildSnake(theme) {
 
       out += line(60, 280, 1220, 280, t.border, { cls: "growX", delay: 200 });
 
-      out += txt(ctx, 44, 303, "LESS", { size: 8, fill: t.secondary, anchor: "end", ls: 1 });
+      out += txt(ctx, 44, 303, "LESS", { size: 9.5, fill: t.secondary, anchor: "end", ls: 1 });
       for (let i = 0; i < 5; i++) {
         out += rect(60 + i * 16, 292, 11, 11, t.squares[i], {
           rx: 2,
           stroke: i === 0 ? t.border : null,
         });
       }
-      out += txt(ctx, 60 + 5 * 16 + 1, 303, "MORE", { size: 8, fill: t.secondary, ls: 1 });
+      out += txt(ctx, 60 + 5 * 16 + 1, 303, "MORE", { size: 9.5, fill: t.secondary, ls: 1 });
 
       out += txt(ctx, 640, 303, "SNAKE EATS SQUARES / THEY REGROW BEHIND", {
-        size: 8,
+        size: 9.5,
         fill: t.secondary,
         anchor: "middle",
-        ls: 1.2,
+        ls: 1,
       });
       out += txt(ctx, 1220, 303, `${totalWeeks} WEEKS / ${streak.current} DAY STREAK`, {
-        size: 8,
+        size: 9.5,
         fill: t.secondary,
         anchor: "end",
-        ls: 1.2,
+        ls: 1,
       });
 
       return out;
@@ -1579,6 +1730,14 @@ const LANGUAGE_ICONS = {
   HTML: si.siHtml5,
   CSS: null,
 };
+
+function languageColor(theme, language) {
+  const palette =
+    theme.name === "dark"
+      ? { TypeScript: "#58A6FF", JavaScript: "#F7DF1E", Python: "#58A6FF", HTML: "#FF7B72", CSS: "#58A6FF" }
+      : { TypeScript: "#3178C6", JavaScript: "#B45309", Python: "#3572A5", HTML: "#E34F26", CSS: "#2965F1" };
+  return palette[language] ?? theme.accent;
+}
 
 function languageIcon(ctx, language, x, y, size, fill) {
   const icon = LANGUAGE_ICONS[language];
@@ -1659,8 +1818,9 @@ function buildProject(theme, project, index) {
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
+      const langColor = languageColor(t, project.language);
       ctx.defs +=
-        `<clipPath id="cardClip"><rect width="630" height="${cardHeight}" rx="8"/></clipPath>` +
+        `<clipPath id="cardClip"><rect width="630" height="${cardHeight}" rx="4"/></clipPath>` +
         `<clipPath id="projectBarClip"><rect x="360" y="147" width="206" height="9" rx="4.5"/></clipPath>`;
 
       out += `<g clip-path="url(#cardClip)">${rect(0, 0, 630, 3, t.accent, {
@@ -1669,7 +1829,7 @@ function buildProject(theme, project, index) {
       })}</g>`;
 
       out += rect(26, 24, 44, 44, t.surface, {
-        rx: 11,
+        rx: 4,
         stroke: t.surfaceBorder,
         cls: "pop",
         delay: 120,
@@ -1680,7 +1840,7 @@ function buildProject(theme, project, index) {
         35.5,
         33.5,
         25,
-        t.accent
+        langColor
       )}</g>`;
 
       out += txt(ctx, 84, 48, title, {
@@ -1693,11 +1853,11 @@ function buildProject(theme, project, index) {
       if (featured) {
         const badgeX = 84 + titleWidth + 12;
         out += `<g class="fade" style="animation-delay:240ms">`;
-        out += rect(badgeX, 31, 72, 18, t.accent, { rx: 9 });
-        out += txt(ctx, badgeX + 36, 43.5, "FEATURED", {
-          size: 7,
+        out += rect(badgeX, 30, 76, 20, t.state, { rx: 10 });
+        out += txt(ctx, badgeX + 38, 44, "FEATURED", {
+          size: 9,
           weight: 700,
-          fill: contrast(t.accent),
+          fill: contrast(t.state),
           anchor: "middle",
           ls: 0.8,
         });
@@ -1705,26 +1865,26 @@ function buildProject(theme, project, index) {
       }
 
       if (SAMPLE) {
-        const sampleX = 84 + titleWidth + (featured ? 12 + 72 + 8 : 12);
+        const sampleX = 84 + titleWidth + (featured ? 12 + 76 + 8 : 12);
         out += sampleBadge(ctx, sampleX, 29);
       }
 
       // Real star count pill from profile/data/github.json.
       const pillText = stars === null ? "STARS N/A" : `${stars} STAR${stars === 1 ? "" : "S"}`;
-      const pillW = stars === null ? 88 : Math.max(76, Math.round(pillText.length * 5.4 + 42));
+      const pillW = stars === null ? 88 : Math.max(84, Math.round(pillText.length * 6.2 + 46));
       const pillX = 600 - pillW;
       out += `<g class="fade" style="animation-delay:230ms">`;
-      out += rect(pillX, 30, pillW, 26, t.surface, { rx: 13, stroke: t.surfaceBorder });
+      out += rect(pillX, 29, pillW, 26, t.surface, { rx: 13, stroke: t.surfaceBorder });
       if (stars !== null) {
-        out += starIcon(pillX + 11, 37, 12, t.accent);
+        out += starIcon(pillX + 11, 36, 13, t.accent);
         out += txt(ctx, pillX + 29, 47, pillText, {
-          size: 9,
+          size: 10,
           weight: 700,
           fill: t.text,
         });
       } else {
         out += txt(ctx, pillX + pillW / 2, 46.5, pillText, {
-          size: 8,
+          size: 9,
           weight: 700,
           fill: t.secondary,
           anchor: "middle",
@@ -1733,22 +1893,22 @@ function buildProject(theme, project, index) {
       }
       out += `</g>`;
 
-      const lines = wrapText(project.description, 60, 2);
+      const lines = wrapText(project.description, 58, 2);
       const descriptionY = lines.length === 1 ? 102 : 90;
       lines.forEach((line, lineIndex) => {
         out += txt(ctx, 28, descriptionY + lineIndex * 22, line, {
-          size: 14.5,
+          size: 15,
           fill: t.secondary,
           cls: "fade",
           delay: 300 + lineIndex * 60,
         });
       });
 
-      out += line(28, 136, 602, 136, t.border, { cls: "growX", delay: 340 });
+      out += line(28, 137, 602, 137, t.border, { cls: "growX", delay: 340 });
 
-      out += `<circle cx="32" cy="162" r="4" fill="${t.accent}" class="headPulse"/>`;
+      out += `<circle cx="32" cy="162" r="4.5" fill="${langColor}" class="headPulse"/>`;
       out += txt(ctx, 46, 166, project.language || "Code", {
-        size: 13,
+        size: 14,
         weight: 700,
         cls: "fade",
         delay: 380,
@@ -1756,7 +1916,7 @@ function buildProject(theme, project, index) {
 
       // Micro language distribution bar from the repository's real byte totals.
       out += txt(ctx, 302, 166, "LANG MIX", {
-        size: 7.5,
+        size: 9,
         fill: t.secondary,
         ls: 1,
         cls: "fade",
@@ -1779,7 +1939,7 @@ function buildProject(theme, project, index) {
         out += `<g clip-path="url(#projectBarClip)">${segments}</g>`;
       } else {
         out += txt(ctx, 463, 166, "NO MIX DATA", {
-          size: 7.5,
+          size: 9,
           fill: t.secondary,
           anchor: "middle",
           ls: 0.8,
@@ -1787,7 +1947,7 @@ function buildProject(theme, project, index) {
       }
 
       out += `<g class="fade" style="animation-delay:360ms"><g class="arrowPulse">${txt(ctx, 600, 166, "->", {
-        size: 13,
+        size: 14,
         weight: 700,
         fill: t.accent,
         anchor: "end",
@@ -1821,15 +1981,7 @@ function linkIcon(ctx, name, x, y, size, fill) {
   if (name === "linkedin") {
     return `<path d="${LINKEDIN_PATH}" fill="${fill}" transform="translate(${x} ${y}) scale(${size / 24})"/>`;
   }
-  if (name === "email") {
-    const scale = size / 24;
-    return (
-      `<g transform="translate(${x} ${y}) scale(${scale})">` +
-      `<rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="${fill}" stroke-width="2"/>` +
-      `<path d="M3 6l9 7 9-7" fill="none" stroke="${fill}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
-      `</g>`
-    );
-  }
+  if (name === "email") return pixelGlyph(PIXEL_ICONS.inbox, x, y, size, fill);
   return txt(ctx, x + size / 2, y + size * 0.72, name.slice(0, 2).toUpperCase(), {
     size: size * 0.55,
     weight: 700,
@@ -1853,56 +2005,50 @@ function linkHandle(name, url) {
 function buildLink(theme, name, url) {
   card(
     `8-links-${name}`,
-    280,
-    96,
+    630,
+    112,
     theme,
     `${LINK_META[name]?.label ?? name} link: ${url}`,
     (ctx) => {
       const t = ctx.theme;
-      let out = cardBase(ctx, 10);
+      let out = cardBase(ctx, 4);
 
-      out += rect(18, 26, 44, 44, t.surface, {
-        rx: 10,
+      out += rect(24, 30, 52, 52, t.surface, {
+        rx: 4,
         stroke: t.surfaceBorder,
         cls: "pop",
         delay: 100,
       });
-      out += `<g class="fade" style="animation-delay:170ms"><g class="iconPulse">${linkIcon(
-        ctx,
-        name,
-        27,
-        35,
-        26,
-        t.accent
-      )}</g></g>`;
+      const icon = name === "email" ? linkIcon(ctx, name, 38, 44, 24, t.accent) : linkIcon(ctx, name, 36, 42, 28, t.accent);
+      out += `<g class="fade" style="animation-delay:170ms"><g class="iconPulse">${icon}</g></g>`;
 
-      out += txt(ctx, 72, 43, LINK_META[name]?.label ?? name, {
-        size: 17,
+      out += txt(ctx, 94, 49, LINK_META[name]?.label ?? name, {
+        size: 19,
         weight: 700,
         cls: "fade",
         delay: 200,
       });
-      out += txt(ctx, 72, 63, clipText(linkHandle(name, url), 26), {
-        size: 11.5,
+      out += txt(ctx, 94, 74, clipText(linkHandle(name, url), 34), {
+        size: 13.5,
         fill: t.secondary,
         cls: "fade",
         delay: 280,
       });
-      out += `<g class="fade" style="animation-delay:340ms"><g class="arrowPulse">${txt(ctx, 260, 43, "->", {
-        size: 12,
+      out += `<g class="fade" style="animation-delay:340ms"><g class="arrowPulse">${txt(ctx, 602, 52, "->", {
+        size: 15,
         weight: 700,
         fill: t.accent,
         anchor: "end",
       })}</g></g>`;
 
-      out += `<g clip-path="url(#linkClip)">${rect(0, 93, 280, 3, t.accent, {
+      out += `<g clip-path="url(#linkClip)">${rect(0, 109, 630, 3, t.accent, {
         cls: "growX",
         delay: 200,
       })}</g>`;
 
       return out;
     },
-    `<clipPath id="linkClip"><rect width="280" height="96" rx="10"/></clipPath>`
+    `<clipPath id="linkClip"><rect width="630" height="112" rx="4"/></clipPath>`
   );
 }
 
@@ -1921,27 +2067,27 @@ function buildNow(theme) {
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "Now", "status --watch / live from config.json");
+      out += head(ctx, "~/now", "status --watch");
 
       out += `<g class="fade" style="animation-delay:200ms">`;
-      out += `<circle class="statusPing" cx="1177" cy="36" r="3.5" fill="none" stroke="${t.accent}" stroke-width="1.3"/>`;
-      out += `<circle class="statusDot" cx="1177" cy="36" r="3.5" fill="${t.accent}"/>`;
-      out += txt(ctx, 1240, 40, "LIVE NOW", {
-        size: 8.5,
+      out += `<circle class="statusPing" cx="1168" cy="36" r="3.5" fill="none" stroke="${t.state}" stroke-width="1.3"/>`;
+      out += `<circle class="statusDot" cx="1168" cy="36" r="3.5" fill="${t.state}"/>`;
+      out += txt(ctx, 1240, 40.5, "LIVE NOW", {
+        size: 10.5,
         weight: 700,
-        fill: t.accent,
+        fill: t.state,
         anchor: "end",
         ls: 1.3,
       });
       out += `</g>`;
 
-      out += rect(32, 74, 1216, 108, t.surface, { rx: 8, stroke: t.surfaceBorder });
+      out += rect(32, 74, 1216, 108, t.surface, { rx: 4, stroke: t.surfaceBorder });
       out += line(50, 116, 1230, 116, t.surfaceBorder, { opacity: 0.6 });
       out += line(50, 146, 1230, 146, t.surfaceBorder, { opacity: 0.6 });
 
       if (!entries.length) {
         out += txt(ctx, 640, 134, "NO STATUS ENTRIES", {
-          size: 10,
+          size: 11,
           fill: t.secondary,
           anchor: "middle",
           ls: 1,
@@ -1953,21 +2099,23 @@ function buildNow(theme) {
         const start = 7 + index * 13;
         const end = start + 17;
         out += `<g class="fade" style="animation-delay:${120 + index * 100}ms">`;
-        out += rect(50, y - 15, 92, 22, t.card, { rx: 11, stroke: t.surfaceBorder });
-        out += txt(ctx, 96, y, String(entry.label ?? "").toUpperCase(), {
-          size: 8,
+        const label = String(entry.label ?? "").toUpperCase();
+        const pillW = Math.max(92, Math.round(label.length * 6.6 + 28));
+        out += rect(50, y - 15, pillW, 22, t.card, { rx: 11, stroke: t.surfaceBorder });
+        out += txt(ctx, 50 + pillW / 2, y, label, {
+          size: 9.5,
           weight: 700,
-          fill: t.accent,
+          fill: index === entries.length - 1 ? t.state : t.accent,
           anchor: "middle",
-          ls: 1,
+          ls: 0.8,
         });
         out += `</g>`;
         out += typedReveal(ctx, {
           id: `now${index}`,
-          x: 160,
+          x: 164,
           y,
           text: String(entry.value ?? ""),
-          size: 12.5,
+          size: 13.5,
           fill: t.text,
           start,
           end: Math.min(74, end),
@@ -1987,34 +2135,7 @@ function buildNow(theme) {
 /* ------------------------------------------------------------------ */
 
 function automationIcon(kind, x, y, size, fill) {
-  const scale = size / 24;
-  const paths = {
-    trigger: {
-      d: "M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z",
-      fill: true,
-    },
-    context: {
-      d: "M4 6.5c0-1.8 3.6-3.2 8-3.2s8 1.4 8 3.2-3.6 3.2-8 3.2S4 8.3 4 6.5zM4 6.5v11c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-11M4 12c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2",
-      fill: false,
-    },
-    reason: {
-      d: "M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2z",
-      fill: true,
-    },
-    act: {
-      d: "M14.5 6.2a4.2 4.2 0 0 0-5.1 5.1l-6 6a1.7 1.7 0 0 0 2.4 2.4l6-6a4.2 4.2 0 0 0 5.1-5.1l-2.4 2.4-2.3-2.3 2.3-2.5z",
-      fill: false,
-    },
-    ship: {
-      d: "M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z",
-      fill: false,
-    },
-  };
-  const icon = paths[kind] ?? paths.reason;
-  const stroke = icon.fill
-    ? ""
-    : ` stroke="${fill}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"`;
-  return `<path d="${icon.d}" fill="${icon.fill ? fill : "none"}"${stroke} transform="translate(${x} ${y}) scale(${scale})"/>`;
+  return pixelGlyph(PIXEL_ICONS[kind] ?? PIXEL_ICONS.reason, x, y, size, fill);
 }
 
 function buildAutomation(theme) {
@@ -2029,7 +2150,7 @@ function buildAutomation(theme) {
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "AI Automation", "event-driven pipelines / agents / 12s loop");
+      out += head(ctx, "~/automation", "event-driven pipelines / agents");
 
       const nodeW = 176;
       const nodeH = 88;
@@ -2039,47 +2160,47 @@ function buildAutomation(theme) {
       const startX = (1280 - total) / 2;
       const nodeY = 88;
       const iconKinds = ["trigger", "context", "reason", "act", "ship"];
-      const delays = pipeline.map((_, index) => (1 + index * 1.5) % 12);
+      const phases = pipeline.map((_, index) => loopDelay(0, index * SLOT));
 
       pipeline.forEach((step, index) => {
         const x = startX + index * (nodeW + gap);
-        out += rect(x, nodeY, nodeW, nodeH, t.surface, { rx: 10, stroke: t.surfaceBorder });
+        out += rect(x, nodeY, nodeW, nodeH, t.surface, { rx: 4, stroke: t.surfaceBorder });
         out += rect(x, nodeY, nodeW, nodeH, "none", {
-          rx: 10,
-          stroke: t.accent,
+          rx: 4,
+          stroke: t.state,
           sw: 1.5,
           cls: "flowPulse",
-          extra: `opacity="0" style="animation-delay:-${(12 - delays[index]).toFixed(1)}s"`,
+          extra: `opacity="0" style="animation-delay:${phases[index]}"`,
         });
-        out += txt(ctx, x + 14, nodeY + 22, String(index + 1).padStart(2, "0"), {
-          size: 8,
+        out += txt(ctx, x + 14, nodeY + 23, String(index + 1).padStart(2, "0"), {
+          size: 9.5,
           fill: t.secondary,
           ls: 1,
         });
         out += `<g opacity=".9">${automationIcon(
           iconKinds[index] ?? "reason",
-          x + nodeW - 32,
+          x + nodeW - 34,
           nodeY + 14,
-          18,
+          20,
           t.accent
         )}</g>`;
-        out += txt(ctx, x + 14, nodeY + 49, clipText(step.label, 14).toUpperCase(), {
-          size: 11.5,
+        out += txt(ctx, x + 14, nodeY + 51, clipText(step.label, 14).toUpperCase(), {
+          size: 13.5,
           weight: 700,
         });
-        out += txt(ctx, x + 14, nodeY + 67, clipText(step.note ?? "", 24), {
-          size: 8.2,
+        out += txt(ctx, x + 14, nodeY + 70, clipText(step.note ?? "", 24), {
+          size: 10,
           fill: t.secondary,
         });
 
         if (index < pipeline.length - 1) {
           const cx = x + nodeW;
           out += line(cx + 4, nodeY + 44, cx + gap - 6, nodeY + 44, t.accent, {
-            sw: 1.2,
-            opacity: 0.45,
+            sw: 1.4,
+            opacity: 0.5,
           });
-          out += `<path d="M${cx + gap - 7} ${nodeY + 40}l5 4-5 4z" fill="${t.accent}" opacity=".7"/>`;
-          out += `<circle class="flowPacket" cx="${cx + 7}" cy="${nodeY + 44}" r="3.2" fill="${t.bright}" opacity="0" style="animation-delay:-${(12 - delays[index]).toFixed(1)}s"/>`;
+          out += `<path d="M${cx + gap - 7} ${nodeY + 40}l5 4-5 4z" fill="${t.accent}" opacity=".8"/>`;
+          out += `<circle class="flowPacket" cx="${cx + 7}" cy="${nodeY + 44}" r="3.6" fill="${t.state}" opacity="0" style="animation-delay:${loopDelay(0, index * SLOT + 0.5)}"/>`;
         }
       });
 
@@ -2090,30 +2211,30 @@ function buildAutomation(theme) {
         const loopY = nodeY + nodeH + 26;
         out += `<path class="flowLoop" d="M${lastX} ${nodeY + nodeH}V${loopY - 8}Q${lastX} ${loopY} ${lastX - 8} ${loopY}H${firstX + 8}Q${firstX} ${loopY} ${firstX} ${loopY - 8}V${nodeY + nodeH}" fill="none" stroke="${t.accent}" stroke-width="1.2" stroke-dasharray="3 9" opacity=".5"/>`;
         out += `<path d="M${firstX - 4} ${nodeY + nodeH + 8}l4-7 4 7z" fill="${t.accent}" opacity=".7"/>`;
-        out += txt(ctx, 640, loopY + 15, "RETRY / SCHEDULE / LOOP", {
-          size: 7.5,
+        out += txt(ctx, 640, loopY + 16, "RETRY / SCHEDULE / LOOP", {
+          size: 9.5,
           fill: t.secondary,
           anchor: "middle",
-          ls: 1.2,
+          ls: 1,
         });
       }
 
       // Capability chips.
       if (tags.length) {
-        const chipH = 22;
-        const chipY = 236;
-        const widths = tags.map((tag) => Math.round(String(tag).length * 4.9 + 30));
+        const chipH = 24;
+        const chipY = 240;
+        const widths = tags.map((tag) => Math.round(String(tag).length * 6 + 32));
         const totalW = widths.reduce((sum, width) => sum + width, 0) + (tags.length - 1) * 10;
         let cx = (1280 - totalW) / 2;
         tags.forEach((tag, index) => {
           const width = widths[index];
-          out += rect(cx, chipY, width, chipH, t.card, { rx: 11, stroke: t.surfaceBorder });
-          out += `<circle cx="${cx + 11}" cy="${chipY + 11}" r="2.6" fill="${t.accent}"/>`;
-          out += txt(ctx, cx + 20, chipY + 14.5, String(tag).toUpperCase(), {
-            size: 7.5,
+          out += rect(cx, chipY, width, chipH, t.card, { rx: 12, stroke: t.surfaceBorder });
+          out += `<circle cx="${cx + 12}" cy="${chipY + 12}" r="2.8" fill="${t.accent}"/>`;
+          out += txt(ctx, cx + 22, chipY + 16, String(tag).toUpperCase(), {
+            size: 9.5,
             weight: 700,
             fill: t.secondary,
-            ls: 0.8,
+            ls: 0.6,
           });
           cx += width + 10;
         });
@@ -2124,9 +2245,9 @@ function buildAutomation(theme) {
     "",
     `
 .flowPulse{animation:flowPulse 12s ease-in-out infinite both}
-@keyframes flowPulse{0%,7%{opacity:0}9%,18%{opacity:1}23%,100%{opacity:0}}
+@keyframes flowPulse{0%,14%{opacity:1}18%,100%{opacity:0}}
 .flowPacket{animation:flowPacket 12s linear infinite both}
-@keyframes flowPacket{0%,1%{transform:translateX(0);opacity:0}2%{opacity:1}6%{transform:translateX(34px);opacity:1}7%,100%{transform:translateX(34px);opacity:0}}
+@keyframes flowPacket{0%{transform:translateX(0);opacity:1}8%,100%{transform:translateX(34px);opacity:0}}
 .flowLoop{animation:flowLoop 12s linear infinite both}
 @keyframes flowLoop{to{stroke-dashoffset:-160}}
 `
@@ -2149,30 +2270,30 @@ function buildAgent(theme) {
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "Agent Run", "agent.log --follow / reference workflow");
+      out += head(ctx, "~/agent", "reference workflow");
 
       // Terminal panel.
-      out += rect(32, 76, 760, 146, t.surface, { rx: 8, stroke: t.surfaceBorder });
+      out += rect(32, 76, 760, 146, t.surface, { rx: 4, stroke: t.surfaceBorder });
       out += line(32, 106, 792, 106, t.surfaceBorder);
       [t.squares[3], t.squares[2], t.squares[1]].forEach((fill, index) => {
         out += `<circle cx="${50 + index * 18}" cy="91" r="4" fill="${fill}"/>`;
       });
-      out += txt(ctx, 106, 95, "agent@workflow: ~/run", { size: 9, fill: t.secondary });
-      out += `<circle class="statusDot" cx="724" cy="91" r="3" fill="${t.accent}"/>`;
-      out += txt(ctx, 734, 95, "STREAM", {
-        size: 7.5,
+      out += txt(ctx, 106, 96, "agent@workflow: ~/run", { size: 10.5, fill: t.secondary });
+      out += `<circle class="statusDot" cx="716" cy="91" r="3" fill="${t.state}"/>`;
+      out += txt(ctx, 726, 96, "STREAM", {
+        size: 9.5,
         weight: 700,
-        fill: t.accent,
+        fill: t.state,
         ls: 1,
       });
 
-      out += txt(ctx, 48, 126, "$", { size: 11.5, weight: 700, fill: t.accent });
+      out += txt(ctx, 48, 129, "$", { size: 13, weight: 700, fill: t.accent });
       out += typedReveal(ctx, {
         id: "agentcmd",
         x: 64,
-        y: 126,
+        y: 129,
         text: "agent run --workflow inbox-ops",
-        size: 11.5,
+        size: 13,
         fill: t.text,
         start: 4,
         end: 15,
@@ -2182,43 +2303,44 @@ function buildAgent(theme) {
       });
 
       steps.forEach((step, index) => {
-        const y = 148 + index * 18;
+        const y = 151 + index * 18.5;
         out += `<g class="fade" style="animation-delay:${300 + index * 120}ms">`;
-        out += `<circle cx="54" cy="${y - 4}" r="3.4" fill="${t.accent}"/>`;
-        out += txt(ctx, 66, y, String(step.label ?? "").toUpperCase(), {
-          size: 9,
+        out += `<circle cx="54" cy="${y - 4}" r="3.6" fill="${t.accent}" class="agentStep" style="animation-delay:${loopDelay(0, index * SLOT)}"/>`;
+        out += txt(ctx, 67, y, String(step.label ?? "").toUpperCase(), {
+          size: 10.5,
           weight: 700,
           fill: t.accent,
         });
-        out += txt(ctx, 156, y, clipText(step.value ?? "", 82), {
-          size: 10.2,
-          fill: t.secondary,
+        out += txt(ctx, 158, y, clipText(step.value ?? "", 80), {
+          size: 12.5,
+          fill: t.text,
         });
         out += `</g>`;
       });
 
-      out += rect(48, 214, 728, 4, t.surfaceBorder, { rx: 2 });
-      out += rect(48, 214, 728, 4, t.accent, { rx: 2, cls: "agentBar" });
+      out += rect(48, 216, 728, 4, t.surfaceBorder, { rx: 2 });
+      out += rect(48, 216, 728, 4, t.accent, { rx: 2, cls: "agentBar" });
 
       // Toolbelt panel.
-      out += rect(816, 76, 432, 146, t.surface, { rx: 8, stroke: t.surfaceBorder });
-      out += txt(ctx, 834, 98, "TOOLBELT", { size: 9, weight: 700, ls: 1.5 });
-      out += txt(ctx, 1230, 98, `${tools.length} CONNECTED`, {
-        size: 7.5,
+      out += rect(816, 76, 432, 146, t.surface, { rx: 4, stroke: t.surfaceBorder });
+      out += txt(ctx, 834, 99, "TOOLBELT", { size: 10.5, weight: 700, ls: 1.4 });
+      out += `<circle class="statusDot" cx="1153" cy="95" r="2.6" fill="${t.state}"/>`;
+      out += txt(ctx, 1230, 99, `${tools.length} CONNECTED`, {
+        size: 9.5,
         fill: t.secondary,
         anchor: "end",
-        ls: 0.8,
+        ls: 0.6,
       });
       tools.forEach((tool, index) => {
         const col = index % 2;
         const row = Math.floor(index / 2);
         const x = 834 + col * 202;
-        const y = 112 + row * 36;
+        const y = 111 + row * 36;
         out += `<g class="fade" style="animation-delay:${360 + index * 90}ms">`;
-        out += rect(x, y, 190, 30, t.card, { rx: 6, stroke: t.surfaceBorder });
-        out += `<g opacity=".95">${stackIcon(ctx, tool, x + 10, y + 8, 14, t.accent)}</g>`;
-        out += txt(ctx, x + 32, y + 19.5, clipText(tool, 13), { size: 9, weight: 700 });
-        out += `<circle cx="${x + 176}" cy="${y + 15}" r="2.4" fill="${t.accent}" opacity=".8"/>`;
+        out += rect(x, y, 190, 30, t.card, { rx: 4, stroke: t.surfaceBorder });
+        out += `<g opacity=".95">${stackIcon(ctx, tool, x + 10, y + 7, 16, t.accent)}</g>`;
+        out += txt(ctx, x + 34, y + 20, clipText(tool, 13), { size: 11, weight: 700 });
+        out += `<circle cx="${x + 176}" cy="${y + 15}" r="2.6" fill="${t.accent}" opacity=".8"/>`;
         out += `</g>`;
       });
 
@@ -2227,7 +2349,9 @@ function buildAgent(theme) {
     "",
     `
 .agentBar{transform-box:fill-box;transform-origin:left;animation:agentBar 12s ease-in-out infinite both}
-@keyframes agentBar{0%{transform:scaleX(0)}4%,88%{transform:scaleX(1)}94%,100%{transform:scaleX(0)}}
+@keyframes agentBar{0%,86%{transform:scaleX(1)}92%{transform:scaleX(0)}96%,100%{transform:scaleX(1)}}
+.agentStep{animation:agentStep 12s ease-in-out infinite both}
+@keyframes agentStep{0%,14%{opacity:1}18%,100%{opacity:.5}}
 `
   );
 }
@@ -2237,23 +2361,8 @@ function buildAgent(theme) {
 /* ------------------------------------------------------------------ */
 
 function blueprintIcon(kind, x, y, size, fill) {
-  const scale = size / 24;
-  const stroke = `fill="none" stroke="${fill}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
-  let inner = "";
-  if (kind === "inbox") {
-    inner =
-      `<rect x="3.5" y="6" width="17" height="12.5" rx="2" ${stroke}/>` +
-      `<path d="M4 8l8 5.5L20 8" ${stroke}/>`;
-  } else if (kind === "lead") {
-    inner = `<path d="M3.5 5h17l-6.4 7.6v6.2l-4.2-2.2v-4L3.5 5z" ${stroke}/>`;
-  } else if (kind === "report") {
-    inner = `<path d="M4 20h16M7 20v-6M12 20V9M17 20V5" ${stroke}/>`;
-  } else {
-    inner =
-      `<path d="M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4" ${stroke}/>` +
-      `<path d="M9 12h6M9 15.5h4.5" ${stroke}/>`;
-  }
-  return `<g transform="translate(${x} ${y}) scale(${scale})">${inner}</g>`;
+  const glyph = kind === "rag" ? PIXEL_ICONS.ragdoc : PIXEL_ICONS[kind] ?? PIXEL_ICONS.ragdoc;
+  return pixelGlyph(glyph, x, y, size, fill);
 }
 
 function buildBlueprints(theme) {
@@ -2261,86 +2370,86 @@ function buildBlueprints(theme) {
   card(
     "17-blueprints",
     1280,
-    268,
+    300,
     theme,
     `Workflow blueprints: ${items.map((item) => item.title).join(", ")} with animated step flows`,
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "Workflow Blueprints", "concrete AI automation use cases / 4 plays");
+      out += head(ctx, "~/blueprints", "4 automation plays");
 
       items.forEach((item, index) => {
         const x = 36 + index * 306;
-        const y = 84;
+        const y = 82;
         const w = 290;
-        const h = 158;
-        const delay = (1 + index * 1.5) % 12;
-        const startStyle = `animation-delay:${(delay - 12).toFixed(2)}s`;
+        const h = 190;
+        const delay = loopDelay(0, index * SLOT);
+        const startStyle = `animation-delay:${delay}`;
 
-        out += rect(x, y, w, h, t.surface, { rx: 10, stroke: t.surfaceBorder });
+        out += rect(x, y, w, h, t.surface, { rx: 4, stroke: t.surfaceBorder });
         out += rect(x, y, w, h, "none", {
-          rx: 10,
-          stroke: t.accent,
+          rx: 4,
+          stroke: t.state,
           sw: 1.5,
           cls: "bpPulse",
           extra: `opacity="0" style="${startStyle}"`,
         });
 
-        out += rect(x + 16, y + 14, 30, 30, t.card, { rx: 8, stroke: t.surfaceBorder });
+        out += rect(x + 14, y + 14, 38, 38, t.card, { rx: 4, stroke: t.surfaceBorder });
         out += `<g class="bpIcon" style="${startStyle}">${blueprintIcon(
           item.icon,
-          x + 23,
+          x + 21,
           y + 21,
-          16,
+          24,
           t.accent
         )}</g>`;
 
-        out += txt(ctx, x + w - 16, y + 25, String(index + 1).padStart(2, "0"), {
-          size: 8,
+        out += txt(ctx, x + w - 14, y + 27, String(index + 1).padStart(2, "0"), {
+          size: 10,
           fill: t.secondary,
           anchor: "end",
           ls: 1,
         });
         out += txt(
           ctx,
-          x + w - 16,
-          y + 39,
+          x + w - 14,
+          y + 43,
           clipText((item.stack ?? []).join(" + ").toUpperCase(), 22),
           {
-            size: 6.4,
+            size: 9,
             weight: 700,
             fill: t.accent,
             anchor: "end",
-            ls: 0.4,
+            ls: 0.2,
           }
         );
 
-        out += txt(ctx, x + 16, y + 64, clipText(String(item.title ?? "").toUpperCase(), 22), {
-          size: 11.5,
+        out += txt(ctx, x + 14, y + 74, clipText(String(item.title ?? "").toUpperCase(), 22), {
+          size: 13.5,
           weight: 700,
-          ls: 0.4,
+          ls: 0.3,
         });
 
-        const lines = wrapText(item.note ?? "", 52, 2);
+        const lines = wrapText(item.note ?? "", 38, 2);
         lines.forEach((lineText, lineIndex) => {
-          out += txt(ctx, x + 16, y + 80 + lineIndex * 13, lineText, {
-            size: 8,
+          out += txt(ctx, x + 14, y + 93 + lineIndex * 16, lineText, {
+            size: 11,
             fill: t.secondary,
           });
         });
 
         const steps = (item.steps ?? []).slice(0, 4);
-        const nodeY = y + 112;
-        const firstX = x + 40;
-        const lastX = x + w - 40;
+        const nodeY = y + 139;
+        const firstX = x + 42;
+        const lastX = x + w - 42;
         if (steps.length > 1) {
           const gap = (lastX - firstX) / (steps.length - 1);
           for (let s = 0; s < steps.length - 1; s++) {
-            out += `<line x1="${(firstX + s * gap + 9).toFixed(1)}" y1="${nodeY}" x2="${(
+            out += `<line x1="${(firstX + s * gap + 10).toFixed(1)}" y1="${nodeY}" x2="${(
               firstX +
               (s + 1) * gap -
-              9
-            ).toFixed(1)}" y2="${nodeY}" stroke="${t.accent}" stroke-width="1" stroke-dasharray="2 4" opacity=".45"/>`;
+              10
+            ).toFixed(1)}" y2="${nodeY}" stroke="${t.accent}" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/>`;
           }
         }
         steps.forEach((step, s) => {
@@ -2348,20 +2457,20 @@ function buildBlueprints(theme) {
             steps.length > 1 ? firstX + s * ((lastX - firstX) / (steps.length - 1)) : x + w / 2;
           const level = Math.min(s, 3);
           out += `<g class="bpStep${level}" style="${startStyle}">`;
-          out += `<circle cx="${cx.toFixed(1)}" cy="${nodeY}" r="5.5" fill="${t.card}" stroke="${t.accent}" stroke-width="1.4"/>`;
-          out += `<circle cx="${cx.toFixed(1)}" cy="${nodeY}" r="2.1" fill="${t.accent}"/>`;
+          out += `<circle cx="${cx.toFixed(1)}" cy="${nodeY}" r="6" fill="${t.card}" stroke="${t.accent}" stroke-width="1.5"/>`;
+          out += `<circle cx="${cx.toFixed(1)}" cy="${nodeY}" r="2.4" fill="${t.accent}"/>`;
           out += `</g>`;
-          out += txt(ctx, cx, nodeY + 19, clipText(String(step ?? "").toUpperCase(), 10), {
-            size: 6.3,
+          out += txt(ctx, cx, nodeY + 21, clipText(String(step ?? "").toUpperCase(), 10), {
+            size: 9.6,
             weight: 700,
             fill: t.secondary,
             anchor: "middle",
-            ls: 0.2,
+            ls: 0.1,
           });
         });
 
-        out += rect(x + 16, y + 142, w - 32, 3, t.surfaceBorder, { rx: 1.5 });
-        out += rect(x + 16, y + 142, w - 32, 3, t.accent, {
+        out += rect(x + 14, y + 176, w - 28, 3, t.surfaceBorder, { rx: 1.5 });
+        out += rect(x + 14, y + 176, w - 28, 3, t.accent, {
           rx: 1.5,
           cls: "bpBar",
           extra: `style="${startStyle}"`,
@@ -2373,20 +2482,20 @@ function buildBlueprints(theme) {
     "",
     `
 .bpPulse{animation:bpPulse 12s ease-in-out infinite both}
-@keyframes bpPulse{0%,3%{opacity:0}7%,24%{opacity:1}30%,100%{opacity:0}}
+@keyframes bpPulse{0%,10%{opacity:1}14%,100%{opacity:0}}
 .bpIcon{transform-box:fill-box;transform-origin:center;animation:bpIcon 12s ease-in-out infinite both}
-@keyframes bpIcon{0%,4%{transform:translateY(0)}9%{transform:translateY(-2.5px)}15%,100%{transform:translateY(0)}}
+@keyframes bpIcon{0%,2%{transform:translateY(0)}5%,8%{transform:translateY(-2.5px)}11%,100%{transform:translateY(0)}}
 .bpStep0,.bpStep1,.bpStep2,.bpStep3{transform-box:fill-box;transform-origin:center;animation-duration:12s;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-fill-mode:both}
 .bpStep0{animation-name:bpStep0}
 .bpStep1{animation-name:bpStep1}
 .bpStep2{animation-name:bpStep2}
 .bpStep3{animation-name:bpStep3}
-@keyframes bpStep0{0%,5%{opacity:.4;transform:scale(.82)}7%,25%{opacity:1;transform:scale(1.14)}28%,100%{opacity:.4;transform:scale(.82)}}
-@keyframes bpStep1{0%,10%{opacity:.4;transform:scale(.82)}12%,25%{opacity:1;transform:scale(1.14)}28%,100%{opacity:.4;transform:scale(.82)}}
-@keyframes bpStep2{0%,15%{opacity:.4;transform:scale(.82)}17%,25%{opacity:1;transform:scale(1.14)}28%,100%{opacity:.4;transform:scale(.82)}}
-@keyframes bpStep3{0%,20%{opacity:.4;transform:scale(.82)}22%,26%{opacity:1;transform:scale(1.14)}29%,100%{opacity:.4;transform:scale(.82)}}
+@keyframes bpStep0{0%,4%{opacity:1;transform:scale(1.16)}7%,100%{opacity:.5;transform:scale(.9)}}
+@keyframes bpStep1{0%,3%{opacity:.5;transform:scale(.9)}5%,7%{opacity:1;transform:scale(1.16)}10%,100%{opacity:.5;transform:scale(.9)}}
+@keyframes bpStep2{0%,6%{opacity:.5;transform:scale(.9)}8%,10%{opacity:1;transform:scale(1.16)}13%,100%{opacity:.5;transform:scale(.9)}}
+@keyframes bpStep3{0%,9%{opacity:.5;transform:scale(.9)}11%,13%{opacity:1;transform:scale(1.16)}16%,100%{opacity:.5;transform:scale(.9)}}
 .bpBar{transform-box:fill-box;transform-origin:left;animation:bpBar 12s ease-in-out infinite both}
-@keyframes bpBar{0%,3%{transform:scaleX(0)}26%{transform:scaleX(1)}31%,100%{transform:scaleX(0)}}
+@keyframes bpBar{0%{transform:scaleX(0)}11%,100%{transform:scaleX(1)}}
 `
   );
 }
@@ -2396,26 +2505,7 @@ function buildBlueprints(theme) {
 /* ------------------------------------------------------------------ */
 
 function datacloudIcon(kind, x, y, size, fill) {
-  const scale = size / 24;
-  const stroke = `fill="none" stroke="${fill}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"`;
-  let inner = "";
-  if (kind === "ingest") {
-    inner = `<path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M4 20h16" ${stroke}/>`;
-  } else if (kind === "store") {
-    inner =
-      `<ellipse cx="12" cy="6" rx="7.5" ry="3" ${stroke}/>` +
-      `<path d="M4.5 6v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6M4.5 12v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6" ${stroke}/>`;
-  } else if (kind === "process") {
-    inner =
-      `<rect x="8" y="8" width="8" height="8" rx="1.5" ${stroke}/>` +
-      `<path d="M10 4v4M14 4v4M10 16v4M14 16v4M4 10h4M4 14h4M16 10h4M16 14h4" ${stroke}/>`;
-  } else {
-    inner =
-      `<path d="M4 20V4M4 20h16" ${stroke}/>` +
-      `<path d="M8 16v-5M12 16V8M16 16v-8" ${stroke}/>` +
-      `<path d="M8 9l4-3 4 1" ${stroke}/>`;
-  }
-  return `<g transform="translate(${x} ${y}) scale(${scale})">${inner}</g>`;
+  return pixelGlyph(PIXEL_ICONS[kind] ?? PIXEL_ICONS.process, x, y, size, fill);
 }
 
 function buildDatacloud(theme) {
@@ -2432,7 +2522,7 @@ function buildDatacloud(theme) {
     (ctx) => {
       const t = ctx.theme;
       let out = cardBase(ctx);
-      out += head(ctx, "Big Data & Cloud", "data pipelines / cloud-native infrastructure / 12s loop");
+      out += head(ctx, "~/bigdata", "streaming / warehouse / cloud");
 
       const nodeW = 256;
       const nodeH = 92;
@@ -2442,80 +2532,73 @@ function buildDatacloud(theme) {
       const startX = (1280 - total) / 2;
       const nodeY = 84;
       const iconKinds = ["ingest", "store", "process", "serve"];
-      const delays = pipeline.map((_, index) => (1 + index * 1.5) % 12);
 
       pipeline.forEach((step, index) => {
         const x = startX + index * (nodeW + gap);
-        out += rect(x, nodeY, nodeW, nodeH, t.surface, { rx: 10, stroke: t.surfaceBorder });
+        out += rect(x, nodeY, nodeW, nodeH, t.surface, { rx: 4, stroke: t.surfaceBorder });
         out += rect(x, nodeY, nodeW, nodeH, "none", {
-          rx: 10,
-          stroke: t.accent,
+          rx: 4,
+          stroke: t.state,
           sw: 1.5,
           cls: "dcPulse",
-          extra: `opacity="0" style="animation-delay:-${(12 - delays[index]).toFixed(1)}s"`,
+          extra: `opacity="0" style="animation-delay:${loopDelay(0, index * SLOT)}"`,
         });
-        out += txt(ctx, x + 14, nodeY + 21, String(index + 1).padStart(2, "0"), {
-          size: 8,
+        out += txt(ctx, x + 15, nodeY + 23, String(index + 1).padStart(2, "0"), {
+          size: 10,
           fill: t.secondary,
           ls: 1,
         });
         out += `<g opacity=".9">${datacloudIcon(
           iconKinds[index] ?? "process",
-          x + nodeW - 30,
+          x + nodeW - 34,
           nodeY + 12,
-          17,
+          20,
           t.accent
         )}</g>`;
-        out += txt(ctx, x + 14, nodeY + 50, clipText(String(step.label ?? "").toUpperCase(), 22), {
-          size: 12.5,
+        out += txt(ctx, x + 15, nodeY + 52, clipText(String(step.label ?? "").toUpperCase(), 22), {
+          size: 14,
           weight: 700,
           ls: 0.3,
         });
-        out += txt(ctx, x + 14, nodeY + 70, clipText(step.note ?? "", 44), {
-          size: 8.2,
+        out += txt(ctx, x + 15, nodeY + 72, clipText(step.note ?? "", 38), {
+          size: 10.5,
           fill: t.secondary,
         });
 
         if (index < pipeline.length - 1) {
           const cx = x + nodeW;
           out += line(cx + 5, nodeY + 46, cx + gap - 6, nodeY + 46, t.accent, {
-            sw: 1.2,
-            opacity: 0.45,
+            sw: 1.4,
+            opacity: 0.5,
           });
-          out += `<path d="M${cx + gap - 7} ${nodeY + 42}l5 4-5 4z" fill="${t.accent}" opacity=".7"/>`;
-          out += `<circle class="dcPacket" cx="${cx + 7}" cy="${nodeY + 46}" r="3.2" fill="${t.bright}" opacity="0" style="animation-delay:-${(12 - delays[index]).toFixed(1)}s"/>`;
+          out += `<path d="M${cx + gap - 7} ${nodeY + 42}l5 4-5 4z" fill="${t.accent}" opacity=".8"/>`;
+          out += `<circle class="dcPacket" cx="${cx + 7}" cy="${nodeY + 46}" r="3.6" fill="${t.state}" opacity="0" style="animation-delay:${loopDelay(0, index * SLOT + 0.5)}"/>`;
         }
       });
 
       if (tools.length) {
         out += txt(ctx, 51, 212, "DATA + CLOUD STACK", {
-          size: 8,
+          size: 9.5,
           weight: 700,
           fill: t.accent,
-          ls: 1.5,
-        });
-        out += txt(ctx, 1229, 212, "streaming / warehouse / orchestration / IaC", {
-          size: 7.5,
-          fill: t.secondary,
-          anchor: "end",
-          ls: 0.6,
+          ls: 1.4,
         });
 
-        const chipH = 30;
-        const chipY = 224;
-        const widths = tools.map((tool) => Math.round(String(tool).length * 4.9 + 54));
+        const chipH = 36;
+        const chipY = 222;
+        const widths = tools.map((tool) => Math.round(String(tool).length * 6.3 + 60));
         const totalW = widths.reduce((sum, width) => sum + width, 0) + (tools.length - 1) * 10;
         let cx = (1280 - totalW) / 2;
         tools.forEach((tool, index) => {
           const width = widths[index];
           out += `<g class="fade" style="animation-delay:${400 + index * 70}ms">`;
-          out += rect(cx, chipY, width, chipH, t.card, { rx: 15, stroke: t.surfaceBorder });
-          out += `<g opacity=".95">${stackIcon(ctx, tool, cx + 12, chipY + 8, 14, t.accent)}</g>`;
-          out += txt(ctx, cx + 33, chipY + 19.5, clipText(tool, 15), {
-            size: 8,
+          out += rect(cx, chipY, width, chipH, t.card, { rx: 18, stroke: t.surfaceBorder });
+          out += `<g opacity=".95">${stackIcon(ctx, tool, cx + 13, chipY + 9, 18, t.accent)}</g>`;
+          out += txt(ctx, cx + 37, chipY + 23, clipText(tool, 16), {
+            size: 10.5,
             weight: 700,
           });
-          out += `<circle class="statusDot" cx="${cx + width - 12}" cy="${chipY + 15}" r="2.4" fill="${t.accent}" style="animation-delay:-${(index * 0.23).toFixed(2)}s"/>`;
+          out += `<circle class="statusDot" cx="${cx + width - 14}" cy="${chipY + 18}" r="3" fill="${t.accent}" style="animation-delay:-${(index * 0.23).toFixed(2)}s"/>`;
           out += `</g>`;
           cx += width + 10;
         });
@@ -2526,9 +2609,9 @@ function buildDatacloud(theme) {
     "",
     `
 .dcPulse{animation:dcPulse 12s ease-in-out infinite both}
-@keyframes dcPulse{0%,7%{opacity:0}9%,18%{opacity:1}23%,100%{opacity:0}}
+@keyframes dcPulse{0%,14%{opacity:1}18%,100%{opacity:0}}
 .dcPacket{animation:dcPacket 12s linear infinite both}
-@keyframes dcPacket{0%,1%{transform:translateX(0);opacity:0}2%{opacity:1}6%{transform:translateX(36px);opacity:1}7%,100%{transform:translateX(36px);opacity:0}}
+@keyframes dcPacket{0%{transform:translateX(0);opacity:1}8%,100%{transform:translateX(42px);opacity:0}}
 `
   );
 }
@@ -2573,13 +2656,13 @@ function buildFooter(theme) {
     const t = ctx.theme;
     let out = cardBase(ctx);
 
-    out += txt(ctx, 32, 44, "$", { size: 13.5, weight: 700, fill: t.accent, cls: "fade", delay: 80 });
+    out += txt(ctx, 32, 45, "$", { size: 14.5, weight: 700, fill: t.accent, cls: "fade", delay: 80 });
     out += typedReveal(ctx, {
       id: "push",
       x: 52,
-      y: 44,
+      y: 45,
       text: "git push origin main",
-      size: 13.5,
+      size: 14.5,
       fill: t.text,
       start: 6,
       end: 18,
@@ -2591,53 +2674,46 @@ function buildFooter(theme) {
     for (let index = 0; index < 30; index++) {
       const x = 32 + index * 22;
       out += rect(x, 60, 18, 18, t.squares[0], {
-        rx: 3,
+        rx: 2,
         stroke: t.surfaceBorder,
         cls: "fade",
         delay: 180 + index * 10,
       });
       out += rect(x, 60, 18, 18, t.accent, {
-        rx: 3,
+        rx: 2,
         cls: "barFill",
-        delay: 430 + index * 30,
+        delay: -Math.round((12 - (0.43 + index * 0.03)) * 1000),
       });
     }
 
     out += `<g class="fade" style="animation-delay:1900ms">`;
-    out += checkIcon(720, 63, 14, t.accent);
-    out += txt(ctx, 742, 76, "Everything up-to-date", { size: 12.5, weight: 700 });
+    out += checkIcon(720, 62, 16, t.accent);
+    out += txt(ctx, 744, 76, "Everything up-to-date", { size: 14, weight: 700 });
     out += `</g>`;
-    out += rect(742 + 21 * 12.5 * 0.602 + 12, 63, 7, 14, t.accent, {
+    out += rect(744 + 21 * 14 * 0.602 + 10, 62, 8, 15, t.accent, {
       cls: "footerCursor",
       opacity: 0,
     });
 
     out += txt(ctx, 1248, 76, "main -> main", {
-      size: 9.5,
+      size: 10.5,
       fill: t.secondary,
       anchor: "end",
       cls: "fade",
       delay: 2000,
     });
 
-    out += txt(ctx, 32, 104, "nothing to commit, working tree clean", {
-      size: 9.5,
+    out += txt(ctx, 32, 106, "nothing to commit, working tree clean", {
+      size: 11,
       fill: t.secondary,
       cls: "fade",
       delay: 2100,
-    });
-    out += txt(ctx, 1248, 104, "source: profile/config.json", {
-      size: 9,
-      fill: t.secondary,
-      anchor: "end",
-      cls: "fade",
-      delay: 2200,
     });
 
     return out;
   }, "", `
 .barFill{animation:barFill 12s linear infinite both}
-@keyframes barFill{0%{opacity:0}3%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes barFill{0%{opacity:.25}6%,100%{opacity:1}}
 .footerCursor{animation:footerCursor 12s steps(1,end) infinite both}
 @keyframes footerCursor{0%,17%{opacity:0}19%,23%{opacity:1}25%,29%{opacity:0}31%,35%{opacity:1}37%,41%{opacity:0}43%,47%{opacity:1}49%,100%{opacity:0}}
 `);
@@ -2862,18 +2938,21 @@ blocks.push(
   )
 );
 
-const linksRow = linkEntries
-  .map(([name, url]) => {
-    const label = LINK_META[name]?.label ?? name;
-    return `<a href="${url}">${pictureBlock(
-      `8-links-${name}`,
-      `${label} - ${linkHandle(name, url)}`,
-      "23%",
-      true
-    )}</a>`;
-  })
-  .join(" ");
-blocks.push(linksRow);
+for (let index = 0; index < linkEntries.length; index += 2) {
+  const pair = linkEntries
+    .slice(index, index + 2)
+    .map(([name, url]) => {
+      const label = LINK_META[name]?.label ?? name;
+      return `<a href="${url}">${pictureBlock(
+        `8-links-${name}`,
+        `${label} - ${linkHandle(name, url)}`,
+        "49%",
+        true
+      )}</a>`;
+    })
+    .join(" ");
+  blocks.push(pair);
+}
 
 blocks.push(
   pictureBlock(
