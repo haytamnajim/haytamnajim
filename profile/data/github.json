@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-27T22:35:43.061Z",
+  "fetchedAt": "2026-12-28T09:00:05.314Z",
   "profile": {
     "name": "Haitam Najim ",
     "bio": "Full-Stack Developer & AI Workflow Automation Builder",
@@ -15,15 +15,11 @@
   "totalStars": 8,
   "totalRepos": 18,
   "contributionCalendar": {
-    "totalContributions": 49855,
+    "totalContributions": 50041,
     "weeks": [
       {
-        "firstDay": "2025-12-28",
+        "firstDay": "2025-12-29",
         "contributionDays": [
-          {
-            "date": "2025-12-28",
-            "contributionCount": 0
-          },
           {
             "date": "2025-12-29",
             "contributionCount": 0
@@ -1738,7 +1734,11 @@
         "contributionDays": [
           {
             "date": "2026-12-27",
-            "contributionCount": 656
+            "contributionCount": 842
+          },
+          {
+            "date": "2026-12-28",
+            "contributionCount": 0
           }
         ]
       }
@@ -1755,7 +1755,7 @@
     },
     {
       "name": "JavaScript",
-      "size": 5232156
+      "size": 5231095
     },
     {
       "name": "CSS",
@@ -1820,6 +1820,43 @@
   ],
   "repositories": [
     {
+      "name": "Email_tracker",
+      "description": "",
+      "url": "https://github.com/haytamnajim/Email_tracker",
+      "primaryLanguage": {
+        "name": "HTML",
+        "color": "#e34c26"
+      },
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "HTML",
+          "size": 563666,
+          "color": "#e34c26"
+        },
+        {
+          "name": "TypeScript",
+          "size": 504370,
+          "color": "#3178c6"
+        },
+        {
+          "name": "JavaScript",
+          "size": 29166,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "size": 13499,
+          "color": "#663399"
+        },
+        {
+          "name": "Standard ML",
+          "size": 536,
+          "color": "#dc566d"
+        }
+      ]
+    },
+    {
       "name": "haytamnajim",
       "description": "",
       "url": "https://github.com/haytamnajim/haytamnajim",
@@ -1831,7 +1868,7 @@
       "languages": [
         {
           "name": "JavaScript",
-          "size": 120168,
+          "size": 119107,
           "color": "#f1e05a"
         }
       ]
@@ -2026,43 +2063,6 @@
           "name": "HTML",
           "size": 2202,
           "color": "#e34c26"
-        }
-      ]
-    },
-    {
-      "name": "Email_tracker",
-      "description": "",
-      "url": "https://github.com/haytamnajim/Email_tracker",
-      "primaryLanguage": {
-        "name": "HTML",
-        "color": "#e34c26"
-      },
-      "stargazerCount": 0,
-      "languages": [
-        {
-          "name": "HTML",
-          "size": 563666,
-          "color": "#e34c26"
-        },
-        {
-          "name": "TypeScript",
-          "size": 504370,
-          "color": "#3178c6"
-        },
-        {
-          "name": "JavaScript",
-          "size": 29166,
-          "color": "#f1e05a"
-        },
-        {
-          "name": "CSS",
-          "size": 13499,
-          "color": "#663399"
-        },
-        {
-          "name": "Standard ML",
-          "size": 536,
-          "color": "#dc566d"
         }
       ]
     },
