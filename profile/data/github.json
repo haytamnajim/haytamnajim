@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-28T09:00:05.314Z",
+  "fetchedAt": "2026-12-29T08:56:36.473Z",
   "profile": {
     "name": "Haitam Najim ",
     "bio": "Full-Stack Developer & AI Workflow Automation Builder",
@@ -9,21 +9,17 @@
     "followers": 3,
     "following": 1
   },
-  "totalCommits": 373,
-  "totalPullRequests": 40,
+  "totalCommits": 629,
+  "totalPullRequests": 140,
   "totalIssues": 2,
   "totalStars": 8,
-  "totalRepos": 18,
+  "totalRepos": 19,
   "contributionCalendar": {
-    "totalContributions": 50041,
+    "totalContributions": 51362,
     "weeks": [
       {
-        "firstDay": "2025-12-29",
+        "firstDay": "2025-12-30",
         "contributionDays": [
-          {
-            "date": "2025-12-29",
-            "contributionCount": 0
-          },
           {
             "date": "2025-12-30",
             "contributionCount": 16
@@ -1738,7 +1734,11 @@
           },
           {
             "date": "2026-12-28",
-            "contributionCount": 0
+            "contributionCount": 1042
+          },
+          {
+            "date": "2026-12-29",
+            "contributionCount": 279
           }
         ]
       }
@@ -1747,7 +1747,7 @@
   "languageTotals": [
     {
       "name": "TypeScript",
-      "size": 83686422
+      "size": 83687565
     },
     {
       "name": "Python",
@@ -1755,15 +1755,15 @@
     },
     {
       "name": "JavaScript",
-      "size": 5231095
+      "size": 5233420
     },
     {
       "name": "CSS",
-      "size": 900943
+      "size": 902237
     },
     {
       "name": "HTML",
-      "size": 775312
+      "size": 775445
     },
     {
       "name": "Java",
@@ -1820,90 +1820,12 @@
   ],
   "repositories": [
     {
-      "name": "Email_tracker",
-      "description": "",
-      "url": "https://github.com/haytamnajim/Email_tracker",
-      "primaryLanguage": {
-        "name": "HTML",
-        "color": "#e34c26"
-      },
+      "name": "achievements-lab",
+      "description": "Personal sandbox for Git & GitHub practice workflows",
+      "url": "https://github.com/haytamnajim/achievements-lab",
+      "primaryLanguage": null,
       "stargazerCount": 0,
-      "languages": [
-        {
-          "name": "HTML",
-          "size": 563666,
-          "color": "#e34c26"
-        },
-        {
-          "name": "TypeScript",
-          "size": 504370,
-          "color": "#3178c6"
-        },
-        {
-          "name": "JavaScript",
-          "size": 29166,
-          "color": "#f1e05a"
-        },
-        {
-          "name": "CSS",
-          "size": 13499,
-          "color": "#663399"
-        },
-        {
-          "name": "Standard ML",
-          "size": 536,
-          "color": "#dc566d"
-        }
-      ]
-    },
-    {
-      "name": "haytamnajim",
-      "description": "",
-      "url": "https://github.com/haytamnajim/haytamnajim",
-      "primaryLanguage": {
-        "name": "JavaScript",
-        "color": "#f1e05a"
-      },
-      "stargazerCount": 0,
-      "languages": [
-        {
-          "name": "JavaScript",
-          "size": 119107,
-          "color": "#f1e05a"
-        }
-      ]
-    },
-    {
-      "name": "FlowMarket",
-      "description": "",
-      "url": "https://github.com/haytamnajim/FlowMarket",
-      "primaryLanguage": {
-        "name": "TypeScript",
-        "color": "#3178c6"
-      },
-      "stargazerCount": 0,
-      "languages": [
-        {
-          "name": "TypeScript",
-          "size": 539763,
-          "color": "#3178c6"
-        },
-        {
-          "name": "JavaScript",
-          "size": 20929,
-          "color": "#f1e05a"
-        },
-        {
-          "name": "PLpgSQL",
-          "size": 12250,
-          "color": "#336790"
-        },
-        {
-          "name": "CSS",
-          "size": 4656,
-          "color": "#663399"
-        }
-      ]
+      "languages": []
     },
     {
       "name": "OumniRoute",
@@ -1973,6 +1895,119 @@
       ]
     },
     {
+      "name": "haytam-najim-portfolio",
+      "description": "",
+      "url": "https://github.com/haytamnajim/haytam-najim-portfolio",
+      "primaryLanguage": {
+        "name": "JavaScript",
+        "color": "#f1e05a"
+      },
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "size": 361392,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "size": 140841,
+          "color": "#663399"
+        },
+        {
+          "name": "HTML",
+          "size": 2335,
+          "color": "#e34c26"
+        }
+      ]
+    },
+    {
+      "name": "FlowMarket",
+      "description": "",
+      "url": "https://github.com/haytamnajim/FlowMarket",
+      "primaryLanguage": {
+        "name": "TypeScript",
+        "color": "#3178c6"
+      },
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "size": 540906,
+          "color": "#3178c6"
+        },
+        {
+          "name": "JavaScript",
+          "size": 20929,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "PLpgSQL",
+          "size": 12250,
+          "color": "#336790"
+        },
+        {
+          "name": "CSS",
+          "size": 5011,
+          "color": "#663399"
+        }
+      ]
+    },
+    {
+      "name": "haytamnajim",
+      "description": "",
+      "url": "https://github.com/haytamnajim/haytamnajim",
+      "primaryLanguage": {
+        "name": "JavaScript",
+        "color": "#f1e05a"
+      },
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "size": 119107,
+          "color": "#f1e05a"
+        }
+      ]
+    },
+    {
+      "name": "Email_tracker",
+      "description": "",
+      "url": "https://github.com/haytamnajim/Email_tracker",
+      "primaryLanguage": {
+        "name": "HTML",
+        "color": "#e34c26"
+      },
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "HTML",
+          "size": 563666,
+          "color": "#e34c26"
+        },
+        {
+          "name": "TypeScript",
+          "size": 504370,
+          "color": "#3178c6"
+        },
+        {
+          "name": "JavaScript",
+          "size": 29166,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "CSS",
+          "size": 13499,
+          "color": "#663399"
+        },
+        {
+          "name": "Standard ML",
+          "size": 536,
+          "color": "#dc566d"
+        }
+      ]
+    },
+    {
       "name": "OpenWA",
       "description": "",
       "url": "https://github.com/haytamnajim/OpenWA",
@@ -2035,33 +2070,6 @@
         {
           "name": "HTML",
           "size": 532,
-          "color": "#e34c26"
-        }
-      ]
-    },
-    {
-      "name": "haytam-najim-portfolio",
-      "description": "",
-      "url": "https://github.com/haytamnajim/haytam-najim-portfolio",
-      "primaryLanguage": {
-        "name": "JavaScript",
-        "color": "#f1e05a"
-      },
-      "stargazerCount": 0,
-      "languages": [
-        {
-          "name": "JavaScript",
-          "size": 359067,
-          "color": "#f1e05a"
-        },
-        {
-          "name": "CSS",
-          "size": 139902,
-          "color": "#663399"
-        },
-        {
-          "name": "HTML",
-          "size": 2202,
           "color": "#e34c26"
         }
       ]
@@ -2179,7 +2187,7 @@
     },
     {
       "name": "matlou7ch-app",
-      "description": "",
+      "description": "Matlou7ch - application React de marketplace de dons : annonces, favoris, chat et administration",
       "url": "https://github.com/haytamnajim/matlou7ch-app",
       "primaryLanguage": {
         "name": "JavaScript",
