@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-29T08:56:36.473Z",
+  "fetchedAt": "2026-12-30T08:48:31.126Z",
   "profile": {
     "name": "Haitam Najim ",
     "bio": "Full-Stack Developer & AI Workflow Automation Builder",
@@ -9,21 +9,17 @@
     "followers": 3,
     "following": 1
   },
-  "totalCommits": 629,
+  "totalCommits": 630,
   "totalPullRequests": 140,
   "totalIssues": 2,
   "totalStars": 8,
   "totalRepos": 19,
   "contributionCalendar": {
-    "totalContributions": 51362,
+    "totalContributions": 51969,
     "weeks": [
       {
-        "firstDay": "2025-12-30",
+        "firstDay": "2025-12-31",
         "contributionDays": [
-          {
-            "date": "2025-12-30",
-            "contributionCount": 16
-          },
           {
             "date": "2025-12-31",
             "contributionCount": 39
@@ -1738,7 +1734,11 @@
           },
           {
             "date": "2026-12-29",
-            "contributionCount": 279
+            "contributionCount": 902
+          },
+          {
+            "date": "2026-12-30",
+            "contributionCount": 0
           }
         ]
       }
@@ -1747,7 +1747,7 @@
   "languageTotals": [
     {
       "name": "TypeScript",
-      "size": 83687565
+      "size": 83688006
     },
     {
       "name": "Python",
@@ -1819,6 +1819,55 @@
     }
   ],
   "repositories": [
+    {
+      "name": "FlowMarket",
+      "description": "",
+      "url": "https://github.com/haytamnajim/FlowMarket",
+      "primaryLanguage": {
+        "name": "TypeScript",
+        "color": "#3178c6"
+      },
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "TypeScript",
+          "size": 541347,
+          "color": "#3178c6"
+        },
+        {
+          "name": "JavaScript",
+          "size": 20929,
+          "color": "#f1e05a"
+        },
+        {
+          "name": "PLpgSQL",
+          "size": 12250,
+          "color": "#336790"
+        },
+        {
+          "name": "CSS",
+          "size": 5011,
+          "color": "#663399"
+        }
+      ]
+    },
+    {
+      "name": "haytamnajim",
+      "description": "",
+      "url": "https://github.com/haytamnajim/haytamnajim",
+      "primaryLanguage": {
+        "name": "JavaScript",
+        "color": "#f1e05a"
+      },
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "size": 119107,
+          "color": "#f1e05a"
+        }
+      ]
+    },
     {
       "name": "achievements-lab",
       "description": "Personal sandbox for Git & GitHub practice workflows",
@@ -1918,55 +1967,6 @@
           "name": "HTML",
           "size": 2335,
           "color": "#e34c26"
-        }
-      ]
-    },
-    {
-      "name": "FlowMarket",
-      "description": "",
-      "url": "https://github.com/haytamnajim/FlowMarket",
-      "primaryLanguage": {
-        "name": "TypeScript",
-        "color": "#3178c6"
-      },
-      "stargazerCount": 0,
-      "languages": [
-        {
-          "name": "TypeScript",
-          "size": 540906,
-          "color": "#3178c6"
-        },
-        {
-          "name": "JavaScript",
-          "size": 20929,
-          "color": "#f1e05a"
-        },
-        {
-          "name": "PLpgSQL",
-          "size": 12250,
-          "color": "#336790"
-        },
-        {
-          "name": "CSS",
-          "size": 5011,
-          "color": "#663399"
-        }
-      ]
-    },
-    {
-      "name": "haytamnajim",
-      "description": "",
-      "url": "https://github.com/haytamnajim/haytamnajim",
-      "primaryLanguage": {
-        "name": "JavaScript",
-        "color": "#f1e05a"
-      },
-      "stargazerCount": 0,
-      "languages": [
-        {
-          "name": "JavaScript",
-          "size": 119107,
-          "color": "#f1e05a"
         }
       ]
     },
