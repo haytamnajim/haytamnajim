@@ -1,6 +1,6 @@
 {
   "sample": false,
-  "fetchedAt": "2026-12-30T08:48:31.126Z",
+  "fetchedAt": "2026-12-31T08:46:54.496Z",
   "profile": {
     "name": "Haitam Najim ",
     "bio": "Full-Stack Developer & AI Workflow Automation Builder",
@@ -9,21 +9,17 @@
     "followers": 3,
     "following": 1
   },
-  "totalCommits": 630,
+  "totalCommits": 629,
   "totalPullRequests": 140,
   "totalIssues": 2,
   "totalStars": 8,
   "totalRepos": 19,
   "contributionCalendar": {
-    "totalContributions": 51969,
+    "totalContributions": 51930,
     "weeks": [
       {
-        "firstDay": "2025-12-31",
+        "firstDay": "2026-01-01",
         "contributionDays": [
-          {
-            "date": "2025-12-31",
-            "contributionCount": 39
-          },
           {
             "date": "2026-01-01",
             "contributionCount": 0
@@ -1739,6 +1735,10 @@
           {
             "date": "2026-12-30",
             "contributionCount": 0
+          },
+          {
+            "date": "2026-12-31",
+            "contributionCount": 0
           }
         ]
       }
@@ -1820,6 +1820,23 @@
   ],
   "repositories": [
     {
+      "name": "haytamnajim",
+      "description": "",
+      "url": "https://github.com/haytamnajim/haytamnajim",
+      "primaryLanguage": {
+        "name": "JavaScript",
+        "color": "#f1e05a"
+      },
+      "stargazerCount": 0,
+      "languages": [
+        {
+          "name": "JavaScript",
+          "size": 119107,
+          "color": "#f1e05a"
+        }
+      ]
+    },
+    {
       "name": "FlowMarket",
       "description": "",
       "url": "https://github.com/haytamnajim/FlowMarket",
@@ -1848,23 +1865,6 @@
           "name": "CSS",
           "size": 5011,
           "color": "#663399"
-        }
-      ]
-    },
-    {
-      "name": "haytamnajim",
-      "description": "",
-      "url": "https://github.com/haytamnajim/haytamnajim",
-      "primaryLanguage": {
-        "name": "JavaScript",
-        "color": "#f1e05a"
-      },
-      "stargazerCount": 0,
-      "languages": [
-        {
-          "name": "JavaScript",
-          "size": 119107,
-          "color": "#f1e05a"
         }
       ]
     },
